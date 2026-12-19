@@ -30,6 +30,36 @@ export class Lexer {
         this.add("NEWLINE", "\n");
         this.line++;
         return;
+
+      case "(": this.add("LPAREN", c); return;
+      case ")": this.add("RPAREN", c); return;
+      case "{": this.add("LBRACE", c); return;
+      case "}": this.add("RBRACE", c); return;
+      case ",": this.add("COMMA", c); return;
+
+      case "+":
+      case "-":
+      case "*":
+      case "/":
+      case "%":
+        this.add("OP", c);
+        return;
+
+      case "=": this.add("OP", this.match("=") ? "==" : "="); return;
+      case "!": this.add("OP", this.match("=") ? "!=" : "!"); return;
+      case "<": this.add("OP", this.match("=") ? "<=" : "<"); return;
+      case ">": this.add("OP", this.match("=") ? ">=" : ">"); return;
+
+      case "&":
+        if (this.match("&")) { this.add("OP", "&&"); return; }
+        break;
+      case "|":
+        if (this.match("|")) { this.add("OP", "||"); return; }
+        break;
+
+      case '"':
+        this.string();
+        return;
     }
 
     if (this.isDigit(c)) {
@@ -43,6 +73,24 @@ export class Lexer {
     }
 
     throw new Error(`Unexpected character '${c}' at line ${this.line}`);
+  }
+
+  private string(): void {
+    const startLine = this.line;
+    const start = this.pos;
+
+    while (this.peek() !== '"' && !this.isAtEnd()) {
+      if (this.peek() === "\n") this.line++;
+      this.advance();
+    }
+
+    if (this.isAtEnd()) {
+      throw new Error(`Unterminated string starting at line ${startLine}`);
+    }
+
+    const value = this.src.slice(start, this.pos);
+    this.advance(); // closing quote
+    this.add("STRING", value);
   }
 
   private number(): void {
@@ -63,6 +111,12 @@ export class Lexer {
 
     const text = this.src.slice(start, this.pos);
     this.add(KEYWORDS.has(text) ? "KEYWORD" : "IDENT", text);
+  }
+
+  private match(expected: string): boolean {
+    if (this.isAtEnd() || this.src[this.pos] !== expected) return false;
+    this.pos++;
+    return true;
   }
 
   private isDigit(c: string): boolean {
