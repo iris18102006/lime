@@ -1,0 +1,250 @@
+import type { Expr, Stmt } from "../parser/ast";
+import { Environment } from "./environment";
+import { stringify, type LimeFunction, type Value } from "./values";
+
+class ReturnSignal {
+  value: Value;
+  constructor(value: Value) {
+    this.value = value;
+  }
+}
+
+const MAX_DEPTH = 300;
+
+export class Interpreter {
+  private globals = new Environment();
+  private env: Environment;
+  private out: (text: string) => void;
+  private depth = 0;
+
+  constructor(out: (text: string) => void = console.log) {
+    this.out = out;
+    this.env = this.globals;
+
+    this.globals.define("print", {
+      kind: "native",
+      name: "print",
+      arity: -1,
+      call: (args) => {
+        this.out(args.map(stringify).join(" "));
+        return null;
+      },
+    });
+
+    this.globals.define("len", {
+      kind: "native",
+      name: "len",
+      arity: 1,
+      call: ([v]) => {
+        if (typeof v !== "string") throw new Error("len() expects a string");
+        return v.length;
+      },
+    });
+
+    this.globals.define("clock", {
+      kind: "native",
+      name: "clock",
+      arity: 0,
+      call: () => Date.now() / 1000,
+    });
+  }
+
+  run(program: Stmt[]): void {
+    try {
+      for (const stmt of program) this.execute(stmt);
+    } catch (e) {
+      if (e instanceof ReturnSignal) {
+        throw new Error("Can't return from top-level code");
+      }
+      throw e;
+    }
+  }
+
+  // ---------- statements ----------
+
+  private execute(stmt: Stmt): void {
+    switch (stmt.kind) {
+      case "let":
+        this.env.define(stmt.name, this.evaluate(stmt.init));
+        return;
+      case "expr":
+        this.evaluate(stmt.expr);
+        return;
+      case "block":
+        this.executeBlock(stmt.body, new Environment(this.env));
+        return;
+      case "if":
+        if (this.truthy(this.evaluate(stmt.cond))) this.execute(stmt.then);
+        else if (stmt.otherwise) this.execute(stmt.otherwise);
+        return;
+      case "while":
+        while (this.truthy(this.evaluate(stmt.cond))) this.execute(stmt.body);
+        return;
+      case "fn":
+        this.env.define(stmt.name, {
+          kind: "function",
+          name: stmt.name,
+          params: stmt.params,
+          body: stmt.body,
+          closure: this.env,
+        });
+        return;
+      case "return":
+        throw new ReturnSignal(stmt.value ? this.evaluate(stmt.value) : null);
+    }
+  }
+
+  private executeBlock(stmts: Stmt[], env: Environment): void {
+    const previous = this.env;
+    try {
+      this.env = env;
+      for (const s of stmts) this.execute(s);
+    } finally {
+      this.env = previous;
+    }
+  }
+
+  // ---------- expressions ----------
+
+  private evaluate(expr: Expr): Value {
+    switch (expr.kind) {
+      case "number":
+      case "string":
+      case "boolean":
+        return expr.value;
+
+      case "variable":
+        return this.env.get(expr.name);
+
+      case "assign": {
+        const value = this.evaluate(expr.value);
+        this.env.assign(expr.name, value);
+        return value;
+      }
+
+      case "unary": {
+        const right = this.evaluate(expr.right);
+        if (expr.op === "-") {
+          if (typeof right !== "number") throw new Error("Operand of '-' must be a number");
+          return -right;
+        }
+        return !this.truthy(right);
+      }
+
+      case "binary": {
+        if (expr.op === "&&" || expr.op === "||") {
+          const left = this.evaluate(expr.left);
+          if (expr.op === "||") return this.truthy(left) ? left : this.evaluate(expr.right);
+          return this.truthy(left) ? this.evaluate(expr.right) : left;
+        }
+
+        const l = this.evaluate(expr.left);
+        const r = this.evaluate(expr.right);
+
+        switch (expr.op) {
+          case "+": {
+            if (typeof l === "number" && typeof r === "number") return l + r;
+            if (typeof l === "string" || typeof r === "string") {
+              return stringify(l) + stringify(r);
+            }
+            throw new Error("Operands of '+' must be numbers or strings");
+          }
+          case "-": {
+            const [a, b] = this.numbers("-", l, r);
+            return a - b;
+          }
+          case "*": {
+            const [a, b] = this.numbers("*", l, r);
+            return a * b;
+          }
+          case "/": {
+            const [a, b] = this.numbers("/", l, r);
+            if (b === 0) throw new Error("Division by zero");
+            return a / b;
+          }
+          case "%": {
+            const [a, b] = this.numbers("%", l, r);
+            if (b === 0) throw new Error("Division by zero");
+            return a % b;
+          }
+          case "<": {
+            const [a, b] = this.numbers("<", l, r);
+            return a < b;
+          }
+          case "<=": {
+            const [a, b] = this.numbers("<=", l, r);
+            return a <= b;
+          }
+          case ">": {
+            const [a, b] = this.numbers(">", l, r);
+            return a > b;
+          }
+          case ">=": {
+            const [a, b] = this.numbers(">=", l, r);
+            return a >= b;
+          }
+          case "==":
+            return l === r;
+          case "!=":
+            return l !== r;
+        }
+        throw new Error(`Unknown operator '${expr.op}'`);
+      }
+
+      case "call": {
+        const callee = this.evaluate(expr.callee);
+        const args = expr.args.map((a) => this.evaluate(a));
+        return this.invoke(callee, args);
+      }
+    }
+  }
+
+  private invoke(callee: Value, args: Value[]): Value {
+    if (callee === null || typeof callee !== "object") {
+      throw new Error("Can only call functions");
+    }
+
+    if (callee.kind === "native") {
+      if (callee.arity >= 0 && args.length !== callee.arity) {
+        throw new Error(`${callee.name}() expects ${callee.arity} argument(s), got ${args.length}`);
+      }
+      return callee.call(args);
+    }
+
+    return this.callFunction(callee, args);
+  }
+
+  private callFunction(fn: LimeFunction, args: Value[]): Value {
+    if (args.length !== fn.params.length) {
+      throw new Error(`${fn.name}() expects ${fn.params.length} argument(s), got ${args.length}`);
+    }
+    if (this.depth >= MAX_DEPTH) {
+      throw new Error("Stack overflow (too much recursion)");
+    }
+
+    const env = new Environment(fn.closure);
+    fn.params.forEach((p, i) => env.define(p, args[i]));
+
+    this.depth++;
+    try {
+      this.executeBlock(fn.body, env);
+    } catch (e) {
+      if (e instanceof ReturnSignal) return e.value;
+      throw e;
+    } finally {
+      this.depth--;
+    }
+    return null;
+  }
+
+  // ---------- helpers ----------
+
+  private truthy(v: Value): boolean {
+    return v !== null && v !== false;
+  }
+
+  private numbers(op: string, l: Value, r: Value): [number, number] {
+    if (typeof l === "number" && typeof r === "number") return [l, r];
+    throw new Error(`Operands of '${op}' must be numbers`);
+  }
+}
