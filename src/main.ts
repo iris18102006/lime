@@ -46,7 +46,7 @@ function run(): void {
     const program = new Parser(new Lexer(code).tokenize()).parse();
     new Interpreter((line) => {
       output.textContent += line + "\n";
-    }).run(program);
+    }, 2_000_000).run(program);
     const ms = (performance.now() - start).toFixed(1);
     status.textContent = `finished in ${ms} ms`;
   } catch (e) {
