@@ -1,0 +1,18 @@
+export type Expr =
+  | { kind: "number"; value: number }
+  | { kind: "string"; value: string }
+  | { kind: "boolean"; value: boolean }
+  | { kind: "variable"; name: string }
+  | { kind: "unary"; op: string; right: Expr }
+  | { kind: "binary"; op: string; left: Expr; right: Expr }
+  | { kind: "assign"; name: string; value: Expr }
+  | { kind: "call"; callee: Expr; args: Expr[] };
+
+export type Stmt =
+  | { kind: "let"; name: string; init: Expr }
+  | { kind: "expr"; expr: Expr }
+  | { kind: "block"; body: Stmt[] }
+  | { kind: "if"; cond: Expr; then: Stmt; otherwise?: Stmt }
+  | { kind: "while"; cond: Expr; body: Stmt }
+  | { kind: "fn"; name: string; params: string[]; body: Stmt[] }
+  | { kind: "return"; value?: Expr };
