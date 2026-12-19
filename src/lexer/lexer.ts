@@ -1,4 +1,4 @@
-import { KEYWORDS, Token, TokenType } from "./token";
+import { KEYWORDS, type Token, type TokenType } from "./token";
 
 export class Lexer {
   private pos = 0;
