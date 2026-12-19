@@ -1,4 +1,4 @@
-import { Token, TokenType } from "./token";
+import { KEYWORDS, Token, TokenType } from "./token";
 
 export class Lexer {
   private pos = 0;
@@ -37,6 +37,11 @@ export class Lexer {
       return;
     }
 
+    if (this.isAlpha(c)) {
+      this.identifier();
+      return;
+    }
+
     throw new Error(`Unexpected character '${c}' at line ${this.line}`);
   }
 
@@ -52,8 +57,24 @@ export class Lexer {
     this.add("NUMBER", this.src.slice(start, this.pos));
   }
 
+  private identifier(): void {
+    const start = this.pos - 1;
+    while (this.isAlphaNumeric(this.peek())) this.advance();
+
+    const text = this.src.slice(start, this.pos);
+    this.add(KEYWORDS.has(text) ? "KEYWORD" : "IDENT", text);
+  }
+
   private isDigit(c: string): boolean {
     return c >= "0" && c <= "9";
+  }
+
+  private isAlpha(c: string): boolean {
+    return (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || c === "_";
+  }
+
+  private isAlphaNumeric(c: string): boolean {
+    return this.isAlpha(c) || this.isDigit(c);
   }
 
   private isAtEnd(): boolean {
