@@ -1,0 +1,277 @@
+import type { Expr, Stmt } from "./ast";
+import type { Token, TokenType } from "../lexer/token";
+
+export class Parser {
+  private tokens: Token[];
+  private pos = 0;
+
+  constructor(tokens: Token[]) {
+    this.tokens = tokens;
+  }
+
+  parse(): Stmt[] {
+    const program: Stmt[] = [];
+    this.skipNewlines();
+    while (!this.isAtEnd()) {
+      program.push(this.declaration());
+      this.skipNewlines();
+    }
+    return program;
+  }
+
+  // ---------- statements ----------
+
+  private declaration(): Stmt {
+    if (this.matchKeyword("let")) return this.letDeclaration();
+    if (this.matchKeyword("fn")) return this.fnDeclaration();
+    return this.statement();
+  }
+
+  private letDeclaration(): Stmt {
+    const name = this.consume("IDENT", "Expected variable name").value;
+    this.consumeOp("=", "Expected '=' after variable name");
+    const init = this.expression();
+    this.endStatement();
+    return { kind: "let", name, init };
+  }
+
+  private fnDeclaration(): Stmt {
+    const name = this.consume("IDENT", "Expected function name").value;
+    this.consume("LPAREN", "Expected '(' after function name");
+
+    const params: string[] = [];
+    if (!this.check("RPAREN")) {
+      do {
+        params.push(this.consume("IDENT", "Expected parameter name").value);
+      } while (this.match("COMMA"));
+    }
+
+    this.consume("RPAREN", "Expected ')' after parameters");
+    this.consume("LBRACE", "Expected '{' before function body");
+    return { kind: "fn", name, params, body: this.blockBody() };
+  }
+
+  private statement(): Stmt {
+    if (this.matchKeyword("if")) return this.ifStatement();
+    if (this.matchKeyword("while")) return this.whileStatement();
+    if (this.matchKeyword("return")) return this.returnStatement();
+    if (this.match("LBRACE")) return { kind: "block", body: this.blockBody() };
+
+    const expr = this.expression();
+    this.endStatement();
+    return { kind: "expr", expr };
+  }
+
+  private ifStatement(): Stmt {
+    const cond = this.expression();
+    this.consume("LBRACE", "Expected '{' after if condition");
+    const then: Stmt = { kind: "block", body: this.blockBody() };
+
+    let otherwise: Stmt | undefined;
+    if (this.matchKeyword("else")) {
+      if (this.matchKeyword("if")) {
+        otherwise = this.ifStatement();
+      } else {
+        this.consume("LBRACE", "Expected '{' after else");
+        otherwise = { kind: "block", body: this.blockBody() };
+      }
+    }
+
+    return { kind: "if", cond, then, otherwise };
+  }
+
+  private whileStatement(): Stmt {
+    const cond = this.expression();
+    this.consume("LBRACE", "Expected '{' after while condition");
+    return { kind: "while", cond, body: { kind: "block", body: this.blockBody() } };
+  }
+
+  private returnStatement(): Stmt {
+    let value: Expr | undefined;
+    if (!this.check("NEWLINE") && !this.check("RBRACE") && !this.isAtEnd()) {
+      value = this.expression();
+    }
+    this.endStatement();
+    return { kind: "return", value };
+  }
+
+  // the opening '{' is already consumed
+  private blockBody(): Stmt[] {
+    const body: Stmt[] = [];
+    this.skipNewlines();
+    while (!this.check("RBRACE") && !this.isAtEnd()) {
+      body.push(this.declaration());
+      this.skipNewlines();
+    }
+    this.consume("RBRACE", "Expected '}' to close block");
+    return body;
+  }
+
+  private endStatement(): void {
+    if (this.match("NEWLINE")) return;
+    if (this.check("RBRACE") || this.isAtEnd()) return;
+    throw this.error(this.peek(), "Expected newline after statement");
+  }
+
+  // ---------- expressions (lowest to highest precedence) ----------
+
+  private expression(): Expr {
+    return this.assignment();
+  }
+
+  private assignment(): Expr {
+    const left = this.or();
+    const eq = this.matchOp("=");
+    if (eq) {
+      const value = this.assignment();
+      if (left.kind === "variable") {
+        return { kind: "assign", name: left.name, value };
+      }
+      throw this.error(eq, "Invalid assignment target");
+    }
+    return left;
+  }
+
+  private or(): Expr {
+    return this.binaryLevel(() => this.and(), "||");
+  }
+
+  private and(): Expr {
+    return this.binaryLevel(() => this.equality(), "&&");
+  }
+
+  private equality(): Expr {
+    return this.binaryLevel(() => this.comparison(), "==", "!=");
+  }
+
+  private comparison(): Expr {
+    return this.binaryLevel(() => this.term(), "<", "<=", ">", ">=");
+  }
+
+  private term(): Expr {
+    return this.binaryLevel(() => this.factor(), "+", "-");
+  }
+
+  private factor(): Expr {
+    return this.binaryLevel(() => this.unary(), "*", "/", "%");
+  }
+
+  private unary(): Expr {
+    const op = this.matchOp("!", "-");
+    if (op) return { kind: "unary", op: op.value, right: this.unary() };
+    return this.call();
+  }
+
+  private call(): Expr {
+    let expr = this.primary();
+    while (this.match("LPAREN")) {
+      const args: Expr[] = [];
+      if (!this.check("RPAREN")) {
+        do {
+          args.push(this.expression());
+        } while (this.match("COMMA"));
+      }
+      this.consume("RPAREN", "Expected ')' after arguments");
+      expr = { kind: "call", callee: expr, args };
+    }
+    return expr;
+  }
+
+  private primary(): Expr {
+    const t = this.advance();
+    switch (t.type) {
+      case "NUMBER":
+        return { kind: "number", value: Number(t.value) };
+      case "STRING":
+        return { kind: "string", value: t.value };
+      case "IDENT":
+        return { kind: "variable", name: t.value };
+      case "KEYWORD":
+        if (t.value === "true") return { kind: "boolean", value: true };
+        if (t.value === "false") return { kind: "boolean", value: false };
+        break;
+      case "LPAREN": {
+        const inner = this.expression();
+        this.consume("RPAREN", "Expected ')' after expression");
+        return inner;
+      }
+    }
+    throw this.error(
+      t,
+      t.type === "EOF" ? "Unexpected end of input" : `Unexpected token '${t.value}'`,
+    );
+  }
+
+  private binaryLevel(next: () => Expr, ...ops: string[]): Expr {
+    let left = next();
+    let op: Token | null;
+    while ((op = this.matchOp(...ops))) {
+      const right = next();
+      left = { kind: "binary", op: op.value, left, right };
+    }
+    return left;
+  }
+
+  // ---------- helpers ----------
+
+  private peek(): Token {
+    return this.tokens[this.pos];
+  }
+
+  private advance(): Token {
+    const t = this.tokens[this.pos];
+    if (t.type !== "EOF") this.pos++;
+    return t;
+  }
+
+  private isAtEnd(): boolean {
+    return this.peek().type === "EOF";
+  }
+
+  private check(type: TokenType): boolean {
+    return this.peek().type === type;
+  }
+
+  private match(type: TokenType): boolean {
+    if (!this.check(type)) return false;
+    this.advance();
+    return true;
+  }
+
+  private matchKeyword(word: string): boolean {
+    const t = this.peek();
+    if (t.type === "KEYWORD" && t.value === word) {
+      this.advance();
+      return true;
+    }
+    return false;
+  }
+
+  private matchOp(...ops: string[]): Token | null {
+    const t = this.peek();
+    if (t.type === "OP" && ops.includes(t.value)) {
+      this.advance();
+      return t;
+    }
+    return null;
+  }
+
+  private consume(type: TokenType, message: string): Token {
+    if (this.check(type)) return this.advance();
+    throw this.error(this.peek(), message);
+  }
+
+  private consumeOp(op: string, message: string): Token {
+    const t = this.matchOp(op);
+    if (t) return t;
+    throw this.error(this.peek(), message);
+  }
+
+  private skipNewlines(): void {
+    while (this.check("NEWLINE")) this.advance();
+  }
+
+  private error(token: Token, message: string): Error {
+    return new Error(`[line ${token.line}] ${message}`);
+  }
+}
