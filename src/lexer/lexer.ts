@@ -17,6 +17,18 @@ export class Lexer {
 
   private scanToken(): void {
     const c = this.advance();
+
+    switch (c) {
+      case " ":
+      case "\t":
+      case "\r":
+        return;
+      case "\n":
+        this.add("NEWLINE", "\n");
+        this.line++;
+        return;
+    }
+
     throw new Error(`Unexpected character '${c}' at line ${this.line}`);
   }
 
