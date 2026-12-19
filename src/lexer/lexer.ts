@@ -19,6 +19,9 @@ export class Lexer {
     const c = this.advance();
 
     switch (c) {
+      case "#":
+        while (this.peek() !== "\n" && !this.isAtEnd()) this.advance();
+        return;
       case " ":
       case "\t":
       case "\r":
@@ -29,7 +32,28 @@ export class Lexer {
         return;
     }
 
+    if (this.isDigit(c)) {
+      this.number();
+      return;
+    }
+
     throw new Error(`Unexpected character '${c}' at line ${this.line}`);
+  }
+
+  private number(): void {
+    const start = this.pos - 1;
+    while (this.isDigit(this.peek())) this.advance();
+
+    if (this.peek() === "." && this.isDigit(this.peekNext())) {
+      this.advance();
+      while (this.isDigit(this.peek())) this.advance();
+    }
+
+    this.add("NUMBER", this.src.slice(start, this.pos));
+  }
+
+  private isDigit(c: string): boolean {
+    return c >= "0" && c <= "9";
   }
 
   private isAtEnd(): boolean {
@@ -42,6 +66,10 @@ export class Lexer {
 
   private peek(): string {
     return this.src[this.pos] ?? "\0";
+  }
+
+  private peekNext(): string {
+    return this.src[this.pos + 1] ?? "\0";
   }
 
   private add(type: TokenType, value: string): void {
