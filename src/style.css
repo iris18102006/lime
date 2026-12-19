@@ -1,1 +1,153 @@
+:root {
+  --bg: #0b0f0a;
+  --panel: #111810;
+  --border: #22301f;
+  --text: #d9e8d4;
+  --muted: #7d8f78;
+  --lime: #a3e635;
+  --error: #ff6b6b;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+}
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--lime);
+  letter-spacing: 0.05em;
+}
+
+h1 span {
+  color: var(--text);
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+select,
+button {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0b0f0a;
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+h2 {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+textarea,
+pre {
+  flex: 1;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  tab-size: 2;
+  resize: none;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+pre .error {
+  color: var(--error);
+}
+
+textarea:focus {
+  box-shadow: inset 0 0 0 1px var(--lime);
+}
+
+footer {
+  padding: 0.6rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+footer.error {
+  color: var(--error);
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
