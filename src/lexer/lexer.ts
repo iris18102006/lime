@@ -5,7 +5,11 @@ export class Lexer {
   private line = 1;
   private tokens: Token[] = [];
 
-  constructor(private src: string) {}
+  private src: string;
+
+  constructor(src: string) {
+    this.src = src;
+  }
 
   tokenize(): Token[] {
     while (!this.isAtEnd()) {

@@ -1,1 +1,83 @@
+import "./style.css";
+import { Lexer } from "./lexer/lexer";
+import { Parser } from "./parser/parser";
+import { Interpreter } from "./interpreter/interpreter";
+import { EXAMPLES } from "./examples";
 
+const editor = document.querySelector<HTMLTextAreaElement>("#editor")!;
+const output = document.querySelector<HTMLPreElement>("#output")!;
+const status = document.querySelector<HTMLElement>("#status")!;
+const runButton = document.querySelector<HTMLButtonElement>("#run")!;
+const select = document.querySelector<HTMLSelectElement>("#examples")!;
+
+const STORAGE_KEY = "lime:code";
+
+for (const name of Object.keys(EXAMPLES)) {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  select.appendChild(option);
+}
+
+function loadSaved(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function save(code: string): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, code);
+  } catch {
+    // storage can be blocked, ignore
+  }
+}
+
+function run(): void {
+  const code = editor.value;
+  save(code);
+  output.textContent = "";
+  status.className = "";
+
+  const start = performance.now();
+  try {
+    const program = new Parser(new Lexer(code).tokenize()).parse();
+    new Interpreter((line) => {
+      output.textContent += line + "\n";
+    }).run(program);
+    const ms = (performance.now() - start).toFixed(1);
+    status.textContent = `finished in ${ms} ms`;
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    const span = document.createElement("span");
+    span.className = "error";
+    span.textContent = message + "\n";
+    output.appendChild(span);
+    status.textContent = "error";
+    status.className = "error";
+  }
+}
+
+runButton.addEventListener("click", run);
+
+editor.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    run();
+    return;
+  }
+  if (e.key === "Tab") {
+    e.preventDefault();
+    editor.setRangeText("  ", editor.selectionStart, editor.selectionEnd, "end");
+  }
+});
+
+select.addEventListener("change", () => {
+  editor.value = EXAMPLES[select.value];
+  run();
+});
+
+editor.value = loadSaved() ?? EXAMPLES["Hello, Lime"];
+run();
