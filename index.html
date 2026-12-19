@@ -2,12 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>umbra</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟢</text></svg>" />
+    <title>Lime Playground</title>
   </head>
   <body>
-    <div id="app"></div>
+    <header>
+      <h1>lime<span>.</span></h1>
+      <div class="controls">
+        <select id="examples" aria-label="Examples"></select>
+        <button id="run">Run <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>code</h2>
+        <textarea id="editor" spellcheck="false" autocomplete="off"></textarea>
+      </section>
+      <section class="panel">
+        <h2>output</h2>
+        <pre id="output"></pre>
+      </section>
+    </main>
+
+    <footer id="status">ready</footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
