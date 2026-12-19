@@ -16,8 +16,11 @@ export class Interpreter {
   private env: Environment;
   private out: (text: string) => void;
   private depth = 0;
+  private steps = 0;
+  private maxSteps: number;
 
-  constructor(out: (text: string) => void = console.log) {
+  constructor(out: (text: string) => void = console.log, maxSteps = Infinity) {
+    this.maxSteps = maxSteps;
     this.out = out;
     this.env = this.globals;
 
@@ -63,6 +66,10 @@ export class Interpreter {
   // ---------- statements ----------
 
   private execute(stmt: Stmt): void {
+    if (++this.steps > this.maxSteps) {
+      throw new Error("Execution limit exceeded (infinite loop?)");
+    }
+
     switch (stmt.kind) {
       case "let":
         this.env.define(stmt.name, this.evaluate(stmt.init));
