@@ -9,7 +9,7 @@ Lime is a small programming language with a lexer, parser and interpreter, writt
 ```
 let x = 10
 fn add(a, b) {
-  return a + b
+  return a + b 
 }
 
 while x > 0 {
