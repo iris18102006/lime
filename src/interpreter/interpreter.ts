@@ -96,6 +96,16 @@ export class Interpreter {
       },
     });
 
+    this.globals.define("contains", {
+      kind: "native",
+      name: "contains",
+      arity: 2,
+      call: ([list, item]) => {
+        if (!Array.isArray(list)) throw new Error("contains() expects a list");
+        return list.some((x) => equals(x, item));
+      },
+    });
+
     this.globals.define("clock", {
       kind: "native",
       name: "clock",

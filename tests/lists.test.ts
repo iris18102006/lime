@@ -84,3 +84,7 @@ it("continues", () => {
 it("joins", () => {
   expect(run("print(join([1, 2], \"-\"))")).toEqual(["1-2"]);
 });
+
+it("finds items", () => {
+  expect(run("print(contains([1, 2], 2))")).toEqual(["true"]);
+});
