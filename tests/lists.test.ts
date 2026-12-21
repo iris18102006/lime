@@ -36,3 +36,7 @@ it("rejects out of range", () => {
 it("rejects fractions", () => {
   expect(() => run("[1][0.5]")).toThrow("whole number");
 });
+
+it("assigns by index", () => {
+  expect(run("let xs = [1]\nxs[0] = 9\nprint(xs)")).toEqual(["[9]"]);
+});

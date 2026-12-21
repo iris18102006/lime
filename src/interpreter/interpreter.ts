@@ -143,6 +143,15 @@ export class Interpreter {
         return target[this.position(this.evaluate(expr.index), target.length)];
       }
 
+      case "setIndex": {
+        const target = this.evaluate(expr.target);
+        if (!Array.isArray(target)) throw new Error("Can only assign into lists");
+        const at = this.position(this.evaluate(expr.index), target.length);
+        const value = this.evaluate(expr.value);
+        target[at] = value;
+        return value;
+      }
+
       case "variable":
         return this.env.get(expr.name);
 

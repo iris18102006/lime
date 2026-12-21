@@ -138,6 +138,9 @@ export class Parser {
       if (left.kind === "variable") {
         return { kind: "assign", name: left.name, value };
       }
+      if (left.kind === "index") {
+        return { kind: "setIndex", target: left.target, index: left.index, value };
+      }
       throw this.error(eq, "Invalid assignment target");
     }
     return left;

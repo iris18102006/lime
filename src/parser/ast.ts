@@ -8,6 +8,7 @@ export type Expr =
   | { kind: "assign"; name: string; value: Expr }
   | { kind: "list"; items: Expr[] }
   | { kind: "index"; target: Expr; index: Expr }
+  | { kind: "setIndex"; target: Expr; index: Expr; value: Expr }
   | { kind: "call"; callee: Expr; args: Expr[] };
 
 export type Stmt = { line?: number } & (
