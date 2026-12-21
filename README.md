@@ -38,3 +38,7 @@ for x in range(5) {
 ```
 
 `continue` works too, and `for` also loops over strings.
+
+## Built-in functions
+
+`print`, `len`, `push`, `pop`, `range`, `join`, `contains`, `clock`
