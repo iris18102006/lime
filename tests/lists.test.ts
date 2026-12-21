@@ -24,3 +24,7 @@ it("allows a trailing comma", () => {
 it("reads by index", () => {
   expect(run("let xs = [[1, 2]]\nprint(xs[0][1])")).toEqual(["2"]);
 });
+
+it("indexes strings", () => {
+  expect(run("print(\"lime\"[0])")).toEqual(["l"]);
+});

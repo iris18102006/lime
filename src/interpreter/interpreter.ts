@@ -137,7 +137,9 @@ export class Interpreter {
 
       case "index": {
         const target = this.evaluate(expr.target);
-        if (!Array.isArray(target)) throw new Error("Can only index lists");
+        if (!Array.isArray(target) && typeof target !== "string") {
+          throw new Error("Can only index lists and strings");
+        }
         return target[this.position(this.evaluate(expr.index), target.length)];
       }
 
