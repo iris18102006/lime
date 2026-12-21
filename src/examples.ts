@@ -40,6 +40,17 @@ print(fruits)
 print(len(fruits))
 `,
 
+  "For loops": `for i in range(10) {
+  if i == 7 {
+    break
+  }
+  if i % 2 == 0 {
+    continue
+  }
+  print(i)
+}
+`,
+
   FizzBuzz: `let i = 1
 while i <= 20 {
   if i % 15 == 0 {
