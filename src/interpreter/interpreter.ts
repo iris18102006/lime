@@ -9,6 +9,8 @@ class ReturnSignal {
   }
 }
 
+class BreakSignal {}
+
 const MAX_DEPTH = 300;
 
 export class Interpreter {
@@ -134,7 +136,14 @@ export class Interpreter {
         else if (stmt.otherwise) this.execute(stmt.otherwise);
         return;
       case "while":
-        while (this.truthy(this.evaluate(stmt.cond))) this.execute(stmt.body);
+        while (this.truthy(this.evaluate(stmt.cond))) {
+          try {
+            this.execute(stmt.body);
+          } catch (e) {
+            if (e instanceof BreakSignal) break;
+            throw e;
+          }
+        }
         return;
       case "for": {
         const items = this.evaluate(stmt.iterable);
@@ -144,7 +153,12 @@ export class Interpreter {
         for (const item of items) {
           const env = new Environment(this.env);
           env.define(stmt.name, item);
-          this.executeBlock([stmt.body], env);
+          try {
+            this.executeBlock([stmt.body], env);
+          } catch (e) {
+            if (e instanceof BreakSignal) break;
+            throw e;
+          }
         }
         return;
       }
@@ -157,6 +171,8 @@ export class Interpreter {
           closure: this.env,
         });
         return;
+      case "break":
+        throw new BreakSignal();
       case "return":
         throw new ReturnSignal(stmt.value ? this.evaluate(stmt.value) : null);
     }

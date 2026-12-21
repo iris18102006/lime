@@ -19,4 +19,5 @@ export type Stmt = { line?: number } & (
   | { kind: "for"; name: string; iterable: Expr; body: Stmt }
   | { kind: "while"; cond: Expr; body: Stmt }
   | { kind: "fn"; name: string; params: string[]; body: Stmt[] }
+  | { kind: "break" }
   | { kind: "return"; value?: Expr });

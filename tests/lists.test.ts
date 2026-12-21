@@ -72,3 +72,7 @@ it("loops over strings", () => {
 it("builds ranges", () => {
   expect(run("print(range(3))")).toEqual(["[0, 1, 2]"]);
 });
+
+it("breaks out", () => {
+  expect(run("for x in range(5) {\n if x == 2 {\n  break\n }\n print(x)\n}")).toEqual(["0", "1"]);
+});

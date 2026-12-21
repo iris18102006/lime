@@ -4,6 +4,7 @@ import type { Token, TokenType } from "../lexer/token";
 export class Parser {
   private tokens: Token[];
   private pos = 0;
+  private loopDepth = 0;
 
   constructor(tokens: Token[]) {
     this.tokens = tokens;
@@ -55,13 +56,18 @@ export class Parser {
 
     this.consume("RPAREN", "Expected ')' after parameters");
     this.consume("LBRACE", "Expected '{' before function body");
-    return { kind: "fn", name, params, body: this.blockBody() };
+    const outer = this.loopDepth;
+    this.loopDepth = 0;
+    const body = this.blockBody();
+    this.loopDepth = outer;
+    return { kind: "fn", name, params, body };
   }
 
   private statement(): Stmt {
     if (this.matchKeyword("if")) return this.ifStatement();
     if (this.matchKeyword("while")) return this.whileStatement();
     if (this.matchKeyword("for")) return this.forStatement();
+    if (this.matchKeyword("break")) return this.loopExit("break");
     if (this.matchKeyword("return")) return this.returnStatement();
     if (this.match("LBRACE")) return { kind: "block", body: this.blockBody() };
 
@@ -95,7 +101,7 @@ export class Parser {
   private whileStatement(): Stmt {
     const cond = this.expression();
     this.consume("LBRACE", "Expected '{' after while condition");
-    return { kind: "while", cond, body: { kind: "block", body: this.blockBody() } };
+    return { kind: "while", cond, body: this.loopBody() };
   }
 
   private forStatement(): Stmt {
@@ -103,7 +109,22 @@ export class Parser {
     if (!this.matchKeyword("in")) throw this.error(this.peek(), "Expected 'in'");
     const iterable = this.expression();
     this.consume("LBRACE", "Expected '{' after for");
-    return { kind: "for", name, iterable, body: { kind: "block", body: this.blockBody() } };
+    return { kind: "for", name, iterable, body: this.loopBody() };
+  }
+
+  private loopBody(): Stmt {
+    this.loopDepth++;
+    const body = this.blockBody();
+    this.loopDepth--;
+    return { kind: "block", body };
+  }
+
+  private loopExit(kind: "break"): Stmt {
+    if (this.loopDepth === 0) {
+      throw this.error(this.tokens[this.pos - 1], `'${kind}' outside a loop`);
+    }
+    this.endStatement();
+    return { kind };
   }
 
   private returnStatement(): Stmt {
