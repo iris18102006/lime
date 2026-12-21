@@ -39,7 +39,9 @@ export class Interpreter {
       name: "len",
       arity: 1,
       call: ([v]) => {
-        if (typeof v !== "string") throw new Error("len() expects a string");
+        if (typeof v !== "string" && !Array.isArray(v)) {
+          throw new Error("len() expects a string or list");
+        }
         return v.length;
       },
     });

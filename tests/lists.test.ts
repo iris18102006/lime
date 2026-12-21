@@ -40,3 +40,7 @@ it("rejects fractions", () => {
 it("assigns by index", () => {
   expect(run("let xs = [1]\nxs[0] = 9\nprint(xs)")).toEqual(["[9]"]);
 });
+
+it("measures lists", () => {
+  expect(run("print(len([1, 2, 3]))")).toEqual(["3"]);
+});
