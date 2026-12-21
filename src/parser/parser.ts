@@ -203,9 +203,12 @@ export class Parser {
         break;
       case "LBRACKET": {
         const items: Expr[] = [];
+        this.skipNewlines();
         if (!this.check("RBRACKET")) {
           do {
+            this.skipNewlines();
             items.push(this.expression());
+            this.skipNewlines();
           } while (this.match("COMMA"));
         }
         this.consume("RBRACKET", "Expected ']' after list");

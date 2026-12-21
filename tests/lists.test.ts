@@ -12,3 +12,7 @@ function run(src: string): string[] {
 it("prints lists", () => {
   expect(run("print([1, \"a\", [true]])")).toEqual(["[1, a, [true]]"]);
 });
+
+it("allows multiline lists", () => {
+  expect(run("print([\n  1,\n  2\n])")).toEqual(["[1, 2]"]);
+});
