@@ -29,7 +29,7 @@ export class Interpreter {
       name: "print",
       arity: -1,
       call: (args) => {
-        this.out(args.map(stringify).join(" "));
+        this.out(args.map((a) => stringify(a)).join(" "));
         return null;
       },
     });
@@ -219,7 +219,7 @@ export class Interpreter {
   }
 
   private invoke(callee: Value, args: Value[]): Value {
-    if (callee === null || typeof callee !== "object") {
+    if (callee === null || typeof callee !== "object" || Array.isArray(callee)) {
       throw new Error("Can only call functions");
     }
 

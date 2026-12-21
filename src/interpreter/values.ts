@@ -16,9 +16,16 @@ export interface NativeFunction {
   call: (args: Value[]) => Value;
 }
 
-export type Value = number | string | boolean | null | LimeFunction | NativeFunction;
+export type Value = number | string | boolean | null | LimeFunction | NativeFunction | Value[];
 
-export function stringify(v: Value): string {
+export function stringify(v: Value, seen = new Set<Value[]>()): string {
+  if (Array.isArray(v)) {
+    if (seen.has(v)) return "[...]";
+    seen.add(v);
+    const text = `[${v.map((x) => stringify(x, seen)).join(", ")}]`;
+    seen.delete(v);
+    return text;
+  }
   if (v === null) return "nil";
   if (typeof v === "object") return `<fn ${v.name}>`;
   return String(v);
