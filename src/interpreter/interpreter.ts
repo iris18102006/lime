@@ -1,6 +1,6 @@
 import type { Expr, Stmt } from "../parser/ast";
 import { Environment } from "./environment";
-import { stringify, type LimeFunction, type Value } from "./values";
+import { equals, stringify, type LimeFunction, type Value } from "./values";
 
 class ReturnSignal {
   value: Value;
@@ -248,9 +248,9 @@ export class Interpreter {
             return a >= b;
           }
           case "==":
-            return l === r;
+            return equals(l, r);
           case "!=":
-            return l !== r;
+            return !equals(l, r);
         }
         throw new Error(`Unknown operator '${expr.op}'`);
       }

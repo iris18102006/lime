@@ -52,3 +52,7 @@ it("pushes", () => {
 it("pops", () => {
   expect(run("let xs = [1, 2]\nprint(pop(xs), xs)")).toEqual(["2 [1]"]);
 });
+
+it("compares lists", () => {
+  expect(run("print([1, [2]] == [1, [2]])")).toEqual(["true"]);
+});

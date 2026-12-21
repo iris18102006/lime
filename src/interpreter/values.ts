@@ -30,3 +30,9 @@ export function stringify(v: Value, seen = new Set<Value[]>()): string {
   if (typeof v === "object") return `<fn ${v.name}>`;
   return String(v);
 }
+
+export function equals(a: Value, b: Value): boolean {
+  if (a === b) return true;
+  if (!Array.isArray(a) || !Array.isArray(b)) return false;
+  return a.length === b.length && a.every((x, i) => equals(x, b[i]));
+}
