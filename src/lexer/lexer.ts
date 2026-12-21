@@ -81,18 +81,24 @@ export class Lexer {
 
   private string(): void {
     const startLine = this.line;
-    const start = this.pos;
+    let value = "";
 
     while (this.peek() !== '"' && !this.isAtEnd()) {
-      if (this.peek() === "\n") this.line++;
-      this.advance();
+      let c = this.advance();
+      if (c === "\n") this.line++;
+      if (c === "\\") {
+        const next = this.advance();
+        const escaped = ({ n: "\n", t: "\t", '"': '"', "\\": "\\" } as Record<string, string>)[next];
+        if (escaped === undefined) throw new Error(`Invalid escape at line ${this.line}`);
+        c = escaped;
+      }
+      value += c;
     }
 
     if (this.isAtEnd()) {
       throw new Error(`Unterminated string starting at line ${startLine}`);
     }
 
-    const value = this.src.slice(start, this.pos);
     this.advance(); // closing quote
     this.add("STRING", value);
   }
