@@ -33,6 +33,13 @@ print(c())
 print(c())
 `,
 
+  Lists: `let fruits = ["lime", "kiwi"]
+push(fruits, "fig")
+fruits[1] = "mango"
+print(fruits)
+print(len(fruits))
+`,
+
   FizzBuzz: `let i = 1
 while i <= 20 {
   if i % 15 == 0 {
