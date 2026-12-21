@@ -126,7 +126,9 @@ export class Interpreter {
         return;
       case "for": {
         const items = this.evaluate(stmt.iterable);
-        if (!Array.isArray(items)) throw new Error("Can only loop over lists");
+        if (!Array.isArray(items) && typeof items !== "string") {
+          throw new Error("Can only loop over lists and strings");
+        }
         for (const item of items) {
           const env = new Environment(this.env);
           env.define(stmt.name, item);

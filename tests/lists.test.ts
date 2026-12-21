@@ -64,3 +64,7 @@ it("joins with plus", () => {
 it("loops over lists", () => {
   expect(run("for x in [1, 2] {\n print(x)\n}")).toEqual(["1", "2"]);
 });
+
+it("loops over strings", () => {
+  expect(run("for c in \"hi\" {\n print(c)\n}")).toEqual(["h", "i"]);
+});
