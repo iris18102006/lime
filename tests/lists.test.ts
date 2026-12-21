@@ -80,3 +80,7 @@ it("breaks out", () => {
 it("continues", () => {
   expect(run("for x in range(3) {\n if x == 1 {\n  continue\n }\n print(x)\n}")).toEqual(["0", "2"]);
 });
+
+it("joins", () => {
+  expect(run("print(join([1, 2], \"-\"))")).toEqual(["1-2"]);
+});

@@ -84,6 +84,18 @@ export class Interpreter {
       },
     });
 
+    this.globals.define("join", {
+      kind: "native",
+      name: "join",
+      arity: 2,
+      call: ([list, sep]) => {
+        if (!Array.isArray(list) || typeof sep !== "string") {
+          throw new Error("join() expects a list and a string");
+        }
+        return list.map((x) => stringify(x)).join(sep);
+      },
+    });
+
     this.globals.define("clock", {
       kind: "native",
       name: "clock",
