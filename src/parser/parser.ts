@@ -201,6 +201,16 @@ export class Parser {
         if (t.value === "true") return { kind: "boolean", value: true };
         if (t.value === "false") return { kind: "boolean", value: false };
         break;
+      case "LBRACKET": {
+        const items: Expr[] = [];
+        if (!this.check("RBRACKET")) {
+          do {
+            items.push(this.expression());
+          } while (this.match("COMMA"));
+        }
+        this.consume("RBRACKET", "Expected ']' after list");
+        return { kind: "list", items };
+      }
       case "LPAREN": {
         const inner = this.expression();
         this.consume("RPAREN", "Expected ')' after expression");

@@ -132,6 +132,9 @@ export class Interpreter {
       case "boolean":
         return expr.value;
 
+      case "list":
+        return expr.items.map((item) => this.evaluate(item));
+
       case "variable":
         return this.env.get(expr.name);
 

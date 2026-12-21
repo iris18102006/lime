@@ -6,6 +6,7 @@ export type Expr =
   | { kind: "unary"; op: string; right: Expr }
   | { kind: "binary"; op: string; left: Expr; right: Expr }
   | { kind: "assign"; name: string; value: Expr }
+  | { kind: "list"; items: Expr[] }
   | { kind: "call"; callee: Expr; args: Expr[] };
 
 export type Stmt = { line?: number } & (
