@@ -68,7 +68,11 @@ export class Parser {
     const then: Stmt = { kind: "block", body: this.blockBody() };
 
     let otherwise: Stmt | undefined;
-    if (this.matchKeyword("else")) {
+    const afterThen = this.pos;
+    this.skipNewlines();
+    if (!this.matchKeyword("else")) {
+      this.pos = afterThen;
+    } else {
       if (this.matchKeyword("if")) {
         otherwise = this.ifStatement();
       } else {

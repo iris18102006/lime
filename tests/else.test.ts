@@ -1,0 +1,16 @@
+import { describe, expect, it } from "vitest";
+import { Lexer } from "../src/lexer/lexer";
+import { Parser } from "../src/parser/parser";
+import { Interpreter } from "../src/interpreter/interpreter";
+
+function run(src: string): string[] {
+  const out: string[] = [];
+  new Interpreter((l) => out.push(l)).run(new Parser(new Lexer(src).tokenize()).parse());
+  return out;
+}
+
+describe("else", () => {
+  it("can start on its own line", () => {
+    expect(run("if false {\n print(1)\n}\nelse {\n print(2)\n}")).toEqual(["2"]);
+  });
+});
