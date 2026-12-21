@@ -28,3 +28,11 @@ it("reads by index", () => {
 it("indexes strings", () => {
   expect(run("print(\"lime\"[0])")).toEqual(["l"]);
 });
+
+it("rejects out of range", () => {
+  expect(() => run("[1][5]")).toThrow("out of range");
+});
+
+it("rejects fractions", () => {
+  expect(() => run("[1][0.5]")).toThrow("whole number");
+});
