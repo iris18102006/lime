@@ -8,11 +8,11 @@ export type Expr =
   | { kind: "assign"; name: string; value: Expr }
   | { kind: "call"; callee: Expr; args: Expr[] };
 
-export type Stmt =
+export type Stmt = { line?: number } & (
   | { kind: "let"; name: string; init: Expr }
   | { kind: "expr"; expr: Expr }
   | { kind: "block"; body: Stmt[] }
   | { kind: "if"; cond: Expr; then: Stmt; otherwise?: Stmt }
   | { kind: "while"; cond: Expr; body: Stmt }
   | { kind: "fn"; name: string; params: string[]; body: Stmt[] }
-  | { kind: "return"; value?: Expr };
+  | { kind: "return"; value?: Expr });

@@ -66,6 +66,18 @@ export class Interpreter {
   // ---------- statements ----------
 
   private execute(stmt: Stmt): void {
+    try {
+      this.executeStmt(stmt);
+    } catch (e) {
+      // the innermost statement adds its line first
+      if (e instanceof Error && stmt.line && !e.message.startsWith("[line")) {
+        e.message = `[line ${stmt.line}] ${e.message}`;
+      }
+      throw e;
+    }
+  }
+
+  private executeStmt(stmt: Stmt): void {
     if (++this.steps > this.maxSteps) {
       throw new Error("Execution limit exceeded (infinite loop?)");
     }

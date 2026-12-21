@@ -22,6 +22,13 @@ export class Parser {
   // ---------- statements ----------
 
   private declaration(): Stmt {
+    const line = this.peek().line;
+    const stmt = this.unmarkedDeclaration();
+    // non-enumerable, so tree comparisons in tests ignore it
+    return Object.defineProperty(stmt, "line", { value: line });
+  }
+
+  private unmarkedDeclaration(): Stmt {
     if (this.matchKeyword("let")) return this.letDeclaration();
     if (this.matchKeyword("fn")) return this.fnDeclaration();
     return this.statement();
