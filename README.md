@@ -17,3 +17,11 @@ while x > 0 {
   x = x - 1
 }
 ```
+
+## Lists
+
+```
+let xs = [1, 2, 3]
+xs[0] = 10
+print(xs + [4])
+```
