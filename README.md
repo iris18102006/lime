@@ -25,3 +25,16 @@ let xs = [1, 2, 3]
 xs[0] = 10
 print(xs + [4])
 ```
+
+## Loops
+
+```
+for x in range(5) {
+  if x == 3 {
+    break
+  }
+  print(x)
+}
+```
+
+`continue` works too, and `for` also loops over strings.
