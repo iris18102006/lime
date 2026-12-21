@@ -207,6 +207,7 @@ export class Parser {
         if (!this.check("RBRACKET")) {
           do {
             this.skipNewlines();
+            if (this.check("RBRACKET")) break;
             items.push(this.expression());
             this.skipNewlines();
           } while (this.match("COMMA"));

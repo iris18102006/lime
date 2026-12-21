@@ -16,3 +16,7 @@ it("prints lists", () => {
 it("allows multiline lists", () => {
   expect(run("print([\n  1,\n  2\n])")).toEqual(["[1, 2]"]);
 });
+
+it("allows a trailing comma", () => {
+  expect(run("print([1, 2,])")).toEqual(["[1, 2]"]);
+});
