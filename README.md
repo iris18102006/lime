@@ -2,8 +2,6 @@
 
 **[Try it in your browser](https://iris18102006.github.io/lime/)**
 
-**[Try it in your browser](https://iris18102006.github.io/lime/)**
-
 Lime is a small programming language with a lexer, parser and interpreter, written in TypeScript.
 
 ```
