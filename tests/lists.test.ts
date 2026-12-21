@@ -20,3 +20,7 @@ it("allows multiline lists", () => {
 it("allows a trailing comma", () => {
   expect(run("print([1, 2,])")).toEqual(["[1, 2]"]);
 });
+
+it("reads by index", () => {
+  expect(run("let xs = [[1, 2]]\nprint(xs[0][1])")).toEqual(["2"]);
+});

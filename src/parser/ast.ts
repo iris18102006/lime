@@ -7,6 +7,7 @@ export type Expr =
   | { kind: "binary"; op: string; left: Expr; right: Expr }
   | { kind: "assign"; name: string; value: Expr }
   | { kind: "list"; items: Expr[] }
+  | { kind: "index"; target: Expr; index: Expr }
   | { kind: "call"; callee: Expr; args: Expr[] };
 
 export type Stmt = { line?: number } & (

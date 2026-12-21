@@ -175,17 +175,24 @@ export class Parser {
 
   private call(): Expr {
     let expr = this.primary();
-    while (this.match("LPAREN")) {
-      const args: Expr[] = [];
-      if (!this.check("RPAREN")) {
-        do {
-          args.push(this.expression());
-        } while (this.match("COMMA"));
+    while (true) {
+      if (this.match("LPAREN")) {
+        const args: Expr[] = [];
+        if (!this.check("RPAREN")) {
+          do {
+            args.push(this.expression());
+          } while (this.match("COMMA"));
+        }
+        this.consume("RPAREN", "Expected ')' after arguments");
+        expr = { kind: "call", callee: expr, args };
+      } else if (this.match("LBRACKET")) {
+        const index = this.expression();
+        this.consume("RBRACKET", "Expected ']' after index");
+        expr = { kind: "index", target: expr, index };
+      } else {
+        return expr;
       }
-      this.consume("RPAREN", "Expected ')' after arguments");
-      expr = { kind: "call", callee: expr, args };
     }
-    return expr;
   }
 
   private primary(): Expr {

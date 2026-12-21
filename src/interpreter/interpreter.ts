@@ -135,6 +135,12 @@ export class Interpreter {
       case "list":
         return expr.items.map((item) => this.evaluate(item));
 
+      case "index": {
+        const target = this.evaluate(expr.target);
+        if (!Array.isArray(target)) throw new Error("Can only index lists");
+        return target[this.position(this.evaluate(expr.index), target.length)];
+      }
+
       case "variable":
         return this.env.get(expr.name);
 
@@ -260,6 +266,14 @@ export class Interpreter {
   }
 
   // ---------- helpers ----------
+
+  private position(index: Value, length: number): number {
+    if (typeof index !== "number" || !Number.isInteger(index)) {
+      throw new Error("Index must be a whole number");
+    }
+    if (index < 0 || index >= length) throw new Error(`Index ${index} is out of range`);
+    return index;
+  }
 
   private truthy(v: Value): boolean {
     return v !== null && v !== false;
