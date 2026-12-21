@@ -207,6 +207,7 @@ export class Interpreter {
 
         switch (expr.op) {
           case "+": {
+            if (Array.isArray(l) && Array.isArray(r)) return [...l, ...r];
             if (typeof l === "number" && typeof r === "number") return l + r;
             if (typeof l === "string" || typeof r === "string") {
               return stringify(l) + stringify(r);

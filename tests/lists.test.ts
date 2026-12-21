@@ -56,3 +56,7 @@ it("pops", () => {
 it("compares lists", () => {
   expect(run("print([1, [2]] == [1, [2]])")).toEqual(["true"]);
 });
+
+it("joins with plus", () => {
+  expect(run("print([1] + [2])")).toEqual(["[1, 2]"]);
+});
