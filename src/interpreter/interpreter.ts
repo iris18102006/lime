@@ -69,6 +69,18 @@ export class Interpreter {
       },
     });
 
+    this.globals.define("range", {
+      kind: "native",
+      name: "range",
+      arity: 1,
+      call: ([n]) => {
+        if (typeof n !== "number" || !Number.isInteger(n) || n < 0 || n > 100_000) {
+          throw new Error("range() expects a whole number from 0 to 100000");
+        }
+        return Array.from({ length: n }, (_, i) => i);
+      },
+    });
+
     this.globals.define("clock", {
       kind: "native",
       name: "clock",

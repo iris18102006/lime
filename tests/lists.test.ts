@@ -68,3 +68,7 @@ it("loops over lists", () => {
 it("loops over strings", () => {
   expect(run("for c in \"hi\" {\n print(c)\n}")).toEqual(["h", "i"]);
 });
+
+it("builds ranges", () => {
+  expect(run("print(range(3))")).toEqual(["[0, 1, 2]"]);
+});
