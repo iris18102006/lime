@@ -60,3 +60,7 @@ it("compares lists", () => {
 it("joins with plus", () => {
   expect(run("print([1] + [2])")).toEqual(["[1, 2]"]);
 });
+
+it("loops over lists", () => {
+  expect(run("for x in [1, 2] {\n print(x)\n}")).toEqual(["1", "2"]);
+});

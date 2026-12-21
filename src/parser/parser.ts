@@ -61,6 +61,7 @@ export class Parser {
   private statement(): Stmt {
     if (this.matchKeyword("if")) return this.ifStatement();
     if (this.matchKeyword("while")) return this.whileStatement();
+    if (this.matchKeyword("for")) return this.forStatement();
     if (this.matchKeyword("return")) return this.returnStatement();
     if (this.match("LBRACE")) return { kind: "block", body: this.blockBody() };
 
@@ -95,6 +96,14 @@ export class Parser {
     const cond = this.expression();
     this.consume("LBRACE", "Expected '{' after while condition");
     return { kind: "while", cond, body: { kind: "block", body: this.blockBody() } };
+  }
+
+  private forStatement(): Stmt {
+    const name = this.consume("IDENT", "Expected loop variable").value;
+    if (!this.matchKeyword("in")) throw this.error(this.peek(), "Expected 'in'");
+    const iterable = this.expression();
+    this.consume("LBRACE", "Expected '{' after for");
+    return { kind: "for", name, iterable, body: { kind: "block", body: this.blockBody() } };
   }
 
   private returnStatement(): Stmt {

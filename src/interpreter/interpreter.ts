@@ -124,6 +124,16 @@ export class Interpreter {
       case "while":
         while (this.truthy(this.evaluate(stmt.cond))) this.execute(stmt.body);
         return;
+      case "for": {
+        const items = this.evaluate(stmt.iterable);
+        if (!Array.isArray(items)) throw new Error("Can only loop over lists");
+        for (const item of items) {
+          const env = new Environment(this.env);
+          env.define(stmt.name, item);
+          this.executeBlock([stmt.body], env);
+        }
+        return;
+      }
       case "fn":
         this.env.define(stmt.name, {
           kind: "function",
