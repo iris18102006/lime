@@ -39,6 +39,8 @@ export class Lexer {
       case ")": this.add("RPAREN", c); return;
       case "{": this.add("LBRACE", c); return;
       case "}": this.add("RBRACE", c); return;
+      case "[": this.add("LBRACKET", c); return;
+      case "]": this.add("RBRACKET", c); return;
       case ",": this.add("COMMA", c); return;
 
       case "+":

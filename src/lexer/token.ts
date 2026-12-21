@@ -9,6 +9,8 @@ export type TokenType =
   | "LBRACE"
   | "RBRACE"
   | "COMMA"
+  | "LBRACKET"
+  | "RBRACKET"
   | "NEWLINE"
   | "EOF";
 
