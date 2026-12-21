@@ -37,3 +37,10 @@ describe("lexer", () => {
     expect(() => lex("@")).toThrow("Unexpected character");
   });
 });
+
+describe("brackets", () => {
+  it("tokenizes [ and ]", () => {
+    const types = new Lexer("[]").tokenize().map((t) => t.type);
+    expect(types).toEqual(["LBRACKET", "RBRACKET", "EOF"]);
+  });
+});
