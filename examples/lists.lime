@@ -1,0 +1,5 @@
+let total = 0
+for n in [3, 5, 8] {
+  total = total + n
+}
+print("total: " + total)
