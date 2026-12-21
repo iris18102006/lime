@@ -48,3 +48,7 @@ it("measures lists", () => {
 it("pushes", () => {
   expect(run("let xs = []\npush(xs, 1)\nprint(xs)")).toEqual(["[1]"]);
 });
+
+it("pops", () => {
+  expect(run("let xs = [1, 2]\nprint(pop(xs), xs)")).toEqual(["2 [1]"]);
+});

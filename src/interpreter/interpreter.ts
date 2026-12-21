@@ -57,6 +57,18 @@ export class Interpreter {
       },
     });
 
+    this.globals.define("pop", {
+      kind: "native",
+      name: "pop",
+      arity: 1,
+      call: ([list]) => {
+        if (!Array.isArray(list) || list.length === 0) {
+          throw new Error("pop() expects a non-empty list");
+        }
+        return list.pop() as Value;
+      },
+    });
+
     this.globals.define("clock", {
       kind: "native",
       name: "clock",
