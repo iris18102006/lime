@@ -10,6 +10,7 @@ class ReturnSignal {
 }
 
 class BreakSignal {}
+class ContinueSignal {}
 
 const MAX_DEPTH = 300;
 
@@ -141,6 +142,7 @@ export class Interpreter {
             this.execute(stmt.body);
           } catch (e) {
             if (e instanceof BreakSignal) break;
+            if (e instanceof ContinueSignal) continue;
             throw e;
           }
         }
@@ -157,6 +159,7 @@ export class Interpreter {
             this.executeBlock([stmt.body], env);
           } catch (e) {
             if (e instanceof BreakSignal) break;
+            if (e instanceof ContinueSignal) continue;
             throw e;
           }
         }
@@ -173,6 +176,8 @@ export class Interpreter {
         return;
       case "break":
         throw new BreakSignal();
+      case "continue":
+        throw new ContinueSignal();
       case "return":
         throw new ReturnSignal(stmt.value ? this.evaluate(stmt.value) : null);
     }

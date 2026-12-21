@@ -20,4 +20,5 @@ export type Stmt = { line?: number } & (
   | { kind: "while"; cond: Expr; body: Stmt }
   | { kind: "fn"; name: string; params: string[]; body: Stmt[] }
   | { kind: "break" }
+  | { kind: "continue" }
   | { kind: "return"; value?: Expr });

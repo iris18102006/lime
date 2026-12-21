@@ -68,6 +68,7 @@ export class Parser {
     if (this.matchKeyword("while")) return this.whileStatement();
     if (this.matchKeyword("for")) return this.forStatement();
     if (this.matchKeyword("break")) return this.loopExit("break");
+    if (this.matchKeyword("continue")) return this.loopExit("continue");
     if (this.matchKeyword("return")) return this.returnStatement();
     if (this.match("LBRACE")) return { kind: "block", body: this.blockBody() };
 
@@ -119,7 +120,7 @@ export class Parser {
     return { kind: "block", body };
   }
 
-  private loopExit(kind: "break"): Stmt {
+  private loopExit(kind: "break" | "continue"): Stmt {
     if (this.loopDepth === 0) {
       throw this.error(this.tokens[this.pos - 1], `'${kind}' outside a loop`);
     }

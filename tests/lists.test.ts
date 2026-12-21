@@ -76,3 +76,7 @@ it("builds ranges", () => {
 it("breaks out", () => {
   expect(run("for x in range(5) {\n if x == 2 {\n  break\n }\n print(x)\n}")).toEqual(["0", "1"]);
 });
+
+it("continues", () => {
+  expect(run("for x in range(3) {\n if x == 1 {\n  continue\n }\n print(x)\n}")).toEqual(["0", "2"]);
+});
