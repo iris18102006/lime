@@ -46,6 +46,17 @@ export class Interpreter {
       },
     });
 
+    this.globals.define("push", {
+      kind: "native",
+      name: "push",
+      arity: 2,
+      call: ([list, item]) => {
+        if (!Array.isArray(list)) throw new Error("push() expects a list");
+        list.push(item);
+        return null;
+      },
+    });
+
     this.globals.define("clock", {
       kind: "native",
       name: "clock",

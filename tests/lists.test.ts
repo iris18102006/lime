@@ -44,3 +44,7 @@ it("assigns by index", () => {
 it("measures lists", () => {
   expect(run("print(len([1, 2, 3]))")).toEqual(["3"]);
 });
+
+it("pushes", () => {
+  expect(run("let xs = []\npush(xs, 1)\nprint(xs)")).toEqual(["[1]"]);
+});
