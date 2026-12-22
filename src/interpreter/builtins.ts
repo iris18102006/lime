@@ -198,4 +198,16 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
       return [...text(v, "reverse")].reverse().join("");
     },
   });
+
+  globals.define("sort", {
+    kind: "native",
+    name: "sort",
+    arity: 1,
+    call: ([v]) => {
+      if (!Array.isArray(v)) throw new Error("sort() expects a list");
+      if (v.every((x) => typeof x === "number")) return [...(v as number[])].sort((a, b) => a - b);
+      if (v.every((x) => typeof x === "string")) return [...(v as string[])].sort();
+      throw new Error("sort() needs all numbers or all strings");
+    },
+  });
 }

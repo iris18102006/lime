@@ -76,3 +76,7 @@ it("feat: add split()", () => {
 it("feat: add reverse()", () => {
   expect(run("print(reverse(\"emil\"))")).toEqual(["lime"]);
 });
+
+it("feat: add sort()", () => {
+  expect(run("print(sort([10, 2, 1]))")).toEqual(["[1, 2, 10]"]);
+});
