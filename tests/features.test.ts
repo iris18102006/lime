@@ -12,3 +12,7 @@ it("supports the and keyword", () => {
 it("supports the or keyword", () => {
   expect(run("print(true or false)")).toEqual(["true"]);
 });
+
+it("supports the not keyword", () => {
+  expect(run("print(not true)")).toEqual(["false"]);
+});

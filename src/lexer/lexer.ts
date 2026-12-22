@@ -1,6 +1,6 @@
 import { KEYWORDS, type Token, type TokenType } from "./token";
 
-const WORD_OPS: Record<string, string> = { and: "&&", or: "||" };
+const WORD_OPS: Record<string, string> = { and: "&&", or: "||", not: "!" };
 
 export class Lexer {
   private pos = 0;
