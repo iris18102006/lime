@@ -108,3 +108,7 @@ it("len works on maps", () => {
 it("has keys()", () => {
   expect(run("print(keys({\"a\": 1, \"b\": 2}))")).toEqual(["[a, b]"]);
 });
+
+it("loops over map keys", () => {
+  expect(run("for k in {\"x\": 1} {\n  print(k)\n}")).toEqual(["x"]);
+});

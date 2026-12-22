@@ -85,7 +85,8 @@ export class Interpreter {
         }
         return;
       case "for": {
-        const items = this.evaluate(stmt.iterable);
+        const source = this.evaluate(stmt.iterable);
+        const items = source instanceof Map ? [...source.keys()] : source;
         if (!Array.isArray(items) && typeof items !== "string") {
           throw new Error("Can only loop over lists and strings");
         }
