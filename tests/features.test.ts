@@ -64,3 +64,7 @@ it("feat: add random()", () => {
 it("feat: add upper()", () => {
   expect(run("print(upper(\"lime\"))")).toEqual(["LIME"]);
 });
+
+it("feat: add lower()", () => {
+  expect(run("print(lower(\"LIME\"))")).toEqual(["lime"]);
+});

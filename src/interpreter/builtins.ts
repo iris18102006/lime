@@ -174,4 +174,11 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 1,
     call: ([v]) => text(v, "upper").toUpperCase(),
   });
+
+  globals.define("lower", {
+    kind: "native",
+    name: "lower",
+    arity: 1,
+    call: ([v]) => text(v, "lower").toLowerCase(),
+  });
 }
