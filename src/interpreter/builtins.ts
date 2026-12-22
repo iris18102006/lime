@@ -130,4 +130,11 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 1,
     call: ([v]) => Math.floor(number(v, "floor")),
   });
+
+  globals.define("round", {
+    kind: "native",
+    name: "round",
+    arity: 1,
+    call: ([v]) => Math.round(number(v, "round")),
+  });
 }
