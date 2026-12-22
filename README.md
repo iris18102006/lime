@@ -52,3 +52,9 @@ print(keys(ages))
 ```
 
 Missing keys give `nil`.
+
+## Anonymous functions
+
+```
+print(map([1, 2, 3], fn(x) { return x * 2 }))
+```
