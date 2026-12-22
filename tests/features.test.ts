@@ -40,3 +40,7 @@ it("feat: add num()", () => {
 it("feat: add type()", () => {
   expect(run("print(type([]))")).toEqual(["list"]);
 });
+
+it("feat: add floor()", () => {
+  expect(run("print(floor(2.7))")).toEqual(["2"]);
+});

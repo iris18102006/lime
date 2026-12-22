@@ -3,6 +3,11 @@ import { equals, stringify, type Value } from "./values";
 
 const isWhole = (v: Value): v is number => typeof v === "number" && Number.isInteger(v);
 
+function number(v: Value, name: string): number {
+  if (typeof v !== "number") throw new Error(`${name}() expects a number`);
+  return v;
+}
+
 export function defineBuiltins(globals: Environment, out: (text: string) => void): void {
   globals.define("print", {
     kind: "native",
@@ -117,5 +122,12 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
       if (Array.isArray(v)) return "list";
       return typeof v === "object" ? "function" : typeof v;
     },
+  });
+
+  globals.define("floor", {
+    kind: "native",
+    name: "floor",
+    arity: 1,
+    call: ([v]) => Math.floor(number(v, "floor")),
   });
 }
