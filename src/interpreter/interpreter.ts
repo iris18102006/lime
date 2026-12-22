@@ -142,6 +142,9 @@ export class Interpreter {
       case "nil":
         return null;
 
+      case "lambda":
+        return { kind: "function", name: "anonymous", params: expr.params, body: expr.body, closure: this.env };
+
       case "list":
         return expr.items.map((item) => this.evaluate(item));
 

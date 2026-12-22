@@ -3,6 +3,7 @@ export type Expr =
   | { kind: "string"; value: string }
   | { kind: "boolean"; value: boolean }
   | { kind: "nil" }
+  | { kind: "lambda"; params: string[]; body: Stmt[] }
   | { kind: "variable"; name: string }
   | { kind: "unary"; op: string; right: Expr }
   | { kind: "binary"; op: string; left: Expr; right: Expr }

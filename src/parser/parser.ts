@@ -45,7 +45,12 @@ export class Parser {
 
   private fnDeclaration(): Stmt {
     const name = this.consume("IDENT", "Expected function name").value;
-    this.consume("LPAREN", "Expected '(' after function name");
+    return { kind: "fn", name, ...this.functionRest() };
+  }
+
+  // parameters and body, shared by named and anonymous functions
+  private functionRest(): { params: string[]; body: Stmt[] } {
+    this.consume("LPAREN", "Expected '(' before parameters");
 
     const params: string[] = [];
     if (!this.check("RPAREN")) {
@@ -60,7 +65,7 @@ export class Parser {
     this.loopDepth = 0;
     const body = this.blockBody();
     this.loopDepth = outer;
-    return { kind: "fn", name, params, body };
+    return { params, body };
   }
 
   private statement(): Stmt {
@@ -248,6 +253,7 @@ export class Parser {
         if (t.value === "true") return { kind: "boolean", value: true };
         if (t.value === "false") return { kind: "boolean", value: false };
         if (t.value === "nil") return { kind: "nil" };
+        if (t.value === "fn") return { kind: "lambda", ...this.functionRest() };
         break;
       case "LBRACKET": {
         const items: Expr[] = [];

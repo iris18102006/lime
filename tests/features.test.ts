@@ -80,3 +80,7 @@ it("feat: add reverse()", () => {
 it("feat: add sort()", () => {
   expect(run("print(sort([10, 2, 1]))")).toEqual(["[1, 2, 10]"]);
 });
+
+it("supports anonymous functions", () => {
+  expect(run("let double = fn(x) { return x * 2 }\nprint(double(4))")).toEqual(["8"]);
+});
