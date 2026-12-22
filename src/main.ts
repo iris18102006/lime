@@ -71,6 +71,15 @@ editor.addEventListener("keydown", (e) => {
     run();
     return;
   }
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const before = editor.value.slice(0, editor.selectionStart);
+    const line = before.slice(before.lastIndexOf("\n") + 1);
+    const indent = line.match(/^ */)![0] + (line.trimEnd().endsWith("{") ? "  " : "");
+    editor.setRangeText("\n" + indent, editor.selectionStart, editor.selectionEnd, "end");
+    drawGutter();
+    return;
+  }
   if (e.key === "Tab") {
     e.preventDefault();
     editor.setRangeText("  ", editor.selectionStart, editor.selectionEnd, "end");
