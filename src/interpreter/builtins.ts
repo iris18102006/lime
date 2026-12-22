@@ -107,4 +107,15 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
       return Number.isNaN(n) ? null : n;
     },
   });
+
+  globals.define("type", {
+    kind: "native",
+    name: "type",
+    arity: 1,
+    call: ([v]) => {
+      if (v === null) return "nil";
+      if (Array.isArray(v)) return "list";
+      return typeof v === "object" ? "function" : typeof v;
+    },
+  });
 }

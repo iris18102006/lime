@@ -36,3 +36,7 @@ it("feat: add str()", () => {
 it("feat: add num()", () => {
   expect(run("print(num(\"4\") + 1)\nprint(num(\"x\"))")).toEqual(["5", "nil"]);
 });
+
+it("feat: add type()", () => {
+  expect(run("print(type([]))")).toEqual(["list"]);
+});
