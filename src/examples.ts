@@ -58,6 +58,11 @@ for name in ages {
 }
 `,
 
+  "Map and filter": `let nums = range(1, 11)
+let evens = filter(nums, fn(n) { return n % 2 == 0 })
+print(map(evens, fn(n) { return n * n }))
+`,
+
   FizzBuzz: `let i = 1
 while i <= 20 {
   if i % 15 == 0 {
