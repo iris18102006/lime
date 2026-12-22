@@ -139,6 +139,9 @@ export class Interpreter {
       case "boolean":
         return expr.value;
 
+      case "nil":
+        return null;
+
       case "list":
         return expr.items.map((item) => this.evaluate(item));
 

@@ -241,6 +241,7 @@ export class Parser {
       case "KEYWORD":
         if (t.value === "true") return { kind: "boolean", value: true };
         if (t.value === "false") return { kind: "boolean", value: false };
+        if (t.value === "nil") return { kind: "nil" };
         break;
       case "LBRACKET": {
         const items: Expr[] = [];

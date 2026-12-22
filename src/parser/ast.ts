@@ -2,6 +2,7 @@ export type Expr =
   | { kind: "number"; value: number }
   | { kind: "string"; value: string }
   | { kind: "boolean"; value: boolean }
+  | { kind: "nil" }
   | { kind: "variable"; name: string }
   | { kind: "unary"; op: string; right: Expr }
   | { kind: "binary"; op: string; left: Expr; right: Expr }

@@ -1,0 +1,6 @@
+import { it, expect } from "vitest";
+import { run } from "./run";
+
+it("has a nil literal", () => {
+  expect(run("print(nil == nil)")).toEqual(["true"]);
+});
