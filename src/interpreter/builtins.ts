@@ -1,6 +1,8 @@
 import type { Environment } from "./environment";
 import { equals, stringify, type Value } from "./values";
 
+const isWhole = (v: Value): v is number => typeof v === "number" && Number.isInteger(v);
+
 export function defineBuiltins(globals: Environment, out: (text: string) => void): void {
   globals.define("print", {
     kind: "native",
@@ -50,12 +52,13 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
   globals.define("range", {
     kind: "native",
     name: "range",
-    arity: 1,
-    call: ([n]) => {
-      if (typeof n !== "number" || !Number.isInteger(n) || n < 0 || n > 100_000) {
-        throw new Error("range() expects a whole number from 0 to 100000");
+    arity: -1,
+    call: (args) => {
+      const [start, end] = args.length === 1 ? [0, args[0]] : args;
+      if (args.length > 2 || !isWhole(start) || !isWhole(end) || end - start > 100_000) {
+        throw new Error("range() expects 1 or 2 whole numbers, up to 100000 items");
       }
-      return Array.from({ length: n }, (_, i) => i);
+      return Array.from({ length: Math.max(0, end - start) }, (_, i) => start + i);
     },
   });
 

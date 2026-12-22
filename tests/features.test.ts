@@ -24,3 +24,7 @@ it("supports compound assignment", () => {
 it("supports negative indexes", () => {
   expect(run("print([1, 2, 3][-1])")).toEqual(["3"]);
 });
+
+it("range takes a start and end", () => {
+  expect(run("print(range(2, 5))")).toEqual(["[2, 3, 4]"]);
+});
