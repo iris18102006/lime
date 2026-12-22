@@ -92,3 +92,7 @@ it("has map()", () => {
 it("has filter()", () => {
   expect(run("print(filter([1, 2, 3], fn(x) { return x > 1 }))")).toEqual(["[2, 3]"]);
 });
+
+it("has reduce()", () => {
+  expect(run("print(reduce([1, 2, 3], fn(a, b) { return a + b }, 0))")).toEqual(["6"]);
+});

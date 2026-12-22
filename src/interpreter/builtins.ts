@@ -236,4 +236,11 @@ export function defineBuiltins(
       return keep !== null && keep !== false;
     }),
   });
+
+  globals.define("reduce", {
+    kind: "native",
+    name: "reduce",
+    arity: 3,
+    call: ([xs, fn, start]) => list(xs, "reduce").reduce((acc: Value, x) => invoke(fn, [acc, x]), start),
+  });
 }
