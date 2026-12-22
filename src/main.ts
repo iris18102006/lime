@@ -41,6 +41,7 @@ function run(): void {
   save(code);
   output.textContent = "";
   status.className = "";
+  drawGutter();
 
   const start = performance.now();
   try {
@@ -58,6 +59,7 @@ function run(): void {
     output.appendChild(span);
     status.textContent = "error";
     status.className = "error";
+    drawGutter(Number(message.match(/line (\d+)/)?.[1] ?? 0));
   }
 }
 
