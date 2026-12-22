@@ -81,3 +81,9 @@ select.addEventListener("change", () => {
 
 editor.value = loadSaved() ?? EXAMPLES["Hello, Lime"];
 run();
+
+document.querySelector("#clear")!.addEventListener("click", () => {
+  output.textContent = "";
+  status.className = "";
+  status.textContent = "ready";
+});

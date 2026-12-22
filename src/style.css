@@ -151,3 +151,9 @@ footer.error {
     grid-template-columns: 1fr;
   }
 }
+
+button.ghost {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--text);
+}
