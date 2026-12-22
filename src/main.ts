@@ -117,6 +117,27 @@ function drawGutter(badLine = 0): void {
 editor.addEventListener("input", () => drawGutter());
 editor.addEventListener("scroll", () => (gutter.scrollTop = editor.scrollTop));
 
-editor.value = loadSaved() ?? EXAMPLES["Hello, Lime"];
+// the code travels in the URL hash, so no server is needed
+function fromHash(): string | null {
+  if (!location.hash.startsWith("#code=")) return null;
+  try {
+    return decodeURIComponent(location.hash.slice(6));
+  } catch {
+    return null;
+  }
+}
+
+document.querySelector("#share")!.addEventListener("click", async () => {
+  location.hash = "code=" + encodeURIComponent(editor.value);
+  try {
+    await navigator.clipboard.writeText(location.href);
+    status.textContent = "link copied";
+  } catch {
+    status.textContent = "copy the link from the address bar";
+  }
+});
+
+const shared = fromHash();
+editor.value = shared ?? loadSaved() ?? EXAMPLES["Hello, Lime"];
 drawGutter();
-run();
+if (shared === null) run();
