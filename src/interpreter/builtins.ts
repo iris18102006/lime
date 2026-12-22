@@ -38,6 +38,7 @@ export function defineBuiltins(
     name: "len",
     arity: 1,
     call: ([v]) => {
+      if (v instanceof Map) return v.size;
       if (typeof v !== "string" && !Array.isArray(v)) {
         throw new Error("len() expects a string or list");
       }

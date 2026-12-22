@@ -100,3 +100,7 @@ it("has reduce()", () => {
 it("supports maps", () => {
   expect(run("let m = {\"a\": 1}\nm[\"b\"] = 2\nprint(m)\nprint(m[\"zzz\"])")).toEqual(["{a: 1, b: 2}", "nil"]);
 });
+
+it("len works on maps", () => {
+  expect(run("print(len({\"a\": 1}))")).toEqual(["1"]);
+});
