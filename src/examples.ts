@@ -51,6 +51,13 @@ print(len(fruits))
 }
 `,
 
+  Maps: `let ages = {"ana": 20, "ben": 22}
+ages["cara"] = 19
+for name in ages {
+  print(name + " is " + ages[name])
+}
+`,
+
   FizzBuzz: `let i = 1
 while i <= 20 {
   if i % 15 == 0 {
