@@ -32,3 +32,7 @@ it("range takes a start and end", () => {
 it("feat: add str()", () => {
   expect(run("print(str(1) + str(2))")).toEqual(["12"]);
 });
+
+it("feat: add num()", () => {
+  expect(run("print(num(\"4\") + 1)\nprint(num(\"x\"))")).toEqual(["5", "nil"]);
+});

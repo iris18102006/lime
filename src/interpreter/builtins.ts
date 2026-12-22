@@ -97,4 +97,14 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 1,
     call: ([v]) => stringify(v),
   });
+
+  globals.define("num", {
+    kind: "native",
+    name: "num",
+    arity: 1,
+    call: ([v]) => {
+      const n = typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+      return Number.isNaN(n) ? null : n;
+    },
+  });
 }
