@@ -293,8 +293,9 @@ export class Interpreter {
     if (typeof index !== "number" || !Number.isInteger(index)) {
       throw new Error("Index must be a whole number");
     }
-    if (index < 0 || index >= length) throw new Error(`Index ${index} is out of range`);
-    return index;
+    const at = index < 0 ? length + index : index;
+    if (at < 0 || at >= length) throw new Error(`Index ${index} is out of range`);
+    return at;
   }
 
   private truthy(v: Value): boolean {

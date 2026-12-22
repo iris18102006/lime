@@ -20,3 +20,7 @@ it("supports the not keyword", () => {
 it("supports compound assignment", () => {
   expect(run("let x = 5\nx += 3\nx *= 2\nprint(x)")).toEqual(["16"]);
 });
+
+it("supports negative indexes", () => {
+  expect(run("print([1, 2, 3][-1])")).toEqual(["3"]);
+});
