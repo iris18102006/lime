@@ -42,3 +42,13 @@ for x in range(5) {
 ## Built-in functions
 
 `print`, `len`, `push`, `pop`, `range`, `join`, `contains`, `clock`
+
+## Maps
+
+```
+let ages = {"ana": 20}
+ages["ben"] = 22
+print(keys(ages))
+```
+
+Missing keys give `nil`.
