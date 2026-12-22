@@ -157,3 +157,29 @@ button.ghost {
   border-color: var(--border);
   color: var(--text);
 }
+
+.editor {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+#gutter {
+  flex: 0 0 auto;
+  min-width: 3rem;
+  padding-right: 0.5rem;
+  overflow: hidden;
+  text-align: right;
+  color: var(--muted);
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+#gutter .bad {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.editor textarea {
+  white-space: pre;
+}

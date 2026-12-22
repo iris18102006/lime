@@ -10,6 +10,7 @@ const status = document.querySelector<HTMLElement>("#status")!;
 const runButton = document.querySelector<HTMLButtonElement>("#run")!;
 const select = document.querySelector<HTMLSelectElement>("#examples")!;
 
+const gutter = document.querySelector<HTMLPreElement>("#gutter")!;
 const STORAGE_KEY = "lime:code";
 
 for (const name of Object.keys(EXAMPLES)) {
@@ -71,19 +72,40 @@ editor.addEventListener("keydown", (e) => {
   if (e.key === "Tab") {
     e.preventDefault();
     editor.setRangeText("  ", editor.selectionStart, editor.selectionEnd, "end");
+    drawGutter();
   }
 });
 
 select.addEventListener("change", () => {
   editor.value = EXAMPLES[select.value];
+  drawGutter();
   run();
 });
 
-editor.value = loadSaved() ?? EXAMPLES["Hello, Lime"];
-run();
 
 document.querySelector("#clear")!.addEventListener("click", () => {
   output.textContent = "";
   status.className = "";
   status.textContent = "ready";
 });
+
+
+function drawGutter(badLine = 0): void {
+  const count = editor.value.split("\n").length;
+  gutter.replaceChildren(
+    ...Array.from({ length: count }, (_, i) => {
+      const row = document.createElement("div");
+      row.textContent = String(i + 1);
+      if (i + 1 === badLine) row.className = "bad";
+      return row;
+    }),
+  );
+  gutter.scrollTop = editor.scrollTop;
+}
+
+editor.addEventListener("input", () => drawGutter());
+editor.addEventListener("scroll", () => (gutter.scrollTop = editor.scrollTop));
+
+editor.value = loadSaved() ?? EXAMPLES["Hello, Lime"];
+drawGutter();
+run();

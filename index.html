@@ -19,7 +19,10 @@
     <main>
       <section class="panel">
         <h2>code</h2>
-        <textarea id="editor" spellcheck="false" autocomplete="off"></textarea>
+        <div class="editor">
+          <pre id="gutter" aria-hidden="true"></pre>
+          <textarea id="editor" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+        </div>
       </section>
       <section class="panel">
         <h2>output</h2>
