@@ -181,4 +181,11 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 1,
     call: ([v]) => text(v, "lower").toLowerCase(),
   });
+
+  globals.define("split", {
+    kind: "native",
+    name: "split",
+    arity: 2,
+    call: ([v, sep]) => text(v, "split").split(text(sep, "split")),
+  });
 }
