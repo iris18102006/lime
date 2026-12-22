@@ -72,3 +72,7 @@ it("feat: add lower()", () => {
 it("feat: add split()", () => {
   expect(run("print(split(\"a,b\", \",\"))")).toEqual(["[a, b]"]);
 });
+
+it("feat: add reverse()", () => {
+  expect(run("print(reverse(\"emil\"))")).toEqual(["lime"]);
+});

@@ -188,4 +188,14 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 2,
     call: ([v, sep]) => text(v, "split").split(text(sep, "split")),
   });
+
+  globals.define("reverse", {
+    kind: "native",
+    name: "reverse",
+    arity: 1,
+    call: ([v]) => {
+      if (Array.isArray(v)) return [...v].reverse();
+      return [...text(v, "reverse")].reverse().join("");
+    },
+  });
 }
