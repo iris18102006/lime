@@ -60,3 +60,7 @@ it("feat: add sqrt()", () => {
 it("feat: add random()", () => {
   expect(run("print(random() < 1)")).toEqual(["true"]);
 });
+
+it("feat: add upper()", () => {
+  expect(run("print(upper(\"lime\"))")).toEqual(["LIME"]);
+});

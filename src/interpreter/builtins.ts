@@ -8,6 +8,11 @@ function number(v: Value, name: string): number {
   return v;
 }
 
+function text(v: Value, name: string): string {
+  if (typeof v !== "string") throw new Error(`${name}() expects a string`);
+  return v;
+}
+
 export function defineBuiltins(globals: Environment, out: (text: string) => void): void {
   globals.define("print", {
     kind: "native",
@@ -161,5 +166,12 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     name: "random",
     arity: 0,
     call: () => Math.random(),
+  });
+
+  globals.define("upper", {
+    kind: "native",
+    name: "upper",
+    arity: 1,
+    call: ([v]) => text(v, "upper").toUpperCase(),
   });
 }
