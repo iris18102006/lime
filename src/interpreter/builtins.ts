@@ -144,4 +144,15 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 1,
     call: ([v]) => Math.abs(number(v, "abs")),
   });
+
+  globals.define("sqrt", {
+    kind: "native",
+    name: "sqrt",
+    arity: 1,
+    call: ([v]) => {
+      const n = number(v, "sqrt");
+      if (n < 0) throw new Error("sqrt() of a negative number");
+      return Math.sqrt(n);
+    },
+  });
 }
