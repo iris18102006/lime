@@ -21,6 +21,6 @@ export interface Token {
 }
 
 export const KEYWORDS = new Set([
-  "let", "fn", "if", "else", "while", "for", "in", "break", "continue", "return", "true", "false", "nil",
+  "let", "fn", "if", "else", "while", "for", "in", "break", "continue", "return", "true", "false", "nil", "and",
 ]);
 

@@ -1,5 +1,7 @@
 import { KEYWORDS, type Token, type TokenType } from "./token";
 
+const WORD_OPS: Record<string, string> = { and: "&&" };
+
 export class Lexer {
   private pos = 0;
   private line = 1;
@@ -122,7 +124,9 @@ export class Lexer {
     while (this.isAlphaNumeric(this.peek())) this.advance();
 
     const text = this.src.slice(start, this.pos);
-    this.add(KEYWORDS.has(text) ? "KEYWORD" : "IDENT", text);
+    const op = WORD_OPS[text];
+    if (op) this.add("OP", op);
+    else this.add(KEYWORDS.has(text) ? "KEYWORD" : "IDENT", text);
   }
 
   private match(expected: string): boolean {
