@@ -84,3 +84,7 @@ it("feat: add sort()", () => {
 it("supports anonymous functions", () => {
   expect(run("let double = fn(x) { return x * 2 }\nprint(double(4))")).toEqual(["8"]);
 });
+
+it("has map()", () => {
+  expect(run("print(map([1, 2], fn(x) { return x * 10 }))")).toEqual(["[10, 20]"]);
+});

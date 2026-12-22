@@ -13,7 +13,16 @@ function text(v: Value, name: string): string {
   return v;
 }
 
-export function defineBuiltins(globals: Environment, out: (text: string) => void): void {
+function list(v: Value, name: string): Value[] {
+  if (!Array.isArray(v)) throw new Error(`${name}() expects a list`);
+  return v;
+}
+
+export function defineBuiltins(
+  globals: Environment,
+  out: (text: string) => void,
+  invoke: (fn: Value, args: Value[]) => Value,
+): void {
   globals.define("print", {
     kind: "native",
     name: "print",
@@ -209,5 +218,12 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
       if (v.every((x) => typeof x === "string")) return [...(v as string[])].sort();
       throw new Error("sort() needs all numbers or all strings");
     },
+  });
+
+  globals.define("map", {
+    kind: "native",
+    name: "map",
+    arity: 2,
+    call: ([xs, fn]) => list(xs, "map").map((x) => invoke(fn, [x])),
   });
 }

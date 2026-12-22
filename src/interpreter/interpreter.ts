@@ -26,7 +26,7 @@ export class Interpreter {
     this.maxSteps = maxSteps;
     this.env = this.globals;
 
-    defineBuiltins(this.globals, out);
+    defineBuiltins(this.globals, out, (fn, args) => this.invoke(fn, args));
   }
 
   run(program: Stmt[]): void {
