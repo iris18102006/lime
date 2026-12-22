@@ -134,6 +134,7 @@ export function defineBuiltins(
     call: ([v]) => {
       if (v === null) return "nil";
       if (Array.isArray(v)) return "list";
+      if (v instanceof Map) return "map";
       return typeof v === "object" ? "function" : typeof v;
     },
   });

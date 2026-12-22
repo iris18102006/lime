@@ -148,8 +148,20 @@ export class Interpreter {
       case "list":
         return expr.items.map((item) => this.evaluate(item));
 
+      case "map": {
+        const map = new Map<string, Value>();
+        for (const [k, v] of expr.entries) {
+          map.set(this.key(this.evaluate(k)), this.evaluate(v));
+        }
+        return map;
+      }
+
       case "index": {
         const target = this.evaluate(expr.target);
+        if (target instanceof Map) {
+          const key = this.key(this.evaluate(expr.index));
+          return target.has(key) ? target.get(key)! : null;
+        }
         if (!Array.isArray(target) && typeof target !== "string") {
           throw new Error("Can only index lists and strings");
         }
@@ -158,7 +170,13 @@ export class Interpreter {
 
       case "setIndex": {
         const target = this.evaluate(expr.target);
-        if (!Array.isArray(target)) throw new Error("Can only assign into lists");
+        if (target instanceof Map) {
+          const key = this.key(this.evaluate(expr.index));
+          const value = this.evaluate(expr.value);
+          target.set(key, value);
+          return value;
+        }
+        if (!Array.isArray(target)) throw new Error("Can only assign into lists and maps");
         const at = this.position(this.evaluate(expr.index), target.length);
         const value = this.evaluate(expr.value);
         target[at] = value;
@@ -253,7 +271,7 @@ export class Interpreter {
   }
 
   private invoke(callee: Value, args: Value[]): Value {
-    if (callee === null || typeof callee !== "object" || Array.isArray(callee)) {
+    if (callee === null || typeof callee !== "object" || Array.isArray(callee) || callee instanceof Map) {
       throw new Error("Can only call functions");
     }
 
@@ -291,6 +309,13 @@ export class Interpreter {
   }
 
   // ---------- helpers ----------
+
+  private key(v: Value): string {
+    if (typeof v !== "string" && typeof v !== "number") {
+      throw new Error("Map keys must be strings or numbers");
+    }
+    return String(v);
+  }
 
   private position(index: Value, length: number): number {
     if (typeof index !== "number" || !Number.isInteger(index)) {

@@ -269,6 +269,20 @@ export class Parser {
         this.consume("RBRACKET", "Expected ']' after list");
         return { kind: "list", items };
       }
+      case "LBRACE": {
+        const entries: [Expr, Expr][] = [];
+        this.skipNewlines();
+        while (!this.check("RBRACE")) {
+          const key = this.expression();
+          this.consume("COLON", "Expected ':' after key");
+          entries.push([key, this.expression()]);
+          this.skipNewlines();
+          if (!this.match("COMMA")) break;
+          this.skipNewlines();
+        }
+        this.consume("RBRACE", "Expected '}' after map");
+        return { kind: "map", entries };
+      }
       case "LPAREN": {
         const inner = this.expression();
         this.consume("RPAREN", "Expected ')' after expression");
