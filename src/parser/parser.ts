@@ -163,6 +163,12 @@ export class Parser {
 
   private assignment(): Expr {
     const left = this.or();
+    const compound = this.matchOp("+=", "-=", "*=", "/=", "%=");
+    if (compound) {
+      if (left.kind !== "variable") throw this.error(compound, "Invalid assignment target");
+      const value: Expr = { kind: "binary", op: compound.value[0], left, right: this.assignment() };
+      return { kind: "assign", name: left.name, value };
+    }
     const eq = this.matchOp("=");
     if (eq) {
       const value = this.assignment();

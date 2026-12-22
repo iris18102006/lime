@@ -50,7 +50,7 @@ export class Lexer {
       case "*":
       case "/":
       case "%":
-        this.add("OP", c);
+        this.add("OP", this.match("=") ? c + "=" : c);
         return;
 
       case "=": this.add("OP", this.match("=") ? "==" : "="); return;

@@ -16,3 +16,7 @@ it("supports the or keyword", () => {
 it("supports the not keyword", () => {
   expect(run("print(not true)")).toEqual(["false"]);
 });
+
+it("supports compound assignment", () => {
+  expect(run("let x = 5\nx += 3\nx *= 2\nprint(x)")).toEqual(["16"]);
+});
