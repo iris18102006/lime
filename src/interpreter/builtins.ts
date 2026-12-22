@@ -155,4 +155,11 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
       return Math.sqrt(n);
     },
   });
+
+  globals.define("random", {
+    kind: "native",
+    name: "random",
+    arity: 0,
+    call: () => Math.random(),
+  });
 }

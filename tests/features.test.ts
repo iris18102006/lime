@@ -56,3 +56,7 @@ it("feat: add abs()", () => {
 it("feat: add sqrt()", () => {
   expect(run("print(sqrt(81))")).toEqual(["9"]);
 });
+
+it("feat: add random()", () => {
+  expect(run("print(random() < 1)")).toEqual(["true"]);
+});
