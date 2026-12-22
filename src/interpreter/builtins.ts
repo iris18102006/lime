@@ -226,4 +226,14 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, fn]) => list(xs, "map").map((x) => invoke(fn, [x])),
   });
+
+  globals.define("filter", {
+    kind: "native",
+    name: "filter",
+    arity: 2,
+    call: ([xs, fn]) => list(xs, "filter").filter((x) => {
+      const keep = invoke(fn, [x]);
+      return keep !== null && keep !== false;
+    }),
+  });
 }

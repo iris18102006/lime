@@ -88,3 +88,7 @@ it("supports anonymous functions", () => {
 it("has map()", () => {
   expect(run("print(map([1, 2], fn(x) { return x * 10 }))")).toEqual(["[10, 20]"]);
 });
+
+it("has filter()", () => {
+  expect(run("print(filter([1, 2, 3], fn(x) { return x > 1 }))")).toEqual(["[2, 3]"]);
+});
