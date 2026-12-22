@@ -1,5 +1,6 @@
 import type { Expr, Stmt } from "../parser/ast";
 import { Environment } from "./environment";
+import { defineBuiltins } from "./builtins";
 import { equals, stringify, type LimeFunction, type Value } from "./values";
 
 class ReturnSignal {
@@ -17,101 +18,15 @@ const MAX_DEPTH = 300;
 export class Interpreter {
   private globals = new Environment();
   private env: Environment;
-  private out: (text: string) => void;
   private depth = 0;
   private steps = 0;
   private maxSteps: number;
 
   constructor(out: (text: string) => void = console.log, maxSteps = Infinity) {
     this.maxSteps = maxSteps;
-    this.out = out;
     this.env = this.globals;
 
-    this.globals.define("print", {
-      kind: "native",
-      name: "print",
-      arity: -1,
-      call: (args) => {
-        this.out(args.map((a) => stringify(a)).join(" "));
-        return null;
-      },
-    });
-
-    this.globals.define("len", {
-      kind: "native",
-      name: "len",
-      arity: 1,
-      call: ([v]) => {
-        if (typeof v !== "string" && !Array.isArray(v)) {
-          throw new Error("len() expects a string or list");
-        }
-        return v.length;
-      },
-    });
-
-    this.globals.define("push", {
-      kind: "native",
-      name: "push",
-      arity: 2,
-      call: ([list, item]) => {
-        if (!Array.isArray(list)) throw new Error("push() expects a list");
-        list.push(item);
-        return null;
-      },
-    });
-
-    this.globals.define("pop", {
-      kind: "native",
-      name: "pop",
-      arity: 1,
-      call: ([list]) => {
-        if (!Array.isArray(list) || list.length === 0) {
-          throw new Error("pop() expects a non-empty list");
-        }
-        return list.pop() as Value;
-      },
-    });
-
-    this.globals.define("range", {
-      kind: "native",
-      name: "range",
-      arity: 1,
-      call: ([n]) => {
-        if (typeof n !== "number" || !Number.isInteger(n) || n < 0 || n > 100_000) {
-          throw new Error("range() expects a whole number from 0 to 100000");
-        }
-        return Array.from({ length: n }, (_, i) => i);
-      },
-    });
-
-    this.globals.define("join", {
-      kind: "native",
-      name: "join",
-      arity: 2,
-      call: ([list, sep]) => {
-        if (!Array.isArray(list) || typeof sep !== "string") {
-          throw new Error("join() expects a list and a string");
-        }
-        return list.map((x) => stringify(x)).join(sep);
-      },
-    });
-
-    this.globals.define("contains", {
-      kind: "native",
-      name: "contains",
-      arity: 2,
-      call: ([list, item]) => {
-        if (!Array.isArray(list)) throw new Error("contains() expects a list");
-        return list.some((x) => equals(x, item));
-      },
-    });
-
-    this.globals.define("clock", {
-      kind: "native",
-      name: "clock",
-      arity: 0,
-      call: () => Date.now() / 1000,
-    });
+    defineBuiltins(this.globals, out);
   }
 
   run(program: Stmt[]): void {
