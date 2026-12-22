@@ -41,7 +41,13 @@ for x in range(5) {
 
 ## Built-in functions
 
-`print`, `len`, `push`, `pop`, `range`, `join`, `contains`, `clock`
+| Group | Functions |
+|---|---|
+| General | `print` `len` `type` `str` `num` `clock` |
+| Lists | `push` `pop` `range` `join` `contains` `sort` `reverse` `map` `filter` `reduce` |
+| Strings | `upper` `lower` `split` |
+| Math | `floor` `round` `abs` `sqrt` `random` |
+| Maps | `keys` |
 
 ## Maps
 
@@ -57,4 +63,18 @@ Missing keys give `nil`.
 
 ```
 print(map([1, 2, 3], fn(x) { return x * 2 }))
+```
+
+## Operators
+
+`and`, `or`, `not` work like `&&`, `||`, `!`. Compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`) works on variables, and negative indexes count from the end.
+
+## Run it locally
+
+```
+npm install
+npm run dev                        # playground
+npm run lime                       # REPL
+npm run lime examples/maps.lime    # run a file
+npm test
 ```
