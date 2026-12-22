@@ -48,3 +48,7 @@ it("feat: add floor()", () => {
 it("feat: add round()", () => {
   expect(run("print(round(2.5))")).toEqual(["3"]);
 });
+
+it("feat: add abs()", () => {
+  expect(run("print(abs(-4))")).toEqual(["4"]);
+});
