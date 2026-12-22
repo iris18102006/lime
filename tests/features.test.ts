@@ -28,3 +28,7 @@ it("supports negative indexes", () => {
 it("range takes a start and end", () => {
   expect(run("print(range(2, 5))")).toEqual(["[2, 3, 4]"]);
 });
+
+it("feat: add str()", () => {
+  expect(run("print(str(1) + str(2))")).toEqual(["12"]);
+});

@@ -90,4 +90,11 @@ export function defineBuiltins(globals: Environment, out: (text: string) => void
     arity: 0,
     call: () => Date.now() / 1000,
   });
+
+  globals.define("str", {
+    kind: "native",
+    name: "str",
+    arity: 1,
+    call: ([v]) => stringify(v),
+  });
 }
