@@ -8,3 +8,7 @@ it("has a nil literal", () => {
 it("supports the and keyword", () => {
   expect(run("print(true and false)")).toEqual(["false"]);
 });
+
+it("supports the or keyword", () => {
+  expect(run("print(true or false)")).toEqual(["true"]);
+});
