@@ -104,3 +104,7 @@ it("supports maps", () => {
 it("len works on maps", () => {
   expect(run("print(len({\"a\": 1}))")).toEqual(["1"]);
 });
+
+it("has keys()", () => {
+  expect(run("print(keys({\"a\": 1, \"b\": 2}))")).toEqual(["[a, b]"]);
+});

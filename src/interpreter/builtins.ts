@@ -245,4 +245,14 @@ export function defineBuiltins(
     arity: 3,
     call: ([xs, fn, start]) => list(xs, "reduce").reduce((acc: Value, x) => invoke(fn, [acc, x]), start),
   });
+
+  globals.define("keys", {
+    kind: "native",
+    name: "keys",
+    arity: 1,
+    call: ([m]) => {
+      if (!(m instanceof Map)) throw new Error("keys() expects a map");
+      return [...m.keys()];
+    },
+  });
 }
