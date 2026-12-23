@@ -407,4 +407,11 @@ export function defineBuiltins(
     arity: 3,
     call: ([s, n, c]) => text(s, "pad_right").padEnd(count_(n, "pad_right"), text(c, "pad_right")),
   });
+
+  globals.define("capitalize", {
+    kind: "native",
+    name: "capitalize",
+    arity: 1,
+    call: ([s]) => text(s, "capitalize").charAt(0).toUpperCase() + text(s, "capitalize").slice(1),
+  });
 }
