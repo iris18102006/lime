@@ -311,4 +311,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([v]) => Math.tan(number(v, "tan")),
   });
+
+  globals.define("min", {
+    kind: "native",
+    name: "min",
+    arity: 2,
+    call: ([a, b]) => Math.min(number(a, "min"), number(b, "min")),
+  });
 }
