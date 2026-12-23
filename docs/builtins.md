@@ -273,3 +273,11 @@ Maps: deletes a key.
 ```
 print(remove({"a": 1}, "a"))  // true
 ```
+
+## `entries(m)`
+
+Maps: list of key and value pairs.
+
+```
+print(entries({"a": 1}))  // [[a, 1]]
+```
