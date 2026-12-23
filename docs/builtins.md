@@ -159,3 +159,11 @@ Strings: pads the start.
 ```
 print(pad_left("7", 3, "0"))  // 007
 ```
+
+## `pad_right(s, n, c)`
+
+Strings: pads the end.
+
+```
+print(pad_right("7", 3, "."))  // 7..
+```
