@@ -201,4 +201,13 @@ for c in "programming language" {
 }
 print(n)
 `,
+
+  "GCD": `fn gcd(a, b) {
+  if b == 0 {
+    return a
+  }
+  return gcd(b, a % b)
+}
+print(gcd(48, 18))
+`,
 };
