@@ -463,4 +463,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, v]) => list(xs, "count").filter((x) => equals(x, v)).length,
   });
+
+  globals.define("insert", {
+    kind: "native",
+    name: "insert",
+    arity: 3,
+    call: ([xs, i, v]) => (list(xs, "insert").splice(count_(i, "insert"), 0, v), null),
+  });
 }
