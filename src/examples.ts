@@ -105,4 +105,8 @@ print(fact(6))
   }
 }
 `,
+
+  "Palindrome": `let word = "level"
+print(reverse(word) == word)
+`,
 };
