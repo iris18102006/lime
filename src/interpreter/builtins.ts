@@ -496,4 +496,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([m, k]) => dict(m, "has").has(text(k, "has")),
   });
+
+  globals.define("remove", {
+    kind: "native",
+    name: "remove",
+    arity: 2,
+    call: ([m, k]) => dict(m, "remove").delete(text(k, "remove")),
+  });
 }
