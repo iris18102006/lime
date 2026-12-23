@@ -143,3 +143,11 @@ Strings: position of a match, or -1.
 ```
 print(find("lime", "m"))  // 2
 ```
+
+## `chars(s)`
+
+Strings: splits into characters.
+
+```
+print(chars("abc"))  // [a, b, c]
+```
