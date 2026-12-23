@@ -132,4 +132,17 @@ for c in "lime" {
 }
 print(out)
 `,
+
+  "Bubble sort": `let xs = [5, 2, 4, 1]
+for i in range(len(xs)) {
+  for j in range(len(xs) - i - 1) {
+    if xs[j] > xs[j + 1] {
+      let t = xs[j]
+      xs[j] = xs[j + 1]
+      xs[j + 1] = t
+    }
+  }
+}
+print(xs)
+`,
 };
