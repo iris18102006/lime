@@ -162,4 +162,13 @@ while lo <= hi {
   }
 }
 `,
+
+  "Stack": `let stack = []
+for x in range(3) {
+  push(stack, x)
+}
+while len(stack) > 0 {
+  print(pop(stack))
+}
+`,
 };
