@@ -207,3 +207,11 @@ Lists: removes duplicates.
 ```
 print(unique([1, 2, 1]))  // [1, 2]
 ```
+
+## `flatten(xs)`
+
+Lists: flattens one level.
+
+```
+print(flatten([[1], [2, 3]]))  // [1, 2, 3]
+```
