@@ -229,4 +229,11 @@ for pair in entries(scores) {
 
   "Unique words": `print(unique(split("to be or not to be", " ")))
 `,
+
+  "Digit sum": `let total = 0
+for d in str(2026) {
+  total += num(d)
+}
+print(total)
+`,
 };
