@@ -503,4 +503,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([m, k]) => dict(m, "remove").delete(text(k, "remove")),
   });
+
+  globals.define("entries", {
+    kind: "native",
+    name: "entries",
+    arity: 1,
+    call: ([m]) => [...dict(m, "entries")].map(([k, v]) => [k, v]),
+  });
 }
