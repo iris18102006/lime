@@ -428,4 +428,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "last").at(-1) ?? null,
   });
+
+  globals.define("slice", {
+    kind: "native",
+    name: "slice",
+    arity: 3,
+    call: ([xs, a, b]) => list(xs, "slice").slice(number(a, "slice"), number(b, "slice")),
+  });
 }
