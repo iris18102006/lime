@@ -379,4 +379,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([s, n]) => text(s, "repeat").repeat(count_(n, "repeat")),
   });
+
+  globals.define("find", {
+    kind: "native",
+    name: "find",
+    arity: 2,
+    call: ([s, p]) => text(s, "find").indexOf(text(p, "find")),
+  });
 }
