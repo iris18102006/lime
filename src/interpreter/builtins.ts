@@ -414,4 +414,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => text(s, "capitalize").charAt(0).toUpperCase() + text(s, "capitalize").slice(1),
   });
+
+  globals.define("first", {
+    kind: "native",
+    name: "first",
+    arity: 1,
+    call: ([xs]) => list(xs, "first")[0] ?? null,
+  });
 }
