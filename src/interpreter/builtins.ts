@@ -442,4 +442,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "unique").filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
   });
+
+  globals.define("flatten", {
+    kind: "native",
+    name: "flatten",
+    arity: 1,
+    call: ([xs]) => list(xs, "flatten").flatMap((x) => (Array.isArray(x) ? x : [x])),
+  });
 }
