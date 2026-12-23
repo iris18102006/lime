@@ -187,4 +187,9 @@ while len(q) > 0 {
   print(repeat(" ", 5 - i) + repeat("*", 2 * i - 1))
 }
 `,
+
+  "Times table": `for i in range(1, 11) {
+  print("7 x " + i + " = " + 7 * i)
+}
+`,
 };
