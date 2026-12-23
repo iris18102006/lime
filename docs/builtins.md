@@ -87,3 +87,11 @@ Math: keeps a number inside a range.
 ```
 print(clamp(12, 0, 10))  // 10
 ```
+
+## `sum(xs)`
+
+Math: adds up a list.
+
+```
+print(sum([1, 2, 3]))  // 6
+```
