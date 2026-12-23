@@ -386,4 +386,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([s, p]) => text(s, "find").indexOf(text(p, "find")),
   });
+
+  globals.define("chars", {
+    kind: "native",
+    name: "chars",
+    arity: 1,
+    call: ([s]) => [...text(s, "chars")],
+  });
 }
