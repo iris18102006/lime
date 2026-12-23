@@ -109,4 +109,15 @@ print(fact(6))
   "Palindrome": `let word = "level"
 print(reverse(word) == word)
 `,
+
+  "Word count": `let seen = {}
+for w in split("a b a c a", " ") {
+  if has(seen, w) {
+    seen[w] = seen[w] + 1
+  } else {
+    seen[w] = 1
+  }
+}
+print(seen)
+`,
 };
