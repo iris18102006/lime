@@ -489,4 +489,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([m]) => [...dict(m, "values").values()],
   });
+
+  globals.define("has", {
+    kind: "native",
+    name: "has",
+    arity: 2,
+    call: ([m, k]) => dict(m, "has").has(text(k, "has")),
+  });
 }
