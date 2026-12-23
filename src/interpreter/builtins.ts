@@ -470,4 +470,11 @@ export function defineBuiltins(
     arity: 3,
     call: ([xs, i, v]) => (list(xs, "insert").splice(count_(i, "insert"), 0, v), null),
   });
+
+  globals.define("remove_at", {
+    kind: "native",
+    name: "remove_at",
+    arity: 2,
+    call: ([xs, i]) => list(xs, "remove_at").splice(count_(i, "remove_at"), 1)[0] ?? null,
+  });
 }
