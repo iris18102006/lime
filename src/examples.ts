@@ -82,4 +82,13 @@ while i <= 20 {
   print(str(c) + "C = " + str(c * 9 / 5 + 32) + "F")
 }
 `,
+
+  "Factorial": `fn fact(n) {
+  if n < 2 {
+    return 1
+  }
+  return n * fact(n - 1)
+}
+print(fact(6))
+`,
 };
