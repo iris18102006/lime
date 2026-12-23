@@ -183,3 +183,11 @@ Lists: first item, or nil.
 ```
 print(first([4, 5]))  // 4
 ```
+
+## `last(xs)`
+
+Lists: last item, or nil.
+
+```
+print(last([4, 5]))  // 5
+```
