@@ -63,3 +63,11 @@ Math: tangent, in radians.
 ```
 print(tan(0))  // 0
 ```
+
+## `min(a, b)`
+
+Math: smaller of two numbers.
+
+```
+print(min(3, 7))  // 3
+```
