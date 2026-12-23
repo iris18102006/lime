@@ -151,3 +151,11 @@ Strings: splits into characters.
 ```
 print(chars("abc"))  // [a, b, c]
 ```
+
+## `pad_left(s, n, c)`
+
+Strings: pads the start.
+
+```
+print(pad_left("7", 3, "0"))  // 007
+```
