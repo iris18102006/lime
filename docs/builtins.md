@@ -215,3 +215,11 @@ Lists: flattens one level.
 ```
 print(flatten([[1], [2, 3]]))  // [1, 2, 3]
 ```
+
+## `zip(a, b)`
+
+Lists: pairs up two lists.
+
+```
+print(zip([1, 2], [3, 4]))  // [[1, 3], [2, 4]]
+```
