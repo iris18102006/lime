@@ -77,4 +77,9 @@ while i <= 20 {
   i = i + 1
 }
 `,
+
+  "Temperature": `for c in [0, 20, 37] {
+  print(str(c) + "C = " + str(c * 9 / 5 + 32) + "F")
+}
+`,
 };
