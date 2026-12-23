@@ -290,4 +290,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([v]) => Math.log(number(v, "log")),
   });
+
+  globals.define("sin", {
+    kind: "native",
+    name: "sin",
+    arity: 1,
+    call: ([v]) => Math.sin(number(v, "sin")),
+  });
 }
