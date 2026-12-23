@@ -276,4 +276,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([v]) => Math.sign(number(v, "sign")),
   });
+
+  globals.define("pow", {
+    kind: "native",
+    name: "pow",
+    arity: 2,
+    call: ([a, b]) => number(a, "pow") ** number(b, "pow"),
+  });
 }
