@@ -47,3 +47,11 @@ Math: sine, in radians.
 ```
 print(sin(0))  // 0
 ```
+
+## `cos(v)`
+
+Math: cosine, in radians.
+
+```
+print(cos(0))  // 1
+```
