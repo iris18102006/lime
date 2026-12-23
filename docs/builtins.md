@@ -79,3 +79,11 @@ Math: larger of two numbers.
 ```
 print(max(3, 7))  // 7
 ```
+
+## `clamp(v, lo, hi)`
+
+Math: keeps a number inside a range.
+
+```
+print(clamp(12, 0, 10))  // 10
+```
