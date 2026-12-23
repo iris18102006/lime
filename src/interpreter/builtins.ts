@@ -360,4 +360,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([s, p]) => text(s, "ends_with").endsWith(text(p, "ends_with")),
   });
+
+  globals.define("replace", {
+    kind: "native",
+    name: "replace",
+    arity: 3,
+    call: ([s, a, b]) => text(s, "replace").split(text(a, "replace")).join(text(b, "replace")),
+  });
 }
