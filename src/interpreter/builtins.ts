@@ -304,4 +304,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([v]) => Math.cos(number(v, "cos")),
   });
+
+  globals.define("tan", {
+    kind: "native",
+    name: "tan",
+    arity: 1,
+    call: ([v]) => Math.tan(number(v, "tan")),
+  });
 }
