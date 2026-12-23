@@ -221,4 +221,9 @@ for pair in entries(scores) {
   print(pair[0] + ": " + pair[1])
 }
 `,
+
+  "Zip it": `for pair in zip(["a", "b"], [1, 2]) {
+  print(pair)
+}
+`,
 };
