@@ -171,4 +171,10 @@ while len(stack) > 0 {
   print(pop(stack))
 }
 `,
+
+  "Queue": `let q = ["ana", "ben", "cara"]
+while len(q) > 0 {
+  print(remove_at(q, 0))
+}
+`,
 };
