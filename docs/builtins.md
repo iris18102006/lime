@@ -249,3 +249,11 @@ Lists: removes and returns an item.
 ```
 print(remove_at([7, 8], 0))  // 7
 ```
+
+## `values(m)`
+
+Maps: list of values.
+
+```
+print(values({"a": 1}))  // [1]
+```
