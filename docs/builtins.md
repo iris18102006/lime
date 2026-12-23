@@ -135,3 +135,11 @@ Strings: repeats a string.
 ```
 print(repeat("ab", 3))  // ababab
 ```
+
+## `find(s, p)`
+
+Strings: position of a match, or -1.
+
+```
+print(find("lime", "m"))  // 2
+```
