@@ -192,4 +192,13 @@ while len(q) > 0 {
   print("7 x " + i + " = " + 7 * i)
 }
 `,
+
+  "Vowel counter": `let n = 0
+for c in "programming language" {
+  if contains(chars("aeiou"), c) {
+    n += 1
+  }
+}
+print(n)
+`,
 };
