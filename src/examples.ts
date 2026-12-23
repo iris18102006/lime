@@ -177,4 +177,9 @@ while len(q) > 0 {
   print(remove_at(q, 0))
 }
 `,
+
+  "Triangle": `for i in range(1, 6) {
+  print(repeat("*", i))
+}
+`,
 };
