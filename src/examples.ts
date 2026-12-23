@@ -124,4 +124,12 @@ print(seen)
   "Grade average": `let grades = [9, 10, 8, 10]
 print(sum(grades) / len(grades))
 `,
+
+  "Caesar cipher": `let abc = "abcdefghijklmnopqrstuvwxyz"
+let out = ""
+for c in "lime" {
+  out += abc[(find(abc, c) + 3) % 26]
+}
+print(out)
+`,
 };
