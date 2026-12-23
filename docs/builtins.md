@@ -231,3 +231,13 @@ Lists: counts matching items.
 ```
 print(count([1, 2, 1], 1))  // 2
 ```
+
+## `insert(xs, i, v)`
+
+Lists: inserts at a position.
+
+```
+let xs = [1, 3]
+insert(xs, 1, 2)
+print(xs)
+```
