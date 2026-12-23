@@ -456,4 +456,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => list(a, "zip").slice(0, list(b, "zip").length).map((x, i) => [x, list(b, "zip")[i]]),
   });
+
+  globals.define("count", {
+    kind: "native",
+    name: "count",
+    arity: 2,
+    call: ([xs, v]) => list(xs, "count").filter((x) => equals(x, v)).length,
+  });
 }
