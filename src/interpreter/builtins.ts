@@ -269,4 +269,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([v]) => Math.trunc(number(v, "trunc")),
   });
+
+  globals.define("sign", {
+    kind: "native",
+    name: "sign",
+    arity: 1,
+    call: ([v]) => Math.sign(number(v, "sign")),
+  });
 }
