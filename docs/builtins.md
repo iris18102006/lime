@@ -71,3 +71,11 @@ Math: smaller of two numbers.
 ```
 print(min(3, 7))  // 3
 ```
+
+## `max(a, b)`
+
+Math: larger of two numbers.
+
+```
+print(max(3, 7))  // 7
+```
