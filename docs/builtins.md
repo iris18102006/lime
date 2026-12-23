@@ -167,3 +167,11 @@ Strings: pads the end.
 ```
 print(pad_right("7", 3, "."))  // 7..
 ```
+
+## `capitalize(s)`
+
+Strings: uppercases the first letter.
+
+```
+print(capitalize("lime"))  // Lime
+```
