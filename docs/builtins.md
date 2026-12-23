@@ -265,3 +265,11 @@ Maps: checks for a key.
 ```
 print(has({"a": 1}, "a"))  // true
 ```
+
+## `remove(m, k)`
+
+Maps: deletes a key.
+
+```
+print(remove({"a": 1}, "a"))  // true
+```
