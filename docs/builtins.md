@@ -55,3 +55,11 @@ Math: cosine, in radians.
 ```
 print(cos(0))  // 1
 ```
+
+## `tan(v)`
+
+Math: tangent, in radians.
+
+```
+print(tan(0))  // 0
+```
