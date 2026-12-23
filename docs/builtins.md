@@ -39,3 +39,11 @@ Math: natural logarithm.
 ```
 print(log(1))  // 0
 ```
+
+## `sin(v)`
+
+Math: sine, in radians.
+
+```
+print(sin(0))  // 0
+```
