@@ -421,4 +421,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "first")[0] ?? null,
   });
+
+  globals.define("last", {
+    kind: "native",
+    name: "last",
+    arity: 1,
+    call: ([xs]) => list(xs, "last").at(-1) ?? null,
+  });
 }
