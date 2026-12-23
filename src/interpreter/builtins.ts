@@ -255,4 +255,11 @@ export function defineBuiltins(
       return [...m.keys()];
     },
   });
+
+  globals.define("ceil", {
+    kind: "native",
+    name: "ceil",
+    arity: 1,
+    call: ([v]) => Math.ceil(number(v, "ceil")),
+  });
 }
