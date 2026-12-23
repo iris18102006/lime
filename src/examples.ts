@@ -182,4 +182,9 @@ while len(q) > 0 {
   print(repeat("*", i))
 }
 `,
+
+  "Pyramid": `for i in range(1, 6) {
+  print(repeat(" ", 5 - i) + repeat("*", 2 * i - 1))
+}
+`,
 };
