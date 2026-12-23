@@ -435,4 +435,11 @@ export function defineBuiltins(
     arity: 3,
     call: ([xs, a, b]) => list(xs, "slice").slice(number(a, "slice"), number(b, "slice")),
   });
+
+  globals.define("unique", {
+    kind: "native",
+    name: "unique",
+    arity: 1,
+    call: ([xs]) => list(xs, "unique").filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
+  });
 }
