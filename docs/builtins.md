@@ -119,3 +119,11 @@ Strings: checks a suffix.
 ```
 print(ends_with("lime", "me"))  // true
 ```
+
+## `replace(s, a, b)`
+
+Strings: replaces every match.
+
+```
+print(replace("a-b-c", "-", "+"))  // a+b+c
+```
