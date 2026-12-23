@@ -111,3 +111,11 @@ Strings: checks a prefix.
 ```
 print(starts_with("lime", "li"))  // true
 ```
+
+## `ends_with(s, p)`
+
+Strings: checks a suffix.
+
+```
+print(ends_with("lime", "me"))  // true
+```
