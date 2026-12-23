@@ -145,4 +145,21 @@ for i in range(len(xs)) {
 }
 print(xs)
 `,
+
+  "Binary search": `let xs = [1, 3, 5, 7, 9]
+let lo = 0
+let hi = len(xs) - 1
+while lo <= hi {
+  let mid = floor((lo + hi) / 2)
+  if xs[mid] == 7 {
+    print("found at " + mid)
+    break
+  }
+  if xs[mid] < 7 {
+    lo = mid + 1
+  } else {
+    hi = mid - 1
+  }
+}
+`,
 };
