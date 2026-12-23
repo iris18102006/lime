@@ -449,4 +449,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "flatten").flatMap((x) => (Array.isArray(x) ? x : [x])),
   });
+
+  globals.define("zip", {
+    kind: "native",
+    name: "zip",
+    arity: 2,
+    call: ([a, b]) => list(a, "zip").slice(0, list(b, "zip").length).map((x, i) => [x, list(b, "zip")[i]]),
+  });
 }
