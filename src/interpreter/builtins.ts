@@ -23,6 +23,11 @@ function count_(v: Value, name: string): number {
   return v;
 }
 
+function dict(v: Value, name: string): Map<string, Value> {
+  if (!(v instanceof Map)) throw new Error(`${name}() expects a map`);
+  return v;
+}
+
 export function defineBuiltins(
   globals: Environment,
   out: (text: string) => void,
@@ -476,5 +481,12 @@ export function defineBuiltins(
     name: "remove_at",
     arity: 2,
     call: ([xs, i]) => list(xs, "remove_at").splice(count_(i, "remove_at"), 1)[0] ?? null,
+  });
+
+  globals.define("values", {
+    kind: "native",
+    name: "values",
+    arity: 1,
+    call: ([m]) => [...dict(m, "values").values()],
   });
 }
