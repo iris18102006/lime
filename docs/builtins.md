@@ -175,3 +175,11 @@ Strings: uppercases the first letter.
 ```
 print(capitalize("lime"))  // Lime
 ```
+
+## `first(xs)`
+
+Lists: first item, or nil.
+
+```
+print(first([4, 5]))  // 4
+```
