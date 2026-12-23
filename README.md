@@ -78,3 +78,5 @@ npm run lime                       # REPL
 npm run lime examples/maps.lime    # run a file
 npm test
 ```
+
+See [docs/builtins.md](docs/builtins.md) for more built-ins.
