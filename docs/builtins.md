@@ -95,3 +95,11 @@ Math: adds up a list.
 ```
 print(sum([1, 2, 3]))  // 6
 ```
+
+## `trim(s)`
+
+Strings: removes outer spaces.
+
+```
+print(trim("  hi  "))  // hi
+```
