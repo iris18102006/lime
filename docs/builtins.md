@@ -31,3 +31,11 @@ Math: raises a to the power b.
 ```
 print(pow(2, 8))  // 256
 ```
+
+## `log(v)`
+
+Math: natural logarithm.
+
+```
+print(log(1))  // 0
+```
