@@ -332,4 +332,11 @@ export function defineBuiltins(
     arity: 3,
     call: ([v, lo, hi]) => Math.min(Math.max(number(v, "clamp"), number(lo, "clamp")), number(hi, "clamp")),
   });
+
+  globals.define("sum", {
+    kind: "native",
+    name: "sum",
+    arity: 1,
+    call: ([xs]) => list(xs, "sum").reduce((t: number, x) => t + number(x, "sum"), 0),
+  });
 }
