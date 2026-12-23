@@ -346,4 +346,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => text(s, "trim").trim(),
   });
+
+  globals.define("starts_with", {
+    kind: "native",
+    name: "starts_with",
+    arity: 2,
+    call: ([s, p]) => text(s, "starts_with").startsWith(text(p, "starts_with")),
+  });
 }
