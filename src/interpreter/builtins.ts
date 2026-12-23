@@ -325,4 +325,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => Math.max(number(a, "max"), number(b, "max")),
   });
+
+  globals.define("clamp", {
+    kind: "native",
+    name: "clamp",
+    arity: 3,
+    call: ([v, lo, hi]) => Math.min(Math.max(number(v, "clamp"), number(lo, "clamp")), number(hi, "clamp")),
+  });
 }
