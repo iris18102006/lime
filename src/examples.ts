@@ -226,4 +226,7 @@ for pair in entries(scores) {
   print(pair)
 }
 `,
+
+  "Unique words": `print(unique(split("to be or not to be", " ")))
+`,
 };
