@@ -257,3 +257,11 @@ Maps: list of values.
 ```
 print(values({"a": 1}))  // [1]
 ```
+
+## `has(m, k)`
+
+Maps: checks for a key.
+
+```
+print(has({"a": 1}, "a"))  // true
+```
