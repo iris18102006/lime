@@ -339,4 +339,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "sum").reduce((t: number, x) => t + number(x, "sum"), 0),
   });
+
+  globals.define("trim", {
+    kind: "native",
+    name: "trim",
+    arity: 1,
+    call: ([s]) => text(s, "trim").trim(),
+  });
 }
