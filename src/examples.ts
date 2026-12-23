@@ -91,4 +91,18 @@ while i <= 20 {
 }
 print(fact(6))
 `,
+
+  "Primes": `for n in range(2, 40) {
+  let prime = true
+  for d in range(2, n) {
+    if n % d == 0 {
+      prime = false
+      break
+    }
+  }
+  if prime {
+    print(n)
+  }
+}
+`,
 };
