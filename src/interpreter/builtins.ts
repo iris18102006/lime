@@ -262,4 +262,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([v]) => Math.ceil(number(v, "ceil")),
   });
+
+  globals.define("trunc", {
+    kind: "native",
+    name: "trunc",
+    arity: 1,
+    call: ([v]) => Math.trunc(number(v, "trunc")),
+  });
 }
