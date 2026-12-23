@@ -199,3 +199,11 @@ Lists: copies part of a list.
 ```
 print(slice([1, 2, 3, 4], 1, 3))  // [2, 3]
 ```
+
+## `unique(xs)`
+
+Lists: removes duplicates.
+
+```
+print(unique([1, 2, 1]))  // [1, 2]
+```
