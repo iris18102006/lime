@@ -241,3 +241,11 @@ let xs = [1, 3]
 insert(xs, 1, 2)
 print(xs)
 ```
+
+## `remove_at(xs, i)`
+
+Lists: removes and returns an item.
+
+```
+print(remove_at([7, 8], 0))  // 7
+```
