@@ -223,3 +223,11 @@ Lists: pairs up two lists.
 ```
 print(zip([1, 2], [3, 4]))  // [[1, 3], [2, 4]]
 ```
+
+## `count(xs, v)`
+
+Lists: counts matching items.
+
+```
+print(count([1, 2, 1], 1))  // 2
+```
