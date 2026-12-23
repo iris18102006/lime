@@ -127,3 +127,11 @@ Strings: replaces every match.
 ```
 print(replace("a-b-c", "-", "+"))  // a+b+c
 ```
+
+## `repeat(s, n)`
+
+Strings: repeats a string.
+
+```
+print(repeat("ab", 3))  // ababab
+```
