@@ -215,4 +215,10 @@ print(gcd(48, 18))
   print(pad_right(capitalize(name), 8, ".") + "ok")
 }
 `,
+
+  "Scoreboard": `let scores = {"ana": 7, "ben": 9}
+for pair in entries(scores) {
+  print(pair[0] + ": " + pair[1])
+}
+`,
 };
