@@ -191,3 +191,11 @@ Lists: last item, or nil.
 ```
 print(last([4, 5]))  // 5
 ```
+
+## `slice(xs, a, b)`
+
+Lists: copies part of a list.
+
+```
+print(slice([1, 2, 3, 4], 1, 3))  // [2, 3]
+```
