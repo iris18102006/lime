@@ -23,3 +23,11 @@ Math: gives -1, 0 or 1.
 ```
 print(sign(0 - 5))  // -1
 ```
+
+## `pow(a, b)`
+
+Math: raises a to the power b.
+
+```
+print(pow(2, 8))  // 256
+```
