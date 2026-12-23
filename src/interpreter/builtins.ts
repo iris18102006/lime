@@ -393,4 +393,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => [...text(s, "chars")],
   });
+
+  globals.define("pad_left", {
+    kind: "native",
+    name: "pad_left",
+    arity: 3,
+    call: ([s, n, c]) => text(s, "pad_left").padStart(count_(n, "pad_left"), text(c, "pad_left")),
+  });
 }
