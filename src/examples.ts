@@ -210,4 +210,9 @@ print(n)
 }
 print(gcd(48, 18))
 `,
+
+  "Name tags": `for name in ["iris", "ana"] {
+  print(pad_right(capitalize(name), 8, ".") + "ok")
+}
+`,
 };
