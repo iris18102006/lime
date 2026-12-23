@@ -103,3 +103,11 @@ Strings: removes outer spaces.
 ```
 print(trim("  hi  "))  // hi
 ```
+
+## `starts_with(s, p)`
+
+Strings: checks a prefix.
+
+```
+print(starts_with("lime", "li"))  // true
+```
