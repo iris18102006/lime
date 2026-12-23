@@ -18,6 +18,11 @@ function list(v: Value, name: string): Value[] {
   return v;
 }
 
+function count_(v: Value, name: string): number {
+  if (!isWhole(v) || v < 0 || v > 100_000) throw new Error(`${name}() expects a whole number from 0 to 100000`);
+  return v;
+}
+
 export function defineBuiltins(
   globals: Environment,
   out: (text: string) => void,
@@ -366,5 +371,12 @@ export function defineBuiltins(
     name: "replace",
     arity: 3,
     call: ([s, a, b]) => text(s, "replace").split(text(a, "replace")).join(text(b, "replace")),
+  });
+
+  globals.define("repeat", {
+    kind: "native",
+    name: "repeat",
+    arity: 2,
+    call: ([s, n]) => text(s, "repeat").repeat(count_(n, "repeat")),
   });
 }
