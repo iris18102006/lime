@@ -120,4 +120,8 @@ for w in split("a b a c a", " ") {
 }
 print(seen)
 `,
+
+  "Grade average": `let grades = [9, 10, 8, 10]
+print(sum(grades) / len(grades))
+`,
 };
