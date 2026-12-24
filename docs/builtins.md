@@ -417,3 +417,11 @@ Splits text into lines.
 ```
 print(len(lines("a\nb")))  # 2
 ```
+
+## `title(s)`
+
+Capitalizes every word.
+
+```
+print(title("hello lime"))  # Hello Lime
+```
