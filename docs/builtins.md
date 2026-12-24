@@ -433,3 +433,11 @@ True if the text is only digits.
 ```
 print(is_digit("42"))  # true
 ```
+
+## `merge(a, b)`
+
+Joins two maps, the second wins.
+
+```
+print(len(merge({"a": 1}, {"b": 2})))  # 2
+```
