@@ -587,4 +587,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "product").reduce<number>((a, x) => a * number(x, "product"), 1),
   });
+
+  globals.define("index_of", {
+    kind: "native",
+    name: "index_of",
+    arity: 2,
+    call: ([xs, v]) => list(xs, "index_of").findIndex((x) => equals(x, v)),
+  });
 }
