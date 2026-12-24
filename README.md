@@ -69,6 +69,14 @@ print(map([1, 2, 3], fn(x) { return x * 2 }))
 
 `and`, `or`, `not` work like `&&`, `||`, `!`. Compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`) works on variables, and negative indexes count from the end.
 
+## Comparing strings
+
+`<`, `<=`, `>` and `>=` work on two strings as well as two numbers.
+
+```
+print("ana" < "ben") # true
+```
+
 ## Run it locally
 
 ```
