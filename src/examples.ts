@@ -253,4 +253,11 @@ for ch in "banana" {
 }
 print(tally["a"], tally["n"])
 `,
+
+  "Primes with is_prime": `for n in range(30) {
+  if is_prime(n) {
+    print(n)
+  }
+}
+`,
 };
