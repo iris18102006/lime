@@ -337,3 +337,11 @@ Cube root.
 ```
 print(cbrt(27))  # 3
 ```
+
+## `hypot(a, b)`
+
+Length of the hypotenuse.
+
+```
+print(hypot(3, 4))  # 5
+```
