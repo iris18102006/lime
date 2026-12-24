@@ -330,4 +330,7 @@ if a > b {
 cart["milk"] += 2
 print(cart["milk"])
 `,
+
+  "Product": `print(product([1, 2, 3, 4, 5]))
+`,
 };
