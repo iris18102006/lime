@@ -281,3 +281,11 @@ Maps: list of key and value pairs.
 ```
 print(entries({"a": 1}))  # [[a, 1]]
 ```
+
+## `gcd(a, b)`
+
+Greatest common divisor.
+
+```
+print(gcd(12, 18))  # 6
+```
