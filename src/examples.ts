@@ -260,4 +260,7 @@ print(tally["a"], tally["n"])
   }
 }
 `,
+
+  "GCD and LCM": `print(gcd(48, 36), lcm(4, 10))
+`,
 };
