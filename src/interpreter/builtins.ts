@@ -629,4 +629,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => text(s, "lines").split("\n"),
   });
+
+  globals.define("title", {
+    kind: "native",
+    name: "title",
+    arity: 1,
+    call: ([s]) => text(s, "title").replace(/(^|\s)\S/g, (m) => m.toUpperCase()),
+  });
 }
