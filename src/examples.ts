@@ -325,4 +325,9 @@ if a > b {
   print(a, b)
 }
 `,
+
+  "Shopping cart": `let cart = {"milk": 1}
+cart["milk"] += 2
+print(cart["milk"])
+`,
 };
