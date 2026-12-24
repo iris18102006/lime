@@ -636,4 +636,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => text(s, "title").replace(/(^|\s)\S/g, (m) => m.toUpperCase()),
   });
+
+  globals.define("is_digit", {
+    kind: "native",
+    name: "is_digit",
+    arity: 1,
+    call: ([s]) => /^[0-9]+$/.test(text(s, "is_digit")),
+  });
 }
