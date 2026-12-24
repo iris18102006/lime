@@ -369,3 +369,11 @@ Multiplies a list of numbers.
 ```
 print(product([2, 3, 4]))  # 24
 ```
+
+## `index_of(xs, v)`
+
+First position of a value, or -1.
+
+```
+print(index_of([5, 6], 6))  # 1
+```
