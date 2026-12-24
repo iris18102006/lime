@@ -297,3 +297,11 @@ Least common multiple.
 ```
 print(lcm(4, 6))  # 12
 ```
+
+## `factorial(n)`
+
+N! for n up to 170.
+
+```
+print(factorial(5))  # 120
+```
