@@ -321,3 +321,11 @@ E to the power of x.
 ```
 print(exp(0))  # 1
 ```
+
+## `log10(x)`
+
+Base 10 logarithm.
+
+```
+print(log10(1000))  # 3
+```
