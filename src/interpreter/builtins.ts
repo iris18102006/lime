@@ -545,4 +545,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => Math.exp(number(x, "exp")),
   });
+
+  globals.define("log10", {
+    kind: "native",
+    name: "log10",
+    arity: 1,
+    call: ([x]) => Math.log10(number(x, "log10")),
+  });
 }
