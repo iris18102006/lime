@@ -643,4 +643,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => /^[0-9]+$/.test(text(s, "is_digit")),
   });
+
+  globals.define("merge", {
+    kind: "native",
+    name: "merge",
+    arity: 2,
+    call: ([a, b]) => new Map([...dict(a, "merge"), ...dict(b, "merge")]),
+  });
 }
