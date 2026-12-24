@@ -302,4 +302,9 @@ for row in lines("one\\ntwo\\nthree") {
   n += 1
 }
 `,
+
+  "Merge maps": `let base = {"theme": "dark", "size": 12}
+let mine = merge(base, {"size": 16})
+print(mine["theme"], mine["size"])
+`,
 };
