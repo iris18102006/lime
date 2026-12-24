@@ -275,4 +275,7 @@ print(tally["a"], tally["n"])
   "Class stats": `let marks = [9, 10, 8, 9]
 print(average(marks), median(marks))
 `,
+
+  "Teams": `print(chunk(["ana", "ben", "cara", "dan"], 2))
+`,
 };
