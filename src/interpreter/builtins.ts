@@ -517,4 +517,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => ((a: number, b: number) => { while (b) [a, b] = [b, a % b]; return a; })(((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("gcd() expects a whole number from 0 to 1000000000"); return x; })(number(a, "gcd")), ((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("gcd() expects a whole number from 0 to 1000000000"); return x; })(number(b, "gcd"))),
   });
+
+  globals.define("lcm", {
+    kind: "native",
+    name: "lcm",
+    arity: 2,
+    call: ([a, b]) => ((a: number, b: number) => a && b ? (a / ((a: number, b: number) => { while (b) [a, b] = [b, a % b]; return a; })(a, b)) * b : 0)(((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("lcm() expects a whole number from 0 to 1000000000"); return x; })(number(a, "lcm")), ((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("lcm() expects a whole number from 0 to 1000000000"); return x; })(number(b, "lcm"))),
+  });
 }
