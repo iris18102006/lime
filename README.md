@@ -67,7 +67,7 @@ print(map([1, 2, 3], fn(x) { return x * 2 }))
 
 ## Operators
 
-`and`, `or`, `not` work like `&&`, `||`, `!`. Compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`) works on variables, and negative indexes count from the end.
+`and`, `or`, `not` work like `&&`, `||`, `!`. Compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`) works on variables, list items and map values, and negative indexes count from the end.
 
 ## Comparing strings
 
