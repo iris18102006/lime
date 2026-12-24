@@ -278,4 +278,9 @@ print(average(marks), median(marks))
 
   "Teams": `print(chunk(["ana", "ben", "cara", "dan"], 2))
 `,
+
+  "Podium": `let times = sort([42, 37, 51, 40])
+print(take(times, 3))
+print(drop(times, 3))
+`,
 };
