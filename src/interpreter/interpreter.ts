@@ -240,19 +240,19 @@ export class Interpreter {
             return a % b;
           }
           case "<": {
-            const [a, b] = this.numbers("<", l, r);
+            const [a, b] = this.comparable("<", l, r);
             return a < b;
           }
           case "<=": {
-            const [a, b] = this.numbers("<=", l, r);
+            const [a, b] = this.comparable("<=", l, r);
             return a <= b;
           }
           case ">": {
-            const [a, b] = this.numbers(">", l, r);
+            const [a, b] = this.comparable(">", l, r);
             return a > b;
           }
           case ">=": {
-            const [a, b] = this.numbers(">=", l, r);
+            const [a, b] = this.comparable(">=", l, r);
             return a >= b;
           }
           case "==":
@@ -329,6 +329,12 @@ export class Interpreter {
 
   private truthy(v: Value): boolean {
     return v !== null && v !== false;
+  }
+
+  private comparable(op: string, l: Value, r: Value): [number, number] | [string, string] {
+    if (typeof l === "string" && typeof r === "string") return [l, r];
+    if (typeof l === "number" && typeof r === "number") return [l, r];
+    throw new Error(`Operands of '${op}' must be two numbers or two strings`);
   }
 
   private numbers(op: string, l: Value, r: Value): [number, number] {
