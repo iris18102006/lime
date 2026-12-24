@@ -244,4 +244,13 @@ while n > 0 {
 }
 print("liftoff")
 `,
+
+  "Letter tally": `let tally = {"a": 0, "n": 0}
+for ch in "banana" {
+  if ch == "a" or ch == "n" {
+    tally[ch] += 1
+  }
+}
+print(tally["a"], tally["n"])
+`,
 };
