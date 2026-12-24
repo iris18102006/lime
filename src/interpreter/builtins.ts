@@ -552,4 +552,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => Math.log10(number(x, "log10")),
   });
+
+  globals.define("cbrt", {
+    kind: "native",
+    name: "cbrt",
+    arity: 1,
+    call: ([x]) => Math.cbrt(number(x, "cbrt")),
+  });
 }
