@@ -271,4 +271,8 @@ print(tally["a"], tally["n"])
 
   "Right triangle": `print(hypot(5, 12))
 `,
+
+  "Class stats": `let marks = [9, 10, 8, 9]
+print(average(marks), median(marks))
+`,
 };
