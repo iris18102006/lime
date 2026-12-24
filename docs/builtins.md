@@ -289,3 +289,11 @@ Greatest common divisor.
 ```
 print(gcd(12, 18))  # 6
 ```
+
+## `lcm(a, b)`
+
+Least common multiple.
+
+```
+print(lcm(4, 6))  # 12
+```
