@@ -385,3 +385,11 @@ First n items.
 ```
 print(take([1, 2, 3], 2))  # [1, 2]
 ```
+
+## `drop(xs, n)`
+
+Everything after the first n items.
+
+```
+print(drop([1, 2, 3], 2))  # [3]
+```
