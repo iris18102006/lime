@@ -559,4 +559,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => Math.cbrt(number(x, "cbrt")),
   });
+
+  globals.define("hypot", {
+    kind: "native",
+    name: "hypot",
+    arity: 2,
+    call: ([a, b]) => Math.hypot(number(a, "hypot"), number(b, "hypot")),
+  });
 }
