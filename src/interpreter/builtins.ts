@@ -531,4 +531,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => ((n: number) => { if (n > 170) throw new Error("factorial() is limited to 170"); let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; })(((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("factorial() expects a whole number from 0 to 1000000000"); return x; })(number(n, "factorial"))),
   });
+
+  globals.define("is_prime", {
+    kind: "native",
+    name: "is_prime",
+    arity: 1,
+    call: ([n]) => ((n: number) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; })(((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("is_prime() expects a whole number from 0 to 1000000000"); return x; })(number(n, "is_prime"))),
+  });
 }
