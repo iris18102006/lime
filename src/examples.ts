@@ -311,4 +311,9 @@ print(mine["theme"], mine["size"])
   "Search a list": `let fruit = ["lime", "kiwi", "fig"]
 print(index_of(fruit, "kiwi"))
 `,
+
+  "Number check": `for x in ["12", "a1", "007"] {
+  print(x, is_digit(x))
+}
+`,
 };
