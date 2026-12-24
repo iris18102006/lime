@@ -393,3 +393,11 @@ Everything after the first n items.
 ```
 print(drop([1, 2, 3], 2))  # [3]
 ```
+
+## `chunk(xs, n)`
+
+Splits a list into groups of n.
+
+```
+print(chunk([1, 2, 3], 2))  # [[1, 2], [3]]
+```
