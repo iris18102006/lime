@@ -329,3 +329,11 @@ Base 10 logarithm.
 ```
 print(log10(1000))  # 3
 ```
+
+## `cbrt(x)`
+
+Cube root.
+
+```
+print(cbrt(27))  # 3
+```
