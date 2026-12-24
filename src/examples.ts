@@ -333,4 +333,9 @@ print(cart["milk"])
 
   "Product": `print(product([1, 2, 3, 4, 5]))
 `,
+
+  "Cube roots": `for n in [1, 8, 27, 64] {
+  print(cbrt(n))
+}
+`,
 };
