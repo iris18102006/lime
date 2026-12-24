@@ -5,7 +5,7 @@
 Math: rounds up.
 
 ```
-print(ceil(1.2))  // 2
+print(ceil(1.2))  # 2
 ```
 
 ## `trunc(v)`
@@ -13,7 +13,7 @@ print(ceil(1.2))  // 2
 Math: drops the fraction.
 
 ```
-print(trunc(2.9))  // 2
+print(trunc(2.9))  # 2
 ```
 
 ## `sign(v)`
@@ -21,7 +21,7 @@ print(trunc(2.9))  // 2
 Math: gives -1, 0 or 1.
 
 ```
-print(sign(0 - 5))  // -1
+print(sign(0 - 5))  # -1
 ```
 
 ## `pow(a, b)`
@@ -29,7 +29,7 @@ print(sign(0 - 5))  // -1
 Math: raises a to the power b.
 
 ```
-print(pow(2, 8))  // 256
+print(pow(2, 8))  # 256
 ```
 
 ## `log(v)`
@@ -37,7 +37,7 @@ print(pow(2, 8))  // 256
 Math: natural logarithm.
 
 ```
-print(log(1))  // 0
+print(log(1))  # 0
 ```
 
 ## `sin(v)`
@@ -45,7 +45,7 @@ print(log(1))  // 0
 Math: sine, in radians.
 
 ```
-print(sin(0))  // 0
+print(sin(0))  # 0
 ```
 
 ## `cos(v)`
@@ -53,7 +53,7 @@ print(sin(0))  // 0
 Math: cosine, in radians.
 
 ```
-print(cos(0))  // 1
+print(cos(0))  # 1
 ```
 
 ## `tan(v)`
@@ -61,7 +61,7 @@ print(cos(0))  // 1
 Math: tangent, in radians.
 
 ```
-print(tan(0))  // 0
+print(tan(0))  # 0
 ```
 
 ## `min(a, b)`
@@ -69,7 +69,7 @@ print(tan(0))  // 0
 Math: smaller of two numbers.
 
 ```
-print(min(3, 7))  // 3
+print(min(3, 7))  # 3
 ```
 
 ## `max(a, b)`
@@ -77,7 +77,7 @@ print(min(3, 7))  // 3
 Math: larger of two numbers.
 
 ```
-print(max(3, 7))  // 7
+print(max(3, 7))  # 7
 ```
 
 ## `clamp(v, lo, hi)`
@@ -85,7 +85,7 @@ print(max(3, 7))  // 7
 Math: keeps a number inside a range.
 
 ```
-print(clamp(12, 0, 10))  // 10
+print(clamp(12, 0, 10))  # 10
 ```
 
 ## `sum(xs)`
@@ -93,7 +93,7 @@ print(clamp(12, 0, 10))  // 10
 Math: adds up a list.
 
 ```
-print(sum([1, 2, 3]))  // 6
+print(sum([1, 2, 3]))  # 6
 ```
 
 ## `trim(s)`
@@ -101,7 +101,7 @@ print(sum([1, 2, 3]))  // 6
 Strings: removes outer spaces.
 
 ```
-print(trim("  hi  "))  // hi
+print(trim("  hi  "))  # hi
 ```
 
 ## `starts_with(s, p)`
@@ -109,7 +109,7 @@ print(trim("  hi  "))  // hi
 Strings: checks a prefix.
 
 ```
-print(starts_with("lime", "li"))  // true
+print(starts_with("lime", "li"))  # true
 ```
 
 ## `ends_with(s, p)`
@@ -117,7 +117,7 @@ print(starts_with("lime", "li"))  // true
 Strings: checks a suffix.
 
 ```
-print(ends_with("lime", "me"))  // true
+print(ends_with("lime", "me"))  # true
 ```
 
 ## `replace(s, a, b)`
@@ -125,7 +125,7 @@ print(ends_with("lime", "me"))  // true
 Strings: replaces every match.
 
 ```
-print(replace("a-b-c", "-", "+"))  // a+b+c
+print(replace("a-b-c", "-", "+"))  # a+b+c
 ```
 
 ## `repeat(s, n)`
@@ -133,7 +133,7 @@ print(replace("a-b-c", "-", "+"))  // a+b+c
 Strings: repeats a string.
 
 ```
-print(repeat("ab", 3))  // ababab
+print(repeat("ab", 3))  # ababab
 ```
 
 ## `find(s, p)`
@@ -141,7 +141,7 @@ print(repeat("ab", 3))  // ababab
 Strings: position of a match, or -1.
 
 ```
-print(find("lime", "m"))  // 2
+print(find("lime", "m"))  # 2
 ```
 
 ## `chars(s)`
@@ -149,7 +149,7 @@ print(find("lime", "m"))  // 2
 Strings: splits into characters.
 
 ```
-print(chars("abc"))  // [a, b, c]
+print(chars("abc"))  # [a, b, c]
 ```
 
 ## `pad_left(s, n, c)`
@@ -157,7 +157,7 @@ print(chars("abc"))  // [a, b, c]
 Strings: pads the start.
 
 ```
-print(pad_left("7", 3, "0"))  // 007
+print(pad_left("7", 3, "0"))  # 007
 ```
 
 ## `pad_right(s, n, c)`
@@ -165,7 +165,7 @@ print(pad_left("7", 3, "0"))  // 007
 Strings: pads the end.
 
 ```
-print(pad_right("7", 3, "."))  // 7..
+print(pad_right("7", 3, "."))  # 7..
 ```
 
 ## `capitalize(s)`
@@ -173,7 +173,7 @@ print(pad_right("7", 3, "."))  // 7..
 Strings: uppercases the first letter.
 
 ```
-print(capitalize("lime"))  // Lime
+print(capitalize("lime"))  # Lime
 ```
 
 ## `first(xs)`
@@ -181,7 +181,7 @@ print(capitalize("lime"))  // Lime
 Lists: first item, or nil.
 
 ```
-print(first([4, 5]))  // 4
+print(first([4, 5]))  # 4
 ```
 
 ## `last(xs)`
@@ -189,7 +189,7 @@ print(first([4, 5]))  // 4
 Lists: last item, or nil.
 
 ```
-print(last([4, 5]))  // 5
+print(last([4, 5]))  # 5
 ```
 
 ## `slice(xs, a, b)`
@@ -197,7 +197,7 @@ print(last([4, 5]))  // 5
 Lists: copies part of a list.
 
 ```
-print(slice([1, 2, 3, 4], 1, 3))  // [2, 3]
+print(slice([1, 2, 3, 4], 1, 3))  # [2, 3]
 ```
 
 ## `unique(xs)`
@@ -205,7 +205,7 @@ print(slice([1, 2, 3, 4], 1, 3))  // [2, 3]
 Lists: removes duplicates.
 
 ```
-print(unique([1, 2, 1]))  // [1, 2]
+print(unique([1, 2, 1]))  # [1, 2]
 ```
 
 ## `flatten(xs)`
@@ -213,7 +213,7 @@ print(unique([1, 2, 1]))  // [1, 2]
 Lists: flattens one level.
 
 ```
-print(flatten([[1], [2, 3]]))  // [1, 2, 3]
+print(flatten([[1], [2, 3]]))  # [1, 2, 3]
 ```
 
 ## `zip(a, b)`
@@ -221,7 +221,7 @@ print(flatten([[1], [2, 3]]))  // [1, 2, 3]
 Lists: pairs up two lists.
 
 ```
-print(zip([1, 2], [3, 4]))  // [[1, 3], [2, 4]]
+print(zip([1, 2], [3, 4]))  # [[1, 3], [2, 4]]
 ```
 
 ## `count(xs, v)`
@@ -229,7 +229,7 @@ print(zip([1, 2], [3, 4]))  // [[1, 3], [2, 4]]
 Lists: counts matching items.
 
 ```
-print(count([1, 2, 1], 1))  // 2
+print(count([1, 2, 1], 1))  # 2
 ```
 
 ## `insert(xs, i, v)`
@@ -247,7 +247,7 @@ print(xs)
 Lists: removes and returns an item.
 
 ```
-print(remove_at([7, 8], 0))  // 7
+print(remove_at([7, 8], 0))  # 7
 ```
 
 ## `values(m)`
@@ -255,7 +255,7 @@ print(remove_at([7, 8], 0))  // 7
 Maps: list of values.
 
 ```
-print(values({"a": 1}))  // [1]
+print(values({"a": 1}))  # [1]
 ```
 
 ## `has(m, k)`
@@ -263,7 +263,7 @@ print(values({"a": 1}))  // [1]
 Maps: checks for a key.
 
 ```
-print(has({"a": 1}, "a"))  // true
+print(has({"a": 1}, "a"))  # true
 ```
 
 ## `remove(m, k)`
@@ -271,7 +271,7 @@ print(has({"a": 1}, "a"))  // true
 Maps: deletes a key.
 
 ```
-print(remove({"a": 1}, "a"))  // true
+print(remove({"a": 1}, "a"))  # true
 ```
 
 ## `entries(m)`
@@ -279,5 +279,5 @@ print(remove({"a": 1}, "a"))  // true
 Maps: list of key and value pairs.
 
 ```
-print(entries({"a": 1}))  // [[a, 1]]
+print(entries({"a": 1}))  # [[a, 1]]
 ```
