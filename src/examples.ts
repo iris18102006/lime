@@ -307,4 +307,8 @@ for row in lines("one\\ntwo\\nthree") {
 let mine = merge(base, {"size": 16})
 print(mine["theme"], mine["size"])
 `,
+
+  "Search a list": `let fruit = ["lime", "kiwi", "fig"]
+print(index_of(fruit, "kiwi"))
+`,
 };
