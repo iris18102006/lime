@@ -401,3 +401,11 @@ Splits a list into groups of n.
 ```
 print(chunk([1, 2, 3], 2))  # [[1, 2], [3]]
 ```
+
+## `words(s)`
+
+Splits text on whitespace.
+
+```
+print(words("hi  there"))  # [hi, there]
+```
