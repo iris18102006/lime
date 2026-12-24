@@ -377,3 +377,11 @@ First position of a value, or -1.
 ```
 print(index_of([5, 6], 6))  # 1
 ```
+
+## `take(xs, n)`
+
+First n items.
+
+```
+print(take([1, 2, 3], 2))  # [1, 2]
+```
