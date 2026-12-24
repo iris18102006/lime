@@ -601,4 +601,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, n]) => list(xs, "take").slice(0, count_(n, "take")),
   });
+
+  globals.define("drop", {
+    kind: "native",
+    name: "drop",
+    arity: 2,
+    call: ([xs, n]) => list(xs, "drop").slice(count_(n, "drop")),
+  });
 }
