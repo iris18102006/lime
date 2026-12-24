@@ -316,4 +316,13 @@ print(index_of(fruit, "kiwi"))
   print(x, is_digit(x))
 }
 `,
+
+  "Sort names": `let a = "mira"
+let b = "arta"
+if a > b {
+  print(b, a)
+} else {
+  print(a, b)
+}
+`,
 };
