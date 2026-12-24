@@ -566,4 +566,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => Math.hypot(number(a, "hypot"), number(b, "hypot")),
   });
+
+  globals.define("average", {
+    kind: "native",
+    name: "average",
+    arity: 1,
+    call: ([xs]) => ((ns: number[]) => ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null)(list(xs, "average").map((x) => number(x, "average"))),
+  });
 }
