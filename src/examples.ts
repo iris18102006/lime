@@ -338,4 +338,7 @@ print(cart["milk"])
   print(cbrt(n))
 }
 `,
+
+  "Empty check": `print(is_empty([]), is_empty("lime"))
+`,
 };
