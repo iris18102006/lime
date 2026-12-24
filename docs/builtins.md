@@ -361,3 +361,11 @@ Middle value, nil when empty.
 ```
 print(median([3, 1, 2]))  # 2
 ```
+
+## `product(xs)`
+
+Multiplies a list of numbers.
+
+```
+print(product([2, 3, 4]))  # 24
+```
