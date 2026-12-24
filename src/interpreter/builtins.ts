@@ -650,4 +650,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => new Map([...dict(a, "merge"), ...dict(b, "merge")]),
   });
+
+  globals.define("is_empty", {
+    kind: "native",
+    name: "is_empty",
+    arity: 1,
+    call: ([x]) => (x instanceof Map ? x.size : typeof x === "string" ? x.length : list(x, "is_empty").length) === 0,
+  });
 }
