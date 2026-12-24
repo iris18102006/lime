@@ -313,3 +313,11 @@ Checks for a prime number.
 ```
 print(is_prime(7))  # true
 ```
+
+## `exp(x)`
+
+E to the power of x.
+
+```
+print(exp(0))  # 1
+```
