@@ -283,4 +283,7 @@ print(average(marks), median(marks))
 print(take(times, 3))
 print(drop(times, 3))
 `,
+
+  "Title case": `print(title("the lime programming language"))
+`,
 };
