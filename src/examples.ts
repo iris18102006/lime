@@ -268,4 +268,7 @@ print(tally["a"], tally["n"])
   print(n, factorial(n))
 }
 `,
+
+  "Right triangle": `print(hypot(5, 12))
+`,
 };
