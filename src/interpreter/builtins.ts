@@ -594,4 +594,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, v]) => list(xs, "index_of").findIndex((x) => equals(x, v)),
   });
+
+  globals.define("take", {
+    kind: "native",
+    name: "take",
+    arity: 2,
+    call: ([xs, n]) => list(xs, "take").slice(0, count_(n, "take")),
+  });
 }
