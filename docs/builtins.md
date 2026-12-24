@@ -425,3 +425,11 @@ Capitalizes every word.
 ```
 print(title("hello lime"))  # Hello Lime
 ```
+
+## `is_digit(s)`
+
+True if the text is only digits.
+
+```
+print(is_digit("42"))  # true
+```
