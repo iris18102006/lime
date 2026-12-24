@@ -441,3 +441,11 @@ Joins two maps, the second wins.
 ```
 print(len(merge({"a": 1}, {"b": 2})))  # 2
 ```
+
+## `is_empty(x)`
+
+True for an empty list, string or map.
+
+```
+print(is_empty([]))  # true
+```
