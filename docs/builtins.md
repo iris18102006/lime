@@ -305,3 +305,11 @@ N! for n up to 170.
 ```
 print(factorial(5))  # 120
 ```
+
+## `is_prime(n)`
+
+Checks for a prime number.
+
+```
+print(is_prime(7))  # true
+```
