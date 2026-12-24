@@ -573,4 +573,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => ((ns: number[]) => ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null)(list(xs, "average").map((x) => number(x, "average"))),
   });
+
+  globals.define("median", {
+    kind: "native",
+    name: "median",
+    arity: 1,
+    call: ([xs]) => ((ns: number[]) => { if (!ns.length) return null; const m = Math.floor(ns.length / 2); return ns.length % 2 ? ns[m] : (ns[m - 1] + ns[m]) / 2; })(list(xs, "median").map((x) => number(x, "median")).sort((a, b) => a - b)),
+  });
 }
