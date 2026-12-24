@@ -286,4 +286,13 @@ print(drop(times, 3))
 
   "Title case": `print(title("the lime programming language"))
 `,
+
+  "Longest word": `let best = ""
+for w in words("lime is a tiny language") {
+  if len(w) > len(best) {
+    best = w
+  }
+}
+print(best)
+`,
 };
