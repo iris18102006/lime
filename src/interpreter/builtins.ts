@@ -510,4 +510,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([m]) => [...dict(m, "entries")].map(([k, v]) => [k, v]),
   });
+
+  globals.define("gcd", {
+    kind: "native",
+    name: "gcd",
+    arity: 2,
+    call: ([a, b]) => ((a: number, b: number) => { while (b) [a, b] = [b, a % b]; return a; })(((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("gcd() expects a whole number from 0 to 1000000000"); return x; })(number(a, "gcd")), ((x: number) => { if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000) throw new Error("gcd() expects a whole number from 0 to 1000000000"); return x; })(number(b, "gcd"))),
+  });
 }
