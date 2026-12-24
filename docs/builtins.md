@@ -409,3 +409,11 @@ Splits text on whitespace.
 ```
 print(words("hi  there"))  # [hi, there]
 ```
+
+## `lines(s)`
+
+Splits text into lines.
+
+```
+print(len(lines("a\nb")))  # 2
+```
