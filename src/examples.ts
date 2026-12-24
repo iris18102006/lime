@@ -295,4 +295,11 @@ for w in words("lime is a tiny language") {
 }
 print(best)
 `,
+
+  "Line numbers": `let n = 1
+for row in lines("one\\ntwo\\nthree") {
+  print(n, row)
+  n += 1
+}
+`,
 };
