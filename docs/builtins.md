@@ -345,3 +345,11 @@ Length of the hypotenuse.
 ```
 print(hypot(3, 4))  # 5
 ```
+
+## `average(xs)`
+
+Mean of a list, nil when empty.
+
+```
+print(average([2, 4, 6]))  # 4
+```
