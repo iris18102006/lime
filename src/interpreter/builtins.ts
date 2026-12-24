@@ -622,4 +622,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => text(s, "words").split(/\s+/).filter(Boolean),
   });
+
+  globals.define("lines", {
+    kind: "native",
+    name: "lines",
+    arity: 1,
+    call: ([s]) => text(s, "lines").split("\n"),
+  });
 }
