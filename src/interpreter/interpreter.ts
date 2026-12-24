@@ -171,15 +171,21 @@ export class Interpreter {
 
       case "setIndex": {
         const target = this.evaluate(expr.target);
-        if (target instanceof Map) {
-          const key = this.key(this.evaluate(expr.index));
+        const index = this.evaluate(expr.index);
+        // target and index are evaluated once, so xs[pop(i)] += 1 behaves
+        const next = (current: Value): Value => {
           const value = this.evaluate(expr.value);
+          return expr.op ? this.binary(expr.op, current, value) : value;
+        };
+        if (target instanceof Map) {
+          const key = this.key(index);
+          const value = next(target.get(key) ?? null);
           target.set(key, value);
           return value;
         }
         if (!Array.isArray(target)) throw new Error("Can only assign into lists and maps");
-        const at = this.position(this.evaluate(expr.index), target.length);
-        const value = this.evaluate(expr.value);
+        const at = this.position(index, target.length);
+        const value = next(target[at]);
         target[at] = value;
         return value;
       }
@@ -212,55 +218,7 @@ export class Interpreter {
         const l = this.evaluate(expr.left);
         const r = this.evaluate(expr.right);
 
-        switch (expr.op) {
-          case "+": {
-            if (Array.isArray(l) && Array.isArray(r)) return [...l, ...r];
-            if (typeof l === "number" && typeof r === "number") return l + r;
-            if (typeof l === "string" || typeof r === "string") {
-              return stringify(l) + stringify(r);
-            }
-            throw new Error("Operands of '+' must be numbers or strings");
-          }
-          case "-": {
-            const [a, b] = this.numbers("-", l, r);
-            return a - b;
-          }
-          case "*": {
-            const [a, b] = this.numbers("*", l, r);
-            return a * b;
-          }
-          case "/": {
-            const [a, b] = this.numbers("/", l, r);
-            if (b === 0) throw new Error("Division by zero");
-            return a / b;
-          }
-          case "%": {
-            const [a, b] = this.numbers("%", l, r);
-            if (b === 0) throw new Error("Division by zero");
-            return a % b;
-          }
-          case "<": {
-            const [a, b] = this.comparable("<", l, r);
-            return a < b;
-          }
-          case "<=": {
-            const [a, b] = this.comparable("<=", l, r);
-            return a <= b;
-          }
-          case ">": {
-            const [a, b] = this.comparable(">", l, r);
-            return a > b;
-          }
-          case ">=": {
-            const [a, b] = this.comparable(">=", l, r);
-            return a >= b;
-          }
-          case "==":
-            return equals(l, r);
-          case "!=":
-            return !equals(l, r);
-        }
-        throw new Error(`Unknown operator '${expr.op}'`);
+        return this.binary(expr.op, l, r);
       }
 
       case "call": {
@@ -269,6 +227,58 @@ export class Interpreter {
         return this.invoke(callee, args);
       }
     }
+  }
+
+  private binary(op: string, l: Value, r: Value): Value {
+    switch (op) {
+      case "+": {
+        if (Array.isArray(l) && Array.isArray(r)) return [...l, ...r];
+        if (typeof l === "number" && typeof r === "number") return l + r;
+        if (typeof l === "string" || typeof r === "string") {
+          return stringify(l) + stringify(r);
+        }
+        throw new Error("Operands of '+' must be numbers or strings");
+      }
+      case "-": {
+        const [a, b] = this.numbers("-", l, r);
+        return a - b;
+      }
+      case "*": {
+        const [a, b] = this.numbers("*", l, r);
+        return a * b;
+      }
+      case "/": {
+        const [a, b] = this.numbers("/", l, r);
+        if (b === 0) throw new Error("Division by zero");
+        return a / b;
+      }
+      case "%": {
+        const [a, b] = this.numbers("%", l, r);
+        if (b === 0) throw new Error("Division by zero");
+        return a % b;
+      }
+      case "<": {
+        const [a, b] = this.comparable("<", l, r);
+        return a < b;
+      }
+      case "<=": {
+        const [a, b] = this.comparable("<=", l, r);
+        return a <= b;
+      }
+      case ">": {
+        const [a, b] = this.comparable(">", l, r);
+        return a > b;
+      }
+      case ">=": {
+        const [a, b] = this.comparable(">=", l, r);
+        return a >= b;
+      }
+      case "==":
+        return equals(l, r);
+      case "!=":
+        return !equals(l, r);
+    }
+    throw new Error(`Unknown operator '${op}'`);
   }
 
   private invoke(callee: Value, args: Value[]): Value {
