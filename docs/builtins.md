@@ -353,3 +353,11 @@ Mean of a list, nil when empty.
 ```
 print(average([2, 4, 6]))  # 4
 ```
+
+## `median(xs)`
+
+Middle value, nil when empty.
+
+```
+print(median([3, 1, 2]))  # 2
+```
