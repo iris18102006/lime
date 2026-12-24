@@ -615,4 +615,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, n]) => ((items: Value[], size: number) => { if (size < 1) throw new Error("chunk() size must be at least 1"); return Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size)); })(list(xs, "chunk"), count_(n, "chunk")),
   });
+
+  globals.define("words", {
+    kind: "native",
+    name: "words",
+    arity: 1,
+    call: ([s]) => text(s, "words").split(/\s+/).filter(Boolean),
+  });
 }
