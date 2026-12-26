@@ -545,3 +545,11 @@ Drops a suffix if present.
 ```
 print(remove_suffix("lime.lime", ".lime"))  # lime
 ```
+
+## `log2(x)`
+
+Base 2 logarithm.
+
+```
+print(log2(8))  # 3
+```
