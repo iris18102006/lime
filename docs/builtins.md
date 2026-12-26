@@ -641,3 +641,11 @@ Writes a number in base 16.
 ```
 print(to_hex(255))  # ff
 ```
+
+## `compact(xs)`
+
+Removes nil values.
+
+```
+print(compact([1, nil, 2]))  # [1, 2]
+```
