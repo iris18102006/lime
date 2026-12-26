@@ -489,3 +489,11 @@ Checks for only letters.
 ```
 print(is_alpha("çaj"))  # true
 ```
+
+## `is_space(s)`
+
+Checks for only whitespace.
+
+```
+print(is_space("  "))  # true
+```
