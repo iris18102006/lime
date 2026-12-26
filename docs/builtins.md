@@ -617,3 +617,11 @@ Splits a small whole number into digits.
 ```
 print(digits(305))  # [3, 0, 5]
 ```
+
+## `to_fixed(x, n)`
+
+Formats with n decimals.
+
+```
+print(to_fixed(2.5, 2))  # 2.50
+```
