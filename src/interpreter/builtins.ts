@@ -720,4 +720,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => String.fromCodePoint(count_(n, "from_char_code")),
   });
+
+  globals.define("truncate", {
+    kind: "native",
+    name: "truncate",
+    arity: 2,
+    call: ([s, n]) => [...text(s, "truncate")].slice(0, count_(n, "truncate")).join(""),
+  });
 }
