@@ -839,4 +839,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "max_of").reduce<number | null>((m, x) => (m === null ? number(x, "max_of") : Math.max(m, number(x, "max_of"))), null),
   });
+
+  globals.define("min_of", {
+    kind: "native",
+    name: "min_of",
+    arity: 1,
+    call: ([xs]) => list(xs, "min_of").reduce<number | null>((m, x) => (m === null ? number(x, "min_of") : Math.min(m, number(x, "min_of"))), null),
+  });
 }
