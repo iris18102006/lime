@@ -665,3 +665,11 @@ Smallest number in a list.
 ```
 print(min_of([2, 9, 4]))  # 2
 ```
+
+## `rotate(xs, n)`
+
+Moves the first n items to the end.
+
+```
+print(rotate([1, 2, 3], 1))  # [2, 3, 1]
+```
