@@ -699,4 +699,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => /^\s+$/.test(text(s, "is_space")),
   });
+
+  globals.define("swap_case", {
+    kind: "native",
+    name: "swap_case",
+    arity: 1,
+    call: ([s]) => [...text(s, "swap_case")].map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())).join(""),
+  });
 }
