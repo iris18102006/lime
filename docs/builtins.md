@@ -657,3 +657,11 @@ Largest number in a list.
 ```
 print(max_of([2, 9, 4]))  # 9
 ```
+
+## `min_of(xs)`
+
+Smallest number in a list.
+
+```
+print(min_of([2, 9, 4]))  # 2
+```
