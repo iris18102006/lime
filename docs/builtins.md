@@ -721,3 +721,11 @@ Swaps keys and values.
 ```
 print(invert({"a": "x"}))  # {x: a}
 ```
+
+## `get(m, k, d)`
+
+Reads a key with a fallback.
+
+```
+print(get({"a": 1}, "b", 0))  # 0
+```
