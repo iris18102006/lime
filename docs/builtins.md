@@ -569,3 +569,11 @@ Inverse cosine.
 ```
 print(acos(1))  # 0
 ```
+
+## `atan(x)`
+
+Inverse tangent.
+
+```
+print(atan(0))  # 0
+```
