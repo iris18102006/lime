@@ -776,4 +776,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([y, x]) => Math.atan2(number(y, "atan2"), number(x, "atan2")),
   });
+
+  globals.define("degrees", {
+    kind: "native",
+    name: "degrees",
+    arity: 1,
+    call: ([r]) => (number(r, "degrees") * 180) / Math.PI,
+  });
 }
