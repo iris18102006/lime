@@ -457,3 +457,11 @@ Checks if a number is even.
 ```
 print(is_even(4))  # true
 ```
+
+## `is_odd(n)`
+
+Checks if a number is odd.
+
+```
+print(is_odd(-3))  # true
+```
