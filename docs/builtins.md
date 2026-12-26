@@ -521,3 +521,11 @@ Turns a code into a character.
 ```
 print(from_char_code(65))  # A
 ```
+
+## `truncate(s, n)`
+
+Keeps the first n characters.
+
+```
+print(truncate("lime", 2))  # li
+```
