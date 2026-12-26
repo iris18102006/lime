@@ -625,3 +625,11 @@ Formats with n decimals.
 ```
 print(to_fixed(2.5, 2))  # 2.50
 ```
+
+## `to_binary(n)`
+
+Writes a number in base 2.
+
+```
+print(to_binary(5))  # 101
+```
