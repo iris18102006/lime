@@ -577,3 +577,11 @@ Inverse tangent.
 ```
 print(atan(0))  # 0
 ```
+
+## `atan2(y, x)`
+
+Angle of the point (x, y).
+
+```
+print(atan2(0, 1))  # 0
+```
