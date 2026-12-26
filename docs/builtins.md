@@ -497,3 +497,11 @@ Checks for only whitespace.
 ```
 print(is_space("  "))  # true
 ```
+
+## `swap_case(s)`
+
+Flips upper and lower case.
+
+```
+print(swap_case("aB"))  # Ab
+```
