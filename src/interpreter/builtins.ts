@@ -825,4 +825,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => count_(n, "to_hex").toString(16),
   });
+
+  globals.define("compact", {
+    kind: "native",
+    name: "compact",
+    arity: 1,
+    call: ([xs]) => list(xs, "compact").filter((x) => x !== null),
+  });
 }
