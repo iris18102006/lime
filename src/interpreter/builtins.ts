@@ -748,4 +748,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => Math.log2(number(x, "log2")),
   });
+
+  globals.define("asin", {
+    kind: "native",
+    name: "asin",
+    arity: 1,
+    call: ([x]) => Math.asin(number(x, "asin")),
+  });
 }
