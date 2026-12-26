@@ -755,4 +755,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => Math.asin(number(x, "asin")),
   });
+
+  globals.define("acos", {
+    kind: "native",
+    name: "acos",
+    arity: 1,
+    call: ([x]) => Math.acos(number(x, "acos")),
+  });
 }
