@@ -553,3 +553,11 @@ Base 2 logarithm.
 ```
 print(log2(8))  # 3
 ```
+
+## `asin(x)`
+
+Inverse sine.
+
+```
+print(asin(0))  # 0
+```
