@@ -649,3 +649,11 @@ Removes nil values.
 ```
 print(compact([1, nil, 2]))  # [1, 2]
 ```
+
+## `max_of(xs)`
+
+Largest number in a list.
+
+```
+print(max_of([2, 9, 4]))  # 9
+```
