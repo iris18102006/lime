@@ -846,4 +846,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "min_of").reduce<number | null>((m, x) => (m === null ? number(x, "min_of") : Math.min(m, number(x, "min_of"))), null),
   });
+
+  globals.define("rotate", {
+    kind: "native",
+    name: "rotate",
+    arity: 2,
+    call: ([xs, n]) => ((a: Value[], k: number) => { const i = a.length ? k % a.length : 0; return [...a.slice(i), ...a.slice(0, i)]; })(list(xs, "rotate"), count_(n, "rotate")),
+  });
 }
