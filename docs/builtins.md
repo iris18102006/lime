@@ -737,3 +737,11 @@ Splits a list into matches and the rest.
 ```
 print(partition([1, 2, 3], is_odd))  # [[1, 3], [2]]
 ```
+
+## `every(xs, fn)`
+
+True if every item passes.
+
+```
+print(every([2, 4], is_even))  # true
+```
