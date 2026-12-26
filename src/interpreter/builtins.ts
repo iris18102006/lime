@@ -685,4 +685,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => /^[a-z]+$/.test(text(s, "is_lower")),
   });
+
+  globals.define("is_alpha", {
+    kind: "native",
+    name: "is_alpha",
+    arity: 1,
+    call: ([s]) => /^\p{L}+$/u.test(text(s, "is_alpha")),
+  });
 }
