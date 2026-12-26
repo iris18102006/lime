@@ -734,4 +734,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([s, p]) => ((a: string, b: string) => (a.startsWith(b) ? a.slice(b.length) : a))(text(s, "remove_prefix"), text(p, "remove_prefix")),
   });
+
+  globals.define("remove_suffix", {
+    kind: "native",
+    name: "remove_suffix",
+    arity: 2,
+    call: ([s, p]) => ((a: string, b: string) => (b && a.endsWith(b) ? a.slice(0, -b.length) : a))(text(s, "remove_suffix"), text(p, "remove_suffix")),
+  });
 }
