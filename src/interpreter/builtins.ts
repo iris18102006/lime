@@ -804,4 +804,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => [...String(count_(n, "digits"))].map(Number),
   });
+
+  globals.define("to_fixed", {
+    kind: "native",
+    name: "to_fixed",
+    arity: 2,
+    call: ([x, n]) => number(x, "to_fixed").toFixed(Math.min(count_(n, "to_fixed"), 20)),
+  });
 }
