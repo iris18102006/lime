@@ -465,3 +465,11 @@ Checks if a number is odd.
 ```
 print(is_odd(-3))  # true
 ```
+
+## `is_upper(s)`
+
+Checks for only A-Z.
+
+```
+print(is_upper("AB"))  # true
+```
