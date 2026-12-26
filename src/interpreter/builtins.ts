@@ -818,4 +818,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => count_(n, "to_binary").toString(2),
   });
+
+  globals.define("to_hex", {
+    kind: "native",
+    name: "to_hex",
+    arity: 1,
+    call: ([n]) => count_(n, "to_hex").toString(16),
+  });
 }
