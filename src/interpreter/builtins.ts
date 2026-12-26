@@ -895,4 +895,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([m]) => new Map([...dict(m, "invert")].map(([k, v]): [string, Value] => [stringify(v), k])),
   });
+
+  globals.define("get", {
+    kind: "native",
+    name: "get",
+    arity: 3,
+    call: ([m, k, d]) => dict(m, "get").has(stringify(k)) ? dict(m, "get").get(stringify(k))! : d,
+  });
 }
