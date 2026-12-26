@@ -713,3 +713,11 @@ Builds a map from pairs.
 ```
 print(from_entries([["a", 1]]))  # {a: 1}
 ```
+
+## `invert(m)`
+
+Swaps keys and values.
+
+```
+print(invert({"a": "x"}))  # {x: a}
+```
