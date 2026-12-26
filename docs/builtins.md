@@ -585,3 +585,11 @@ Angle of the point (x, y).
 ```
 print(atan2(0, 1))  # 0
 ```
+
+## `degrees(r)`
+
+Radians to degrees.
+
+```
+print(degrees(0))  # 0
+```
