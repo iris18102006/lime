@@ -529,3 +529,11 @@ Keeps the first n characters.
 ```
 print(truncate("lime", 2))  # li
 ```
+
+## `remove_prefix(s, p)`
+
+Drops a prefix if present.
+
+```
+print(remove_prefix("unfair", "un"))  # fair
+```
