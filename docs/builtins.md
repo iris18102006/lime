@@ -601,3 +601,11 @@ Degrees to radians.
 ```
 print(radians(0))  # 0
 ```
+
+## `pi()`
+
+The constant pi.
+
+```
+print(floor(pi()))  # 3
+```
