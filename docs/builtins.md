@@ -697,3 +697,11 @@ Items from either list, once each.
 ```
 print(union([1, 2], [2, 3]))  # [1, 2, 3]
 ```
+
+## `frequencies(xs)`
+
+Counts how often each item appears.
+
+```
+print(frequencies(["a", "b", "a"]))  # {a: 2, b: 1}
+```
