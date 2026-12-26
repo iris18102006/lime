@@ -706,4 +706,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => [...text(s, "swap_case")].map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())).join(""),
   });
+
+  globals.define("char_code", {
+    kind: "native",
+    name: "char_code",
+    arity: 1,
+    call: ([s]) => text(s, "char_code").codePointAt(0) ?? null,
+  });
 }
