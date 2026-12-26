@@ -753,3 +753,11 @@ True if any item passes.
 ```
 print(some([1, 2], is_even))  # true
 ```
+
+## `find_first(xs, fn)`
+
+First item that passes, or nil.
+
+```
+print(find_first([1, 2, 3], is_even))  # 2
+```
