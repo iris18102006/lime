@@ -505,3 +505,11 @@ Flips upper and lower case.
 ```
 print(swap_case("aB"))  # Ab
 ```
+
+## `char_code(s)`
+
+Gives the code of the first character.
+
+```
+print(char_code("A"))  # 65
+```
