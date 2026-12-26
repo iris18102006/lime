@@ -340,7 +340,10 @@ export function defineBuiltins(
     kind: "native",
     name: "clamp",
     arity: 3,
-    call: ([v, lo, hi]) => Math.min(Math.max(number(v, "clamp"), number(lo, "clamp")), number(hi, "clamp")),
+    call: ([v, lo, hi]) => {
+      if (number(lo, "clamp") > number(hi, "clamp")) throw new Error("clamp() needs lo <= hi");
+      return Math.min(Math.max(number(v, "clamp"), number(lo, "clamp")), number(hi, "clamp"));
+    },
   });
 
   globals.define("sum", {
