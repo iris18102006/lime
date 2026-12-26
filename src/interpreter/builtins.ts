@@ -664,4 +664,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => number(n, "is_even") % 2 === 0,
   });
+
+  globals.define("is_odd", {
+    kind: "native",
+    name: "is_odd",
+    arity: 1,
+    call: ([n]) => Math.abs(number(n, "is_odd") % 2) === 1,
+  });
 }
