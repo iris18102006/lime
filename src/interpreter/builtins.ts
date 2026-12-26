@@ -657,4 +657,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => (x instanceof Map ? x.size : typeof x === "string" ? x.length : list(x, "is_empty").length) === 0,
   });
+
+  globals.define("is_even", {
+    kind: "native",
+    name: "is_even",
+    arity: 1,
+    call: ([n]) => number(n, "is_even") % 2 === 0,
+  });
 }
