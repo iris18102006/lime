@@ -811,4 +811,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([x, n]) => number(x, "to_fixed").toFixed(Math.min(count_(n, "to_fixed"), 20)),
   });
+
+  globals.define("to_binary", {
+    kind: "native",
+    name: "to_binary",
+    arity: 1,
+    call: ([n]) => count_(n, "to_binary").toString(2),
+  });
 }
