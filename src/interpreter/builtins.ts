@@ -853,4 +853,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, n]) => ((a: Value[], k: number) => { const i = a.length ? k % a.length : 0; return [...a.slice(i), ...a.slice(0, i)]; })(list(xs, "rotate"), count_(n, "rotate")),
   });
+
+  globals.define("difference", {
+    kind: "native",
+    name: "difference",
+    arity: 2,
+    call: ([a, b]) => list(a, "difference").filter((x) => !list(b, "difference").some((y) => equals(x, y))),
+  });
 }
