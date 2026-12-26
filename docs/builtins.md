@@ -681,3 +681,11 @@ Items in a but not in b.
 ```
 print(difference([1, 2, 3], [2]))  # [1, 3]
 ```
+
+## `intersection(a, b)`
+
+Items in both lists.
+
+```
+print(intersection([1, 2, 3], [3, 1]))  # [1, 3]
+```
