@@ -762,4 +762,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([x]) => Math.acos(number(x, "acos")),
   });
+
+  globals.define("atan", {
+    kind: "native",
+    name: "atan",
+    arity: 1,
+    call: ([x]) => Math.atan(number(x, "atan")),
+  });
 }
