@@ -902,4 +902,11 @@ export function defineBuiltins(
     arity: 3,
     call: ([m, k, d]) => dict(m, "get").has(stringify(k)) ? dict(m, "get").get(stringify(k))! : d,
   });
+
+  globals.define("partition", {
+    kind: "native",
+    name: "partition",
+    arity: 2,
+    call: ([xs, fn]) => ((a: Value[]) => { const yes: Value[] = [], no: Value[] = []; for (const x of a) { const r = invoke(fn, [x]); (r !== null && r !== false ? yes : no).push(x); } return [yes, no]; })(list(xs, "partition")),
+  });
 }
