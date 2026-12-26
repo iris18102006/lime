@@ -609,3 +609,11 @@ The constant pi.
 ```
 print(floor(pi()))  # 3
 ```
+
+## `digits(n)`
+
+Splits a small whole number into digits.
+
+```
+print(digits(305))  # [3, 0, 5]
+```
