@@ -888,4 +888,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => new Map(list(xs, "from_entries").map((p): [string, Value] => { const [k, v] = list(p, "from_entries"); return [stringify(k), v ?? null]; })),
   });
+
+  globals.define("invert", {
+    kind: "native",
+    name: "invert",
+    arity: 1,
+    call: ([m]) => new Map([...dict(m, "invert")].map(([k, v]): [string, Value] => [stringify(v), k])),
+  });
 }
