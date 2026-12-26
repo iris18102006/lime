@@ -713,4 +713,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([s]) => text(s, "char_code").codePointAt(0) ?? null,
   });
+
+  globals.define("from_char_code", {
+    kind: "native",
+    name: "from_char_code",
+    arity: 1,
+    call: ([n]) => String.fromCodePoint(count_(n, "from_char_code")),
+  });
 }
