@@ -481,3 +481,11 @@ Checks for only a-z.
 ```
 print(is_lower("ab"))  # true
 ```
+
+## `is_alpha(s)`
+
+Checks for only letters.
+
+```
+print(is_alpha("çaj"))  # true
+```
