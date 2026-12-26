@@ -916,4 +916,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([xs, fn]) => list(xs, "every").every((x) => { const r = invoke(fn, [x]); return r !== null && r !== false; }),
   });
+
+  globals.define("some", {
+    kind: "native",
+    name: "some",
+    arity: 2,
+    call: ([xs, fn]) => list(xs, "some").some((x) => { const r = invoke(fn, [x]); return r !== null && r !== false; }),
+  });
 }
