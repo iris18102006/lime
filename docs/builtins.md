@@ -705,3 +705,11 @@ Counts how often each item appears.
 ```
 print(frequencies(["a", "b", "a"]))  # {a: 2, b: 1}
 ```
+
+## `from_entries(xs)`
+
+Builds a map from pairs.
+
+```
+print(from_entries([["a", 1]]))  # {a: 1}
+```
