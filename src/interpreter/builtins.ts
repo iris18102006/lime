@@ -741,4 +741,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([s, p]) => ((a: string, b: string) => (b && a.endsWith(b) ? a.slice(0, -b.length) : a))(text(s, "remove_suffix"), text(p, "remove_suffix")),
   });
+
+  globals.define("log2", {
+    kind: "native",
+    name: "log2",
+    arity: 1,
+    call: ([x]) => Math.log2(number(x, "log2")),
+  });
 }
