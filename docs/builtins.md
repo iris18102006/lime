@@ -513,3 +513,11 @@ Gives the code of the first character.
 ```
 print(char_code("A"))  # 65
 ```
+
+## `from_char_code(n)`
+
+Turns a code into a character.
+
+```
+print(from_char_code(65))  # A
+```
