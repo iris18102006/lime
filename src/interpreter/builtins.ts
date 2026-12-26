@@ -867,4 +867,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => list(a, "intersection").filter((x) => list(b, "intersection").some((y) => equals(x, y))),
   });
+
+  globals.define("union", {
+    kind: "native",
+    name: "union",
+    arity: 2,
+    call: ([a, b]) => [...list(a, "union"), ...list(b, "union")].filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
+  });
 }
