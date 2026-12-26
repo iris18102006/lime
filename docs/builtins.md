@@ -561,3 +561,11 @@ Inverse sine.
 ```
 print(asin(0))  # 0
 ```
+
+## `acos(x)`
+
+Inverse cosine.
+
+```
+print(acos(1))  # 0
+```
