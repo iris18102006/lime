@@ -745,3 +745,11 @@ True if every item passes.
 ```
 print(every([2, 4], is_even))  # true
 ```
+
+## `some(xs, fn)`
+
+True if any item passes.
+
+```
+print(some([1, 2], is_even))  # true
+```
