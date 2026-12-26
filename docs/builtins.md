@@ -633,3 +633,11 @@ Writes a number in base 2.
 ```
 print(to_binary(5))  # 101
 ```
+
+## `to_hex(n)`
+
+Writes a number in base 16.
+
+```
+print(to_hex(255))  # ff
+```
