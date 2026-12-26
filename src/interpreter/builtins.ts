@@ -881,4 +881,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "frequencies").reduce<Map<string, Value>>((m, x) => m.set(stringify(x), ((m.get(stringify(x)) as number) ?? 0) + 1), new Map()),
   });
+
+  globals.define("from_entries", {
+    kind: "native",
+    name: "from_entries",
+    arity: 1,
+    call: ([xs]) => new Map(list(xs, "from_entries").map((p): [string, Value] => { const [k, v] = list(p, "from_entries"); return [stringify(k), v ?? null]; })),
+  });
 }
