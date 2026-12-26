@@ -790,4 +790,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([d]) => (number(d, "radians") * Math.PI) / 180,
   });
+
+  globals.define("pi", {
+    kind: "native",
+    name: "pi",
+    arity: 0,
+    call: () => Math.PI,
+  });
 }
