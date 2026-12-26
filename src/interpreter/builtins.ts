@@ -797,4 +797,11 @@ export function defineBuiltins(
     arity: 0,
     call: () => Math.PI,
   });
+
+  globals.define("digits", {
+    kind: "native",
+    name: "digits",
+    arity: 1,
+    call: ([n]) => [...String(count_(n, "digits"))].map(Number),
+  });
 }
