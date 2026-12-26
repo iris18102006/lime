@@ -673,3 +673,11 @@ Moves the first n items to the end.
 ```
 print(rotate([1, 2, 3], 1))  # [2, 3, 1]
 ```
+
+## `difference(a, b)`
+
+Items in a but not in b.
+
+```
+print(difference([1, 2, 3], [2]))  # [1, 3]
+```
