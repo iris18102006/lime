@@ -727,4 +727,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([s, n]) => [...text(s, "truncate")].slice(0, count_(n, "truncate")).join(""),
   });
+
+  globals.define("remove_prefix", {
+    kind: "native",
+    name: "remove_prefix",
+    arity: 2,
+    call: ([s, p]) => ((a: string, b: string) => (a.startsWith(b) ? a.slice(b.length) : a))(text(s, "remove_prefix"), text(p, "remove_prefix")),
+  });
 }
