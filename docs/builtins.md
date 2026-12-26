@@ -537,3 +537,11 @@ Drops a prefix if present.
 ```
 print(remove_prefix("unfair", "un"))  # fair
 ```
+
+## `remove_suffix(s, p)`
+
+Drops a suffix if present.
+
+```
+print(remove_suffix("lime.lime", ".lime"))  # lime
+```
