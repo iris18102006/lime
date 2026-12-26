@@ -689,3 +689,11 @@ Items in both lists.
 ```
 print(intersection([1, 2, 3], [3, 1]))  # [1, 3]
 ```
+
+## `union(a, b)`
+
+Items from either list, once each.
+
+```
+print(union([1, 2], [2, 3]))  # [1, 2, 3]
+```
