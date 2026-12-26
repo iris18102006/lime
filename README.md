@@ -88,3 +88,5 @@ npm test
 ```
 
 See [docs/builtins.md](docs/builtins.md) for more built-ins.
+
+See [docs/builtins.md](docs/builtins.md) for more functions with examples.
