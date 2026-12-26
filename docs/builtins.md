@@ -473,3 +473,11 @@ Checks for only A-Z.
 ```
 print(is_upper("AB"))  # true
 ```
+
+## `is_lower(s)`
+
+Checks for only a-z.
+
+```
+print(is_lower("ab"))  # true
+```
