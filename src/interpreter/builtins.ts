@@ -832,4 +832,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([xs]) => list(xs, "compact").filter((x) => x !== null),
   });
+
+  globals.define("max_of", {
+    kind: "native",
+    name: "max_of",
+    arity: 1,
+    call: ([xs]) => list(xs, "max_of").reduce<number | null>((m, x) => (m === null ? number(x, "max_of") : Math.max(m, number(x, "max_of"))), null),
+  });
 }
