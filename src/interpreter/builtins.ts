@@ -671,4 +671,11 @@ export function defineBuiltins(
     arity: 1,
     call: ([n]) => Math.abs(number(n, "is_odd") % 2) === 1,
   });
+
+  globals.define("is_upper", {
+    kind: "native",
+    name: "is_upper",
+    arity: 1,
+    call: ([s]) => /^[A-Z]+$/.test(text(s, "is_upper")),
+  });
 }
