@@ -729,3 +729,11 @@ Reads a key with a fallback.
 ```
 print(get({"a": 1}, "b", 0))  # 0
 ```
+
+## `partition(xs, fn)`
+
+Splits a list into matches and the rest.
+
+```
+print(partition([1, 2, 3], is_odd))  # [[1, 3], [2]]
+```
