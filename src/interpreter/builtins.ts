@@ -874,4 +874,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => [...list(a, "union"), ...list(b, "union")].filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
   });
+
+  globals.define("frequencies", {
+    kind: "native",
+    name: "frequencies",
+    arity: 1,
+    call: ([xs]) => list(xs, "frequencies").reduce<Map<string, Value>>((m, x) => m.set(stringify(x), ((m.get(stringify(x)) as number) ?? 0) + 1), new Map()),
+  });
 }
