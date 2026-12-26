@@ -593,3 +593,11 @@ Radians to degrees.
 ```
 print(degrees(0))  # 0
 ```
+
+## `radians(d)`
+
+Degrees to radians.
+
+```
+print(radians(0))  # 0
+```
