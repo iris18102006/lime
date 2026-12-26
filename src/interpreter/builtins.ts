@@ -860,4 +860,11 @@ export function defineBuiltins(
     arity: 2,
     call: ([a, b]) => list(a, "difference").filter((x) => !list(b, "difference").some((y) => equals(x, y))),
   });
+
+  globals.define("intersection", {
+    kind: "native",
+    name: "intersection",
+    arity: 2,
+    call: ([a, b]) => list(a, "intersection").filter((x) => list(b, "intersection").some((y) => equals(x, y))),
+  });
 }
