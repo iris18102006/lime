@@ -449,3 +449,11 @@ True for an empty list, string or map.
 ```
 print(is_empty([]))  # true
 ```
+
+## `is_even(n)`
+
+Checks if a number is even.
+
+```
+print(is_even(4))  # true
+```
