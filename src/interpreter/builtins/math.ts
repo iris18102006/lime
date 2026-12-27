@@ -16,6 +16,7 @@ export function defineMath({ def }: Tools): void {
   });
   /** Random number from 0 up to 1. */
   def("random", 0, () => Math.random());
+  /** Rounds up. */
   def("ceil", 1, ([v]) => Math.ceil(number(v, "ceil")));
   def("trunc", 1, ([v]) => Math.trunc(number(v, "trunc")));
   def("sign", 1, ([v]) => Math.sign(number(v, "sign")));
