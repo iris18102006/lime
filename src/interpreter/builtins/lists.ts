@@ -195,6 +195,7 @@ export function defineLists({ def, invoke }: Tools): void {
       return [yes, no];
     })(list(xs, "partition")),
   );
+  /** True if all items pass the test. */
   def("every", 2, ([xs, fn]) =>
     list(xs, "every").every((x) => {
       const r = invoke(fn, [x]);
