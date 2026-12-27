@@ -10,6 +10,7 @@ export function defineStrings({ def }: Tools): void {
   def("split", 2, ([v, sep]) => text(v, "split").split(text(sep, "split")));
   /** Removes surrounding whitespace. */
   def("trim", 1, ([s]) => text(s, "trim").trim());
+  /** Checks the beginning of a string. */
   def("starts_with", 2, ([s, p]) => text(s, "starts_with").startsWith(text(p, "starts_with")));
   def("ends_with", 2, ([s, p]) => text(s, "ends_with").endsWith(text(p, "ends_with")));
   def("replace", 3, ([s, a, b]) =>
