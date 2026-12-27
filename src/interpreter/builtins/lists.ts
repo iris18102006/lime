@@ -57,6 +57,7 @@ export function defineLists({ def, invoke }: Tools): void {
       return truthy(keep);
     }),
   );
+  /** Combines all items into one value. */
   def("reduce", 3, ([xs, fn, start]) =>
     list(xs, "reduce").reduce((acc: Value, x) => invoke(fn, [acc, x]), start),
   );
