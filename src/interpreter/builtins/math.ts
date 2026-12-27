@@ -30,6 +30,7 @@ export function defineMath({ def }: Tools): void {
   def("sin", 1, ([v]) => Math.sin(number(v, "sin")));
   /** Cosine, in radians. */
   def("cos", 1, ([v]) => Math.cos(number(v, "cos")));
+  /** Tangent, in radians. */
   def("tan", 1, ([v]) => Math.tan(number(v, "tan")));
   def("min", 2, ([a, b]) => Math.min(number(a, "min"), number(b, "min")));
   def("max", 2, ([a, b]) => Math.max(number(a, "max"), number(b, "max")));
