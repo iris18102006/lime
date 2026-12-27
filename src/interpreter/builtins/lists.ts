@@ -41,6 +41,7 @@ export function defineLists({ def, invoke }: Tools): void {
     if (Array.isArray(v)) return [...v].reverse();
     return [...text(v, "reverse")].reverse().join("");
   });
+  /** Sorted copy of numbers or strings. */
   def("sort", 1, ([v]) => {
     if (!Array.isArray(v)) throw new Error("sort() expects a list");
     if (v.every((x) => typeof x === "number")) return [...(v as number[])].sort((a, b) => a - b);
