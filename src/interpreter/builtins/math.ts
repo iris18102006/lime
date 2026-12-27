@@ -28,6 +28,7 @@ export function defineMath({ def }: Tools): void {
   def("log", 1, ([v]) => Math.log(number(v, "log")));
   /** Sine, in radians. */
   def("sin", 1, ([v]) => Math.sin(number(v, "sin")));
+  /** Cosine, in radians. */
   def("cos", 1, ([v]) => Math.cos(number(v, "cos")));
   def("tan", 1, ([v]) => Math.tan(number(v, "tan")));
   def("min", 2, ([a, b]) => Math.min(number(a, "min"), number(b, "min")));
