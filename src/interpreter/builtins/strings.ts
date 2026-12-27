@@ -32,6 +32,7 @@ export function defineStrings({ def }: Tools): void {
   def("pad_right", 3, ([s, n, c]) =>
     text(s, "pad_right").padEnd(size(n, "pad_right"), text(c, "pad_right")),
   );
+  /** Uppercases the first letter. */
   def(
     "capitalize",
     1,
