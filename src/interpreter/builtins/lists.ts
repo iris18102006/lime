@@ -9,6 +9,7 @@ export function defineLists({ def, invoke }: Tools): void {
     list.push(item);
     return null;
   });
+  /** Removes and returns the last item. */
   def("pop", 1, ([list]) => {
     if (!Array.isArray(list) || list.length === 0) {
       throw new Error("pop() expects a non-empty list");
