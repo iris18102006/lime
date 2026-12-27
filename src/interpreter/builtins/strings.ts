@@ -60,6 +60,7 @@ export function defineStrings({ def }: Tools): void {
       .map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()))
       .join(""),
   );
+  /** Number code of a character. */
   def("char_code", 1, ([s]) => text(s, "char_code").codePointAt(0) ?? null);
   def("from_char_code", 1, ([n]) => String.fromCodePoint(size(n, "from_char_code")));
   def("truncate", 2, ([s, n]) => [...text(s, "truncate")].slice(0, size(n, "truncate")).join(""));
