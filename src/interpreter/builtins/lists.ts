@@ -183,6 +183,7 @@ export function defineLists({ def, invoke }: Tools): void {
       new Map(),
     ),
   );
+  /** Splits into passing and failing items. */
   def("partition", 2, ([xs, fn]) =>
     ((a: Value[]) => {
       const yes: Value[] = [],
