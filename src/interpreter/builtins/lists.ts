@@ -119,6 +119,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("take", 2, ([xs, n]) => list(xs, "take").slice(0, size(n, "take")));
   /** Everything after the first n items. */
   def("drop", 2, ([xs, n]) => list(xs, "drop").slice(size(n, "drop")));
+  /** Splits a list into groups of n. */
   def("chunk", 2, ([xs, n]) =>
     ((items: Value[], size: number) => {
       if (size < 1) throw new Error("chunk() size must be at least 1");
