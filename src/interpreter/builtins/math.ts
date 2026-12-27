@@ -127,6 +127,7 @@ export function defineMath({ def }: Tools): void {
   def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
   /** Inverse cosine. */
   def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
+  /** Inverse tangent. */
   def("atan", 1, ([x]) => Math.atan(number(x, "atan")));
   def("atan2", 2, ([y, x]) => Math.atan2(number(y, "atan2"), number(x, "atan2")));
   def("degrees", 1, ([r]) => (number(r, "degrees") * 180) / Math.PI);
