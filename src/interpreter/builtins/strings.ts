@@ -20,6 +20,7 @@ export function defineStrings({ def }: Tools): void {
   );
   /** Repeats a string n times. */
   def("repeat", 2, ([s, n]) => text(s, "repeat").repeat(size(n, "repeat")));
+  /** Position of some text, or -1. */
   def("find", 2, ([s, p]) => text(s, "find").indexOf(text(p, "find")));
   def("chars", 1, ([s]) => [...text(s, "chars")]);
   def("pad_left", 3, ([s, n, c]) =>
