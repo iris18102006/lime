@@ -22,6 +22,7 @@ export function defineStrings({ def }: Tools): void {
   def("repeat", 2, ([s, n]) => text(s, "repeat").repeat(size(n, "repeat")));
   /** Position of some text, or -1. */
   def("find", 2, ([s, p]) => text(s, "find").indexOf(text(p, "find")));
+  /** List of characters. */
   def("chars", 1, ([s]) => [...text(s, "chars")]);
   def("pad_left", 3, ([s, n, c]) =>
     text(s, "pad_left").padStart(size(n, "pad_left"), text(c, "pad_left")),
