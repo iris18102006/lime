@@ -97,6 +97,7 @@ export function defineMath({ def }: Tools): void {
       })(number(n, "factorial")),
     ),
   );
+  /** Checks for a prime number. */
   def("is_prime", 1, ([n]) =>
     ((n: number) => {
       if (n < 2) return false;
