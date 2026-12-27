@@ -162,6 +162,7 @@ export function defineLists({ def, invoke }: Tools): void {
       return [...a.slice(i), ...a.slice(0, i)];
     })(list(xs, "rotate"), size(n, "rotate")),
   );
+  /** Items only in the first list. */
   def("difference", 2, ([a, b]) =>
     list(a, "difference").filter((x) => !list(b, "difference").some((y) => equals(x, y))),
   );
