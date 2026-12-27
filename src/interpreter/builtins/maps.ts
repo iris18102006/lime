@@ -10,6 +10,7 @@ export function defineMaps({ def }: Tools): void {
   });
   /** List of a map's values. */
   def("values", 1, ([m]) => [...dict(m, "values").values()]);
+  /** Checks if a key exists. */
   def("has", 2, ([m, k]) => dict(m, "has").has(stringify(k)));
   def("remove", 2, ([m, k]) => dict(m, "remove").delete(stringify(k)));
   def("entries", 1, ([m]) => [...dict(m, "entries")].map(([k, v]) => [k, v]));
