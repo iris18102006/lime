@@ -3,6 +3,7 @@ import { Lexer } from "./lexer/lexer";
 import { Parser } from "./parser/parser";
 import { Interpreter } from "./interpreter/interpreter";
 import { EXAMPLES } from "./examples";
+import { explain } from "./errors";
 
 const editor = document.querySelector<HTMLTextAreaElement>("#editor")!;
 const output = document.querySelector<HTMLPreElement>("#output")!;
@@ -55,7 +56,7 @@ function run(): void {
     const message = e instanceof Error ? e.message : String(e);
     const span = document.createElement("span");
     span.className = "error";
-    span.textContent = message + "\n";
+    span.textContent = explain(e, code) + "\n";
     output.appendChild(span);
     status.textContent = "error";
     status.className = "error";
