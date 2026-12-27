@@ -28,6 +28,7 @@ export function defineStrings({ def }: Tools): void {
   def("pad_left", 3, ([s, n, c]) =>
     text(s, "pad_left").padStart(size(n, "pad_left"), text(c, "pad_left")),
   );
+  /** Pads the end to a given length. */
   def("pad_right", 3, ([s, n, c]) =>
     text(s, "pad_right").padEnd(size(n, "pad_right"), text(c, "pad_right")),
   );
