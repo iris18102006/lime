@@ -48,6 +48,7 @@ export function defineStrings({ def }: Tools): void {
   def("is_digit", 1, ([s]) => /^[0-9]+$/.test(text(s, "is_digit")));
   /** Checks for uppercase. */
   def("is_upper", 1, ([s]) => /^[A-Z]+$/.test(text(s, "is_upper")));
+  /** Checks for lowercase. */
   def("is_lower", 1, ([s]) => /^[a-z]+$/.test(text(s, "is_lower")));
   def("is_alpha", 1, ([s]) => /^\p{L}+$/u.test(text(s, "is_alpha")));
   def("is_space", 1, ([s]) => /^\s+$/.test(text(s, "is_space")));
