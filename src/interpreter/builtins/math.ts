@@ -117,6 +117,7 @@ export function defineMath({ def }: Tools): void {
   def("log10", 1, ([x]) => Math.log10(number(x, "log10")));
   /** Cube root. */
   def("cbrt", 1, ([x]) => Math.cbrt(number(x, "cbrt")));
+  /** Long side of a right triangle. */
   def("hypot", 2, ([a, b]) => Math.hypot(number(a, "hypot"), number(b, "hypot")));
   def("is_even", 1, ([n]) => number(n, "is_even") % 2 === 0);
   def("is_odd", 1, ([n]) => Math.abs(number(n, "is_odd") % 2) === 1);
