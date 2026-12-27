@@ -155,6 +155,7 @@ export function defineLists({ def, invoke }: Tools): void {
       null,
     ),
   );
+  /** Shifts items around the list. */
   def("rotate", 2, ([xs, n]) =>
     ((a: Value[], k: number) => {
       const i = a.length ? k % a.length : 0;
