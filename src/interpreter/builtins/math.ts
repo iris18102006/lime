@@ -111,6 +111,7 @@ export function defineMath({ def }: Tools): void {
       })(number(n, "is_prime")),
     ),
   );
+  /** e to the power of n. */
   def("exp", 1, ([x]) => Math.exp(number(x, "exp")));
   def("log10", 1, ([x]) => Math.log10(number(x, "log10")));
   def("cbrt", 1, ([x]) => Math.cbrt(number(x, "cbrt")));
