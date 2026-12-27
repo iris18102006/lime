@@ -8,6 +8,7 @@ export function defineMath({ def }: Tools): void {
   def("round", 1, ([v]) => Math.round(number(v, "round")));
   /** Distance from zero. */
   def("abs", 1, ([v]) => Math.abs(number(v, "abs")));
+  /** Square root. */
   def("sqrt", 1, ([v]) => {
     const n = number(v, "sqrt");
     if (n < 0) throw new Error("sqrt() of a negative number");
