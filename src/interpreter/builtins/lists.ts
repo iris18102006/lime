@@ -31,6 +31,7 @@ export function defineLists({ def, invoke }: Tools): void {
     }
     return list.map((x) => stringify(x)).join(sep);
   });
+  /** Checks if a list has an item. */
   def("contains", 2, ([list, item]) => {
     if (!Array.isArray(list)) throw new Error("contains() expects a list");
     return list.some((x) => equals(x, item));
