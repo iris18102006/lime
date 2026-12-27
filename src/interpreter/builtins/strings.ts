@@ -38,6 +38,7 @@ export function defineStrings({ def }: Tools): void {
     1,
     ([s]) => text(s, "capitalize").charAt(0).toUpperCase() + text(s, "capitalize").slice(1),
   );
+  /** Splits text into words. */
   def("words", 1, ([s]) => text(s, "words").split(/\s+/).filter(Boolean));
   def("lines", 1, ([s]) => text(s, "lines").split("\n"));
   def("title", 1, ([s]) => text(s, "title").replace(/(^|\s)\S/g, (m) => m.toUpperCase()));
