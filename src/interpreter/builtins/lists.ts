@@ -36,6 +36,7 @@ export function defineLists({ def, invoke }: Tools): void {
     if (!Array.isArray(list)) throw new Error("contains() expects a list");
     return list.some((x) => equals(x, item));
   });
+  /** Reversed copy of a list or string. */
   def("reverse", 1, ([v]) => {
     if (Array.isArray(v)) return [...v].reverse();
     return [...text(v, "reverse")].reverse().join("");
