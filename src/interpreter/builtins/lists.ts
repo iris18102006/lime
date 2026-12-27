@@ -97,6 +97,7 @@ export function defineLists({ def, invoke }: Tools): void {
       list(xs, "average").map((x) => number(x, "average")),
     ),
   );
+  /** Middle value of a list of numbers. */
   def("median", 1, ([xs]) =>
     ((ns: number[]) => {
       if (!ns.length) return null;
