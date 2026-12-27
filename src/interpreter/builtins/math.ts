@@ -123,6 +123,7 @@ export function defineMath({ def }: Tools): void {
   def("is_odd", 1, ([n]) => Math.abs(number(n, "is_odd") % 2) === 1);
   /** Base 2 logarithm. */
   def("log2", 1, ([x]) => Math.log2(number(x, "log2")));
+  /** Inverse sine. */
   def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
   def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
   def("atan", 1, ([x]) => Math.atan(number(x, "atan")));
