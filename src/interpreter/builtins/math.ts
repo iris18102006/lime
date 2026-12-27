@@ -137,6 +137,7 @@ export function defineMath({ def }: Tools): void {
   def("radians", 1, ([d]) => (number(d, "radians") * Math.PI) / 180);
   /** The number pi. */
   def("pi", 0, () => Math.PI);
+  /** List of a number's digits. */
   def("digits", 1, ([n]) => [...String(size(n, "digits"))].map(Number));
   def("to_fixed", 2, ([x, n]) => number(x, "to_fixed").toFixed(Math.min(size(n, "to_fixed"), 20)));
   def("to_binary", 1, ([n]) => size(n, "to_binary").toString(2));
