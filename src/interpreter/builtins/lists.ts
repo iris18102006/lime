@@ -209,6 +209,7 @@ export function defineLists({ def, invoke }: Tools): void {
       return truthy(r);
     }),
   );
+  /** First item that passes the test, or nil. */
   def(
     "find_first",
     2,
