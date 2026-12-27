@@ -16,6 +16,7 @@ export function defineCore({ def, out }: Tools): void {
     }
     return v.length;
   });
+  /** Current time in seconds. */
   def("clock", 0, () => Date.now() / 1000);
   /** Turns a value into text. */
   def("str", 1, ([v]) => stringify(v));
