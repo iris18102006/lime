@@ -8,6 +8,7 @@ export function defineStrings({ def }: Tools): void {
   def("lower", 1, ([v]) => text(v, "lower").toLowerCase());
   /** Cuts a string at a separator. */
   def("split", 2, ([v, sep]) => text(v, "split").split(text(sep, "split")));
+  /** Removes surrounding whitespace. */
   def("trim", 1, ([s]) => text(s, "trim").trim());
   def("starts_with", 2, ([s, p]) => text(s, "starts_with").startsWith(text(p, "starts_with")));
   def("ends_with", 2, ([s, p]) => text(s, "ends_with").endsWith(text(p, "ends_with")));
