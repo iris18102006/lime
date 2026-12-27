@@ -148,6 +148,7 @@ export function defineLists({ def, invoke }: Tools): void {
       null,
     ),
   );
+  /** Smallest number in a list. */
   def("min_of", 1, ([xs]) =>
     list(xs, "min_of").reduce<number | null>(
       (m, x) => (m === null ? number(x, "min_of") : Math.min(m, number(x, "min_of"))),
