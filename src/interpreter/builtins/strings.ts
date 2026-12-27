@@ -54,6 +54,7 @@ export function defineStrings({ def }: Tools): void {
   def("is_alpha", 1, ([s]) => /^\p{L}+$/u.test(text(s, "is_alpha")));
   /** Checks for whitespace only. */
   def("is_space", 1, ([s]) => /^\s+$/.test(text(s, "is_space")));
+  /** Flips upper and lower case. */
   def("swap_case", 1, ([s]) =>
     [...text(s, "swap_case")]
       .map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()))
