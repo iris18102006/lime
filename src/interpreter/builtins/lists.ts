@@ -115,6 +115,7 @@ export function defineLists({ def, invoke }: Tools): void {
   );
   /** Position of an item, or -1. */
   def("index_of", 2, ([xs, v]) => list(xs, "index_of").findIndex((x) => equals(x, v)));
+  /** First n items. */
   def("take", 2, ([xs, n]) => list(xs, "take").slice(0, size(n, "take")));
   def("drop", 2, ([xs, n]) => list(xs, "drop").slice(size(n, "drop")));
   def("chunk", 2, ([xs, n]) =>
