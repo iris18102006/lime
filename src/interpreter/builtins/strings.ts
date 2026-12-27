@@ -4,6 +4,7 @@ import { text, size, type Tools } from "./helpers";
 export function defineStrings({ def }: Tools): void {
   /** Uppercase copy. */
   def("upper", 1, ([v]) => text(v, "upper").toUpperCase());
+  /** Lowercase copy. */
   def("lower", 1, ([v]) => text(v, "lower").toLowerCase());
   def("split", 2, ([v, sep]) => text(v, "split").split(text(sep, "split")));
   def("trim", 1, ([s]) => text(s, "trim").trim());
