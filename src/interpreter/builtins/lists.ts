@@ -128,6 +128,7 @@ export function defineLists({ def, invoke }: Tools): void {
       );
     })(list(xs, "chunk"), size(n, "chunk")),
   );
+  /** Checks if there is nothing inside. */
   def(
     "is_empty",
     1,
