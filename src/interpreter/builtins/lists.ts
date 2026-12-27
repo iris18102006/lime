@@ -3,6 +3,7 @@ import { equals, stringify, type Value } from "../values";
 import { number, list, size, isWhole, truthy, text, type Tools } from "./helpers";
 
 export function defineLists({ def, invoke }: Tools): void {
+  /** Adds an item to the end of a list. */
   def("push", 2, ([list, item]) => {
     if (!Array.isArray(list)) throw new Error("push() expects a list");
     list.push(item);
