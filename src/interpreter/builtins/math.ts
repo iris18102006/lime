@@ -143,5 +143,6 @@ export function defineMath({ def }: Tools): void {
   def("to_fixed", 2, ([x, n]) => number(x, "to_fixed").toFixed(Math.min(size(n, "to_fixed"), 20)));
   /** Number as binary text. */
   def("to_binary", 1, ([n]) => size(n, "to_binary").toString(2));
+  /** Number as hex text. */
   def("to_hex", 1, ([n]) => size(n, "to_hex").toString(16));
 }
