@@ -1,0 +1,112 @@
+// Numbers and math.
+import { number, size, type Tools } from "./helpers";
+
+export function defineMath({ def }: Tools): void {
+  def("floor", 1, ([v]) => Math.floor(number(v, "floor")));
+  def("round", 1, ([v]) => Math.round(number(v, "round")));
+  def("abs", 1, ([v]) => Math.abs(number(v, "abs")));
+  def("sqrt", 1, ([v]) => {
+    const n = number(v, "sqrt");
+    if (n < 0) throw new Error("sqrt() of a negative number");
+    return Math.sqrt(n);
+  });
+  def("random", 0, () => Math.random());
+  def("ceil", 1, ([v]) => Math.ceil(number(v, "ceil")));
+  def("trunc", 1, ([v]) => Math.trunc(number(v, "trunc")));
+  def("sign", 1, ([v]) => Math.sign(number(v, "sign")));
+  def("pow", 2, ([a, b]) => number(a, "pow") ** number(b, "pow"));
+  def("log", 1, ([v]) => Math.log(number(v, "log")));
+  def("sin", 1, ([v]) => Math.sin(number(v, "sin")));
+  def("cos", 1, ([v]) => Math.cos(number(v, "cos")));
+  def("tan", 1, ([v]) => Math.tan(number(v, "tan")));
+  def("min", 2, ([a, b]) => Math.min(number(a, "min"), number(b, "min")));
+  def("max", 2, ([a, b]) => Math.max(number(a, "max"), number(b, "max")));
+  def("clamp", 3, ([v, lo, hi]) => {
+    if (number(lo, "clamp") > number(hi, "clamp")) throw new Error("clamp() needs lo <= hi");
+    return Math.min(Math.max(number(v, "clamp"), number(lo, "clamp")), number(hi, "clamp"));
+  });
+  def("gcd", 2, ([a, b]) =>
+    ((a: number, b: number) => {
+      while (b) [a, b] = [b, a % b];
+      return a;
+    })(
+      ((x: number) => {
+        if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000)
+          throw new Error("gcd() expects a whole number from 0 to 1000000000");
+        return x;
+      })(number(a, "gcd")),
+      ((x: number) => {
+        if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000)
+          throw new Error("gcd() expects a whole number from 0 to 1000000000");
+        return x;
+      })(number(b, "gcd")),
+    ),
+  );
+  def("lcm", 2, ([a, b]) =>
+    ((a: number, b: number) =>
+      a && b
+        ? (a /
+            ((a: number, b: number) => {
+              while (b) [a, b] = [b, a % b];
+              return a;
+            })(a, b)) *
+          b
+        : 0)(
+      ((x: number) => {
+        if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000)
+          throw new Error("lcm() expects a whole number from 0 to 1000000000");
+        return x;
+      })(number(a, "lcm")),
+      ((x: number) => {
+        if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000)
+          throw new Error("lcm() expects a whole number from 0 to 1000000000");
+        return x;
+      })(number(b, "lcm")),
+    ),
+  );
+  def("factorial", 1, ([n]) =>
+    ((n: number) => {
+      if (n > 170) throw new Error("factorial() is limited to 170");
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    })(
+      ((x: number) => {
+        if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000)
+          throw new Error("factorial() expects a whole number from 0 to 1000000000");
+        return x;
+      })(number(n, "factorial")),
+    ),
+  );
+  def("is_prime", 1, ([n]) =>
+    ((n: number) => {
+      if (n < 2) return false;
+      for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+      return true;
+    })(
+      ((x: number) => {
+        if (!Number.isInteger(x) || x < 0 || x > 1_000_000_000)
+          throw new Error("is_prime() expects a whole number from 0 to 1000000000");
+        return x;
+      })(number(n, "is_prime")),
+    ),
+  );
+  def("exp", 1, ([x]) => Math.exp(number(x, "exp")));
+  def("log10", 1, ([x]) => Math.log10(number(x, "log10")));
+  def("cbrt", 1, ([x]) => Math.cbrt(number(x, "cbrt")));
+  def("hypot", 2, ([a, b]) => Math.hypot(number(a, "hypot"), number(b, "hypot")));
+  def("is_even", 1, ([n]) => number(n, "is_even") % 2 === 0);
+  def("is_odd", 1, ([n]) => Math.abs(number(n, "is_odd") % 2) === 1);
+  def("log2", 1, ([x]) => Math.log2(number(x, "log2")));
+  def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
+  def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
+  def("atan", 1, ([x]) => Math.atan(number(x, "atan")));
+  def("atan2", 2, ([y, x]) => Math.atan2(number(y, "atan2"), number(x, "atan2")));
+  def("degrees", 1, ([r]) => (number(r, "degrees") * 180) / Math.PI);
+  def("radians", 1, ([d]) => (number(d, "radians") * Math.PI) / 180);
+  def("pi", 0, () => Math.PI);
+  def("digits", 1, ([n]) => [...String(size(n, "digits"))].map(Number));
+  def("to_fixed", 2, ([x, n]) => number(x, "to_fixed").toFixed(Math.min(size(n, "to_fixed"), 20)));
+  def("to_binary", 1, ([n]) => size(n, "to_binary").toString(2));
+  def("to_hex", 1, ([n]) => size(n, "to_hex").toString(16));
+}
