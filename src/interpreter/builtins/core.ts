@@ -17,6 +17,7 @@ export function defineCore({ def, out }: Tools): void {
     return v.length;
   });
   def("clock", 0, () => Date.now() / 1000);
+  /** Turns a value into text. */
   def("str", 1, ([v]) => stringify(v));
   def("num", 1, ([v]) => {
     const n = typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
