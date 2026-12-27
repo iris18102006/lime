@@ -16,6 +16,7 @@ export function defineMaps({ def }: Tools): void {
   def("remove", 2, ([m, k]) => dict(m, "remove").delete(stringify(k)));
   /** List of [key, value] pairs. */
   def("entries", 1, ([m]) => [...dict(m, "entries")].map(([k, v]) => [k, v]));
+  /** Combines two maps. */
   def("merge", 2, ([a, b]) => new Map([...dict(a, "merge"), ...dict(b, "merge")]));
   def(
     "from_entries",
