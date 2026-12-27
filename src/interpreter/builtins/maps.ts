@@ -36,6 +36,7 @@ export function defineMaps({ def }: Tools): void {
     1,
     ([m]) => new Map([...dict(m, "invert")].map(([k, v]): [string, Value] => [stringify(v), k])),
   );
+  /** Value for a key, or a fallback. */
   def("get", 3, ([m, k, d]) =>
     dict(m, "get").has(stringify(k)) ? dict(m, "get").get(stringify(k))! : d,
   );
