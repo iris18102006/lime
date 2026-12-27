@@ -22,6 +22,7 @@ export function defineMath({ def }: Tools): void {
   def("trunc", 1, ([v]) => Math.trunc(number(v, "trunc")));
   /** -1, 0 or 1. */
   def("sign", 1, ([v]) => Math.sign(number(v, "sign")));
+  /** a to the power of b. */
   def("pow", 2, ([a, b]) => number(a, "pow") ** number(b, "pow"));
   def("log", 1, ([v]) => Math.log(number(v, "log")));
   def("sin", 1, ([v]) => Math.sin(number(v, "sin")));
