@@ -176,6 +176,7 @@ export function defineLists({ def, invoke }: Tools): void {
       (x, i, all) => all.findIndex((y) => equals(x, y)) === i,
     ),
   );
+  /** Counts how often each item appears. */
   def("frequencies", 1, ([xs]) =>
     list(xs, "frequencies").reduce<Map<string, Value>>(
       (m, x) => m.set(stringify(x), ((m.get(stringify(x)) as number) ?? 0) + 1),
