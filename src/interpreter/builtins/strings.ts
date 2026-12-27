@@ -18,6 +18,7 @@ export function defineStrings({ def }: Tools): void {
   def("replace", 3, ([s, a, b]) =>
     text(s, "replace").split(text(a, "replace")).join(text(b, "replace")),
   );
+  /** Repeats a string n times. */
   def("repeat", 2, ([s, n]) => text(s, "repeat").repeat(size(n, "repeat")));
   def("find", 2, ([s, p]) => text(s, "find").indexOf(text(p, "find")));
   def("chars", 1, ([s]) => [...text(s, "chars")]);
