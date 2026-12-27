@@ -109,6 +109,7 @@ export function defineLists({ def, invoke }: Tools): void {
         .sort((a, b) => a - b),
     ),
   );
+  /** Multiplies a list of numbers. */
   def("product", 1, ([xs]) =>
     list(xs, "product").reduce<number>((a, x) => a * number(x, "product"), 1),
   );
