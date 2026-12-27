@@ -121,6 +121,7 @@ export function defineMath({ def }: Tools): void {
   def("hypot", 2, ([a, b]) => Math.hypot(number(a, "hypot"), number(b, "hypot")));
   def("is_even", 1, ([n]) => number(n, "is_even") % 2 === 0);
   def("is_odd", 1, ([n]) => Math.abs(number(n, "is_odd") % 2) === 1);
+  /** Base 2 logarithm. */
   def("log2", 1, ([x]) => Math.log2(number(x, "log2")));
   def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
   def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
