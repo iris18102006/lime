@@ -14,6 +14,7 @@ export function defineStrings({ def }: Tools): void {
   def("starts_with", 2, ([s, p]) => text(s, "starts_with").startsWith(text(p, "starts_with")));
   /** Checks the end of a string. */
   def("ends_with", 2, ([s, p]) => text(s, "ends_with").endsWith(text(p, "ends_with")));
+  /** Replaces every match. */
   def("replace", 3, ([s, a, b]) =>
     text(s, "replace").split(text(a, "replace")).join(text(b, "replace")),
   );
