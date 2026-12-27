@@ -166,6 +166,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("difference", 2, ([a, b]) =>
     list(a, "difference").filter((x) => !list(b, "difference").some((y) => equals(x, y))),
   );
+  /** Items in both lists. */
   def("intersection", 2, ([a, b]) =>
     list(a, "intersection").filter((x) => list(b, "intersection").some((y) => equals(x, y))),
   );
