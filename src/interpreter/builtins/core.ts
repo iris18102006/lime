@@ -22,6 +22,7 @@ export function defineCore({ def, out }: Tools): void {
     const n = typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
     return Number.isNaN(n) ? null : n;
   });
+  /** Name of a value's type. */
   def("type", 1, ([v]) => {
     if (v === null) return "nil";
     if (Array.isArray(v)) return "list";
