@@ -2,6 +2,7 @@
 import { number, size, type Tools } from "./helpers";
 
 export function defineMath({ def }: Tools): void {
+  /** Rounds down. */
   def("floor", 1, ([v]) => Math.floor(number(v, "floor")));
   def("round", 1, ([v]) => Math.round(number(v, "round")));
   def("abs", 1, ([v]) => Math.abs(number(v, "abs")));
