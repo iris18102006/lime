@@ -63,6 +63,7 @@ export function defineLists({ def, invoke }: Tools): void {
   );
   /** Adds up a list of numbers. */
   def("sum", 1, ([xs]) => list(xs, "sum").reduce((t: number, x) => t + number(x, "sum"), 0));
+  /** First item, or nil. */
   def("first", 1, ([xs]) => list(xs, "first")[0] ?? null);
   def("last", 1, ([xs]) => list(xs, "last").at(-1) ?? null);
   def("slice", 3, ([xs, a, b]) => list(xs, "slice").slice(number(a, "slice"), number(b, "slice")));
