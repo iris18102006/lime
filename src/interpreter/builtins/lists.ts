@@ -81,6 +81,7 @@ export function defineLists({ def, invoke }: Tools): void {
       .slice(0, list(b, "zip").length)
       .map((x, i) => [x, list(b, "zip")[i]]),
   );
+  /** How many times an item appears. */
   def("count", 2, ([xs, v]) => list(xs, "count").filter((x) => equals(x, v)).length);
   def("insert", 3, ([xs, i, v]) => (list(xs, "insert").splice(size(i, "insert"), 0, v), null));
   def(
