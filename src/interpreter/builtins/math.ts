@@ -113,6 +113,7 @@ export function defineMath({ def }: Tools): void {
   );
   /** e to the power of n. */
   def("exp", 1, ([x]) => Math.exp(number(x, "exp")));
+  /** Base 10 logarithm. */
   def("log10", 1, ([x]) => Math.log10(number(x, "log10")));
   def("cbrt", 1, ([x]) => Math.cbrt(number(x, "cbrt")));
   def("hypot", 2, ([a, b]) => Math.hypot(number(a, "hypot"), number(b, "hypot")));
