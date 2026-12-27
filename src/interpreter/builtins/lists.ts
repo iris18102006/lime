@@ -73,6 +73,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("unique", 1, ([xs]) =>
     list(xs, "unique").filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
   );
+  /** Unpacks nested lists by one level. */
   def("flatten", 1, ([xs]) => list(xs, "flatten").flatMap((x) => (Array.isArray(x) ? x : [x])));
   def("zip", 2, ([a, b]) =>
     list(a, "zip")
