@@ -67,6 +67,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("first", 1, ([xs]) => list(xs, "first")[0] ?? null);
   /** Last item, or nil. */
   def("last", 1, ([xs]) => list(xs, "last").at(-1) ?? null);
+  /** Part of a list. */
   def("slice", 3, ([xs, a, b]) => list(xs, "slice").slice(number(a, "slice"), number(b, "slice")));
   def("unique", 1, ([xs]) =>
     list(xs, "unique").filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
