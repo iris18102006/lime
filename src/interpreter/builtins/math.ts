@@ -41,6 +41,7 @@ export function defineMath({ def }: Tools): void {
     if (number(lo, "clamp") > number(hi, "clamp")) throw new Error("clamp() needs lo <= hi");
     return Math.min(Math.max(number(v, "clamp"), number(lo, "clamp")), number(hi, "clamp"));
   });
+  /** Greatest common divisor. */
   def("gcd", 2, ([a, b]) =>
     ((a: number, b: number) => {
       while (b) [a, b] = [b, a % b];
