@@ -3,6 +3,7 @@ import { stringify } from "../values";
 import { type Tools } from "./helpers";
 
 export function defineCore({ def, out }: Tools): void {
+  /** Prints values separated by spaces. */
   def("print", -1, (args) => {
     out(args.map((a) => stringify(a)).join(" "));
     return null;
