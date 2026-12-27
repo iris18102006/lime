@@ -5,6 +5,8 @@ const WORD_OPS: Record<string, string> = { and: "&&", or: "||", not: "!" };
 export class Lexer {
   private pos = 0;
   private line = 1;
+  private lineStart = 0; // where the current line begins
+  private col = 1; // where the current token begins
   private tokens: Token[] = [];
 
   private src: string;
@@ -17,11 +19,13 @@ export class Lexer {
     while (!this.isAtEnd()) {
       this.scanToken();
     }
+    this.col = this.pos - this.lineStart + 1;
     this.add("EOF", "");
     return this.tokens;
   }
 
   private scanToken(): void {
+    this.col = this.pos - this.lineStart + 1;
     const c = this.advance();
 
     switch (c) {
@@ -35,6 +39,7 @@ export class Lexer {
       case "\n":
         this.add("NEWLINE", "\n");
         this.line++;
+        this.lineStart = this.pos;
         return;
 
       case "(": this.add("LPAREN", c); return;
@@ -90,7 +95,10 @@ export class Lexer {
 
     while (this.peek() !== '"' && !this.isAtEnd()) {
       let c = this.advance();
-      if (c === "\n") this.line++;
+      if (c === "\n") {
+        this.line++;
+        this.lineStart = this.pos;
+      }
       if (c === "\\") {
         const next = this.advance();
         const escaped = ({ n: "\n", t: "\t", '"': '"', "\\": "\\" } as Record<string, string>)[next];
@@ -165,6 +173,8 @@ export class Lexer {
   }
 
   private add(type: TokenType, value: string): void {
-    this.tokens.push({ type, value, line: this.line });
+    const token = { type, value, line: this.line };
+    // non-enumerable, so token comparisons in tests ignore it
+    this.tokens.push(Object.defineProperty(token, "col", { value: this.col }));
   }
 }

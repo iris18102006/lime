@@ -19,6 +19,7 @@ export interface Token {
   type: TokenType;
   value: string;
   line: number;
+  col?: number;
 }
 
 export const KEYWORDS = new Set([
