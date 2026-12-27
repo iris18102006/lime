@@ -42,6 +42,7 @@ export function defineStrings({ def }: Tools): void {
   def("words", 1, ([s]) => text(s, "words").split(/\s+/).filter(Boolean));
   /** Splits text into lines. */
   def("lines", 1, ([s]) => text(s, "lines").split("\n"));
+  /** Capitalizes each word. */
   def("title", 1, ([s]) => text(s, "title").replace(/(^|\s)\S/g, (m) => m.toUpperCase()));
   def("is_digit", 1, ([s]) => /^[0-9]+$/.test(text(s, "is_digit")));
   def("is_upper", 1, ([s]) => /^[A-Z]+$/.test(text(s, "is_upper")));
