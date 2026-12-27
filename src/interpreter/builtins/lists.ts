@@ -16,6 +16,7 @@ export function defineLists({ def, invoke }: Tools): void {
     }
     return list.pop() as Value;
   });
+  /** List of whole numbers, end not included. */
   def("range", -1, (args) => {
     const [start, end] = args.length === 1 ? [0, args[0]] : args;
     if (args.length > 2 || !isWhole(start) || !isWhole(end) || end - start > 100_000) {
