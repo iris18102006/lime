@@ -6,6 +6,7 @@ export function defineMath({ def }: Tools): void {
   def("floor", 1, ([v]) => Math.floor(number(v, "floor")));
   /** Rounds to the nearest whole number. */
   def("round", 1, ([v]) => Math.round(number(v, "round")));
+  /** Distance from zero. */
   def("abs", 1, ([v]) => Math.abs(number(v, "abs")));
   def("sqrt", 1, ([v]) => {
     const n = number(v, "sqrt");
