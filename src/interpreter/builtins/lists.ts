@@ -113,6 +113,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("product", 1, ([xs]) =>
     list(xs, "product").reduce<number>((a, x) => a * number(x, "product"), 1),
   );
+  /** Position of an item, or -1. */
   def("index_of", 2, ([xs, v]) => list(xs, "index_of").findIndex((x) => equals(x, v)));
   def("take", 2, ([xs, n]) => list(xs, "take").slice(0, size(n, "take")));
   def("drop", 2, ([xs, n]) => list(xs, "drop").slice(size(n, "drop")));
