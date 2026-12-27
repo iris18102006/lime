@@ -3,6 +3,7 @@ import { stringify, type Value } from "../values";
 import { list, dict, type Tools } from "./helpers";
 
 export function defineMaps({ def }: Tools): void {
+  /** List of a map's keys. */
   def("keys", 1, ([m]) => {
     if (!(m instanceof Map)) throw new Error("keys() expects a map");
     return [...m.keys()];
