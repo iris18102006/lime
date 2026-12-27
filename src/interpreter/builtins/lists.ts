@@ -85,6 +85,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("count", 2, ([xs, v]) => list(xs, "count").filter((x) => equals(x, v)).length);
   /** Puts an item at a given position. */
   def("insert", 3, ([xs, i, v]) => (list(xs, "insert").splice(size(i, "insert"), 0, v), null));
+  /** Removes the item at a position. */
   def(
     "remove_at",
     2,
