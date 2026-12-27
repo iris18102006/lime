@@ -66,6 +66,7 @@ export function defineStrings({ def }: Tools): void {
   def("from_char_code", 1, ([n]) => String.fromCodePoint(size(n, "from_char_code")));
   /** Shortens a long string. */
   def("truncate", 2, ([s, n]) => [...text(s, "truncate")].slice(0, size(n, "truncate")).join(""));
+  /** Removes text from the start. */
   def("remove_prefix", 2, ([s, p]) =>
     ((a: string, b: string) => (a.startsWith(b) ? a.slice(b.length) : a))(
       text(s, "remove_prefix"),
