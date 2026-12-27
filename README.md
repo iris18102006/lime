@@ -77,6 +77,30 @@ print(map([1, 2, 3], fn(x) { return x * 2 }))
 print("ana" < "ben") # true
 ```
 
+## Friendly errors
+
+```
+[line 1] Expected variable name
+  1 | let = 5
+    |     ^
+```
+
+Typos get a hint too: `Undefined variable 'pritn'. Did you mean 'print'?`
+
+## How it works
+
+Your code goes through three steps:
+
+1. **Lexer** (`src/lexer/`) cuts the text into small pieces called tokens: `let`, `x`, `=`, `10`.
+2. **Parser** (`src/parser/`) arranges those tokens into a tree that shows what belongs to what.
+3. **Interpreter** (`src/interpreter/`) walks the tree and runs it.
+
+Built-in functions live in `src/interpreter/builtins/`, one file per topic. To add one, open the matching file and write:
+
+```ts
+def("double", 1, ([v]) => number(v, "double") * 2);
+```
+
 ## Run it locally
 
 ```
@@ -88,5 +112,3 @@ npm test
 ```
 
 See [docs/builtins.md](docs/builtins.md) for more built-ins.
-
-See [docs/builtins.md](docs/builtins.md) for more functions with examples.
