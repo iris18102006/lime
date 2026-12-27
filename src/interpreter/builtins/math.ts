@@ -82,6 +82,7 @@ export function defineMath({ def }: Tools): void {
       })(number(b, "lcm")),
     ),
   );
+  /** n times every whole number below it. */
   def("factorial", 1, ([n]) =>
     ((n: number) => {
       if (n > 170) throw new Error("factorial() is limited to 170");
