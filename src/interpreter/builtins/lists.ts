@@ -202,6 +202,7 @@ export function defineLists({ def, invoke }: Tools): void {
       return truthy(r);
     }),
   );
+  /** True if any item passes the test. */
   def("some", 2, ([xs, fn]) =>
     list(xs, "some").some((x) => {
       const r = invoke(fn, [x]);
