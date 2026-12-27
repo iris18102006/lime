@@ -15,7 +15,7 @@ export class Environment {
   get(name: string): Value {
     if (this.vars.has(name)) return this.vars.get(name) as Value;
     if (this.parent) return this.parent.get(name);
-    throw new Error(`Undefined variable '${name}'`);
+    throw this.undefinedName(name);
   }
 
   assign(name: string, value: Value): void {
@@ -27,6 +27,32 @@ export class Environment {
       this.parent.assign(name, value);
       return;
     }
-    throw new Error(`Undefined variable '${name}'`);
+    throw this.undefinedName(name);
   }
+
+  // "Undefined variable" plus a suggestion when the name looks like a typo
+  private undefinedName(name: string): Error {
+    const close = this.visibleNames().find((other) => isTypo(name, other));
+    const hint = close ? `. Did you mean '${close}'?` : "";
+    return new Error(`Undefined variable '${name}'${hint}`);
+  }
+
+  private visibleNames(): string[] {
+    return [...this.vars.keys(), ...(this.parent?.visibleNames() ?? [])];
+  }
+}
+
+// true when b is a with one letter added, removed, changed, or two swapped
+function isTypo(a: string, b: string): boolean {
+  if (a.length < 3 || a === b) return false;
+  let i = 0;
+  while (a[i] === b[i]) i++;
+  const restA = a.slice(i);
+  const restB = b.slice(i);
+  return (
+    restA.slice(1) === restB.slice(1) || // changed
+    restA.slice(1) === restB || // added
+    restA === restB.slice(1) || // removed
+    (restA[0] === restB[1] && restA[1] === restB[0] && restA.slice(2) === restB.slice(2)) // swapped
+  );
 }
