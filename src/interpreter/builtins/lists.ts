@@ -170,6 +170,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("intersection", 2, ([a, b]) =>
     list(a, "intersection").filter((x) => list(b, "intersection").some((y) => equals(x, y))),
   );
+  /** Items from both lists, no duplicates. */
   def("union", 2, ([a, b]) =>
     [...list(a, "union"), ...list(b, "union")].filter(
       (x, i, all) => all.findIndex((y) => equals(x, y)) === i,
