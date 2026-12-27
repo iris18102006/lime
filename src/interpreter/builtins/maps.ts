@@ -30,6 +30,7 @@ export function defineMaps({ def }: Tools): void {
         }),
       ),
   );
+  /** Swaps keys and values. */
   def(
     "invert",
     1,
