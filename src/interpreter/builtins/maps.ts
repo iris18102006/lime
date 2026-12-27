@@ -18,6 +18,7 @@ export function defineMaps({ def }: Tools): void {
   def("entries", 1, ([m]) => [...dict(m, "entries")].map(([k, v]) => [k, v]));
   /** Combines two maps. */
   def("merge", 2, ([a, b]) => new Map([...dict(a, "merge"), ...dict(b, "merge")]));
+  /** Builds a map from pairs. */
   def(
     "from_entries",
     1,
