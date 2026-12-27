@@ -32,6 +32,7 @@ export function defineMath({ def }: Tools): void {
   def("cos", 1, ([v]) => Math.cos(number(v, "cos")));
   /** Tangent, in radians. */
   def("tan", 1, ([v]) => Math.tan(number(v, "tan")));
+  /** Smaller of two numbers. */
   def("min", 2, ([a, b]) => Math.min(number(a, "min"), number(b, "min")));
   def("max", 2, ([a, b]) => Math.max(number(a, "max"), number(b, "max")));
   def("clamp", 3, ([v, lo, hi]) => {
