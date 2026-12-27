@@ -141,6 +141,7 @@ export function defineMath({ def }: Tools): void {
   def("digits", 1, ([n]) => [...String(size(n, "digits"))].map(Number));
   /** Number as text with fixed decimals. */
   def("to_fixed", 2, ([x, n]) => number(x, "to_fixed").toFixed(Math.min(size(n, "to_fixed"), 20)));
+  /** Number as binary text. */
   def("to_binary", 1, ([n]) => size(n, "to_binary").toString(2));
   def("to_hex", 1, ([n]) => size(n, "to_hex").toString(16));
 }
