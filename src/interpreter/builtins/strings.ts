@@ -40,6 +40,7 @@ export function defineStrings({ def }: Tools): void {
   );
   /** Splits text into words. */
   def("words", 1, ([s]) => text(s, "words").split(/\s+/).filter(Boolean));
+  /** Splits text into lines. */
   def("lines", 1, ([s]) => text(s, "lines").split("\n"));
   def("title", 1, ([s]) => text(s, "title").replace(/(^|\s)\S/g, (m) => m.toUpperCase()));
   def("is_digit", 1, ([s]) => /^[0-9]+$/.test(text(s, "is_digit")));
