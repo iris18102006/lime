@@ -34,6 +34,7 @@ export function defineMath({ def }: Tools): void {
   def("tan", 1, ([v]) => Math.tan(number(v, "tan")));
   /** Smaller of two numbers. */
   def("min", 2, ([a, b]) => Math.min(number(a, "min"), number(b, "min")));
+  /** Larger of two numbers. */
   def("max", 2, ([a, b]) => Math.max(number(a, "max"), number(b, "max")));
   def("clamp", 3, ([v, lo, hi]) => {
     if (number(lo, "clamp") > number(hi, "clamp")) throw new Error("clamp() needs lo <= hi");
