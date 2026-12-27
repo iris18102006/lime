@@ -14,6 +14,7 @@ export function defineMath({ def }: Tools): void {
     if (n < 0) throw new Error("sqrt() of a negative number");
     return Math.sqrt(n);
   });
+  /** Random number from 0 up to 1. */
   def("random", 0, () => Math.random());
   def("ceil", 1, ([v]) => Math.ceil(number(v, "ceil")));
   def("trunc", 1, ([v]) => Math.trunc(number(v, "trunc")));
