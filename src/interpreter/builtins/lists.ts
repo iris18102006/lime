@@ -61,6 +61,7 @@ export function defineLists({ def, invoke }: Tools): void {
   def("reduce", 3, ([xs, fn, start]) =>
     list(xs, "reduce").reduce((acc: Value, x) => invoke(fn, [acc, x]), start),
   );
+  /** Adds up a list of numbers. */
   def("sum", 1, ([xs]) => list(xs, "sum").reduce((t: number, x) => t + number(x, "sum"), 0));
   def("first", 1, ([xs]) => list(xs, "first")[0] ?? null);
   def("last", 1, ([xs]) => list(xs, "last").at(-1) ?? null);
