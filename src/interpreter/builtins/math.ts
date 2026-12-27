@@ -125,6 +125,7 @@ export function defineMath({ def }: Tools): void {
   def("log2", 1, ([x]) => Math.log2(number(x, "log2")));
   /** Inverse sine. */
   def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
+  /** Inverse cosine. */
   def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
   def("atan", 1, ([x]) => Math.atan(number(x, "atan")));
   def("atan2", 2, ([y, x]) => Math.atan2(number(y, "atan2"), number(x, "atan2")));
