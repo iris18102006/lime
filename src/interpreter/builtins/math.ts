@@ -59,6 +59,7 @@ export function defineMath({ def }: Tools): void {
       })(number(b, "gcd")),
     ),
   );
+  /** Least common multiple. */
   def("lcm", 2, ([a, b]) =>
     ((a: number, b: number) =>
       a && b
