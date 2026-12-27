@@ -6,6 +6,7 @@ export function defineStrings({ def }: Tools): void {
   def("upper", 1, ([v]) => text(v, "upper").toUpperCase());
   /** Lowercase copy. */
   def("lower", 1, ([v]) => text(v, "lower").toLowerCase());
+  /** Cuts a string at a separator. */
   def("split", 2, ([v, sep]) => text(v, "split").split(text(sep, "split")));
   def("trim", 1, ([s]) => text(s, "trim").trim());
   def("starts_with", 2, ([s, p]) => text(s, "starts_with").startsWith(text(p, "starts_with")));
