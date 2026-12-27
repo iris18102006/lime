@@ -131,6 +131,7 @@ export function defineMath({ def }: Tools): void {
   def("atan", 1, ([x]) => Math.atan(number(x, "atan")));
   /** Angle of the point (x, y). */
   def("atan2", 2, ([y, x]) => Math.atan2(number(y, "atan2"), number(x, "atan2")));
+  /** Radians to degrees. */
   def("degrees", 1, ([r]) => (number(r, "degrees") * 180) / Math.PI);
   def("radians", 1, ([d]) => (number(d, "radians") * Math.PI) / 180);
   def("pi", 0, () => Math.PI);
