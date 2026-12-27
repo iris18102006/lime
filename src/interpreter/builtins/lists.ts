@@ -48,6 +48,7 @@ export function defineLists({ def, invoke }: Tools): void {
     if (v.every((x) => typeof x === "string")) return [...(v as string[])].sort();
     throw new Error("sort() needs all numbers or all strings");
   });
+  /** Applies a function to every item. */
   def("map", 2, ([xs, fn]) => list(xs, "map").map((x) => invoke(fn, [x])));
   def("filter", 2, ([xs, fn]) =>
     list(xs, "filter").filter((x) => {
