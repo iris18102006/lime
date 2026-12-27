@@ -369,6 +369,6 @@ export class Parser {
   }
 
   private error(token: Token, message: string): Error {
-    return new Error(`[line ${token.line}] ${message}`);
+    return Object.assign(new Error(`[line ${token.line}] ${message}`), { col: token.col });
   }
 }
