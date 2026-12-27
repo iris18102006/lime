@@ -75,6 +75,7 @@ export function defineLists({ def, invoke }: Tools): void {
   );
   /** Unpacks nested lists by one level. */
   def("flatten", 1, ([xs]) => list(xs, "flatten").flatMap((x) => (Array.isArray(x) ? x : [x])));
+  /** Pairs up items from two lists. */
   def("zip", 2, ([a, b]) =>
     list(a, "zip")
       .slice(0, list(b, "zip").length)
