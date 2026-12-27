@@ -141,6 +141,7 @@ export function defineLists({ def, invoke }: Tools): void {
   );
   /** Removes nil values. */
   def("compact", 1, ([xs]) => list(xs, "compact").filter((x) => x !== null));
+  /** Largest number in a list. */
   def("max_of", 1, ([xs]) =>
     list(xs, "max_of").reduce<number | null>(
       (m, x) => (m === null ? number(x, "max_of") : Math.max(m, number(x, "max_of"))),
