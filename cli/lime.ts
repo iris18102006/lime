@@ -3,6 +3,7 @@ import { createInterface } from "node:readline";
 import { Lexer } from "../src/lexer/lexer";
 import { Parser } from "../src/parser/parser";
 import { Interpreter } from "../src/interpreter/interpreter";
+import { explain } from "../src/errors";
 
 function repl(): void {
   const interpreter = new Interpreter();
@@ -23,7 +24,7 @@ function repl(): void {
       }
       interpreter.run(new Parser(tokens).parse());
     } catch (e) {
-      console.error(e instanceof Error ? e.message : e);
+      console.error(explain(e, buffer));
     }
     buffer = "";
     rl.setPrompt("lime> ");
@@ -37,12 +38,13 @@ const file = process.argv[2];
 if (!file) {
   repl();
 } else {
+  let source = "";
   try {
-    const source = readFileSync(file, "utf8");
+    source = readFileSync(file, "utf8");
     const program = new Parser(new Lexer(source).tokenize()).parse();
     new Interpreter().run(program);
   } catch (e) {
-    console.error(e instanceof Error ? e.message : e);
+    console.error(explain(e, source));
     process.exit(1);
   }
 }
