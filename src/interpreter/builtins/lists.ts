@@ -91,6 +91,7 @@ export function defineLists({ def, invoke }: Tools): void {
     2,
     ([xs, i]) => list(xs, "remove_at").splice(size(i, "remove_at"), 1)[0] ?? null,
   );
+  /** Mean of a list of numbers. */
   def("average", 1, ([xs]) =>
     ((ns: number[]) => (ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null))(
       list(xs, "average").map((x) => number(x, "average")),
