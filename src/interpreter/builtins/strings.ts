@@ -1,0 +1,56 @@
+// Working with text.
+import { text, size, type Tools } from "./helpers";
+
+export function defineStrings({ def }: Tools): void {
+  def("upper", 1, ([v]) => text(v, "upper").toUpperCase());
+  def("lower", 1, ([v]) => text(v, "lower").toLowerCase());
+  def("split", 2, ([v, sep]) => text(v, "split").split(text(sep, "split")));
+  def("trim", 1, ([s]) => text(s, "trim").trim());
+  def("starts_with", 2, ([s, p]) => text(s, "starts_with").startsWith(text(p, "starts_with")));
+  def("ends_with", 2, ([s, p]) => text(s, "ends_with").endsWith(text(p, "ends_with")));
+  def("replace", 3, ([s, a, b]) =>
+    text(s, "replace").split(text(a, "replace")).join(text(b, "replace")),
+  );
+  def("repeat", 2, ([s, n]) => text(s, "repeat").repeat(size(n, "repeat")));
+  def("find", 2, ([s, p]) => text(s, "find").indexOf(text(p, "find")));
+  def("chars", 1, ([s]) => [...text(s, "chars")]);
+  def("pad_left", 3, ([s, n, c]) =>
+    text(s, "pad_left").padStart(size(n, "pad_left"), text(c, "pad_left")),
+  );
+  def("pad_right", 3, ([s, n, c]) =>
+    text(s, "pad_right").padEnd(size(n, "pad_right"), text(c, "pad_right")),
+  );
+  def(
+    "capitalize",
+    1,
+    ([s]) => text(s, "capitalize").charAt(0).toUpperCase() + text(s, "capitalize").slice(1),
+  );
+  def("words", 1, ([s]) => text(s, "words").split(/\s+/).filter(Boolean));
+  def("lines", 1, ([s]) => text(s, "lines").split("\n"));
+  def("title", 1, ([s]) => text(s, "title").replace(/(^|\s)\S/g, (m) => m.toUpperCase()));
+  def("is_digit", 1, ([s]) => /^[0-9]+$/.test(text(s, "is_digit")));
+  def("is_upper", 1, ([s]) => /^[A-Z]+$/.test(text(s, "is_upper")));
+  def("is_lower", 1, ([s]) => /^[a-z]+$/.test(text(s, "is_lower")));
+  def("is_alpha", 1, ([s]) => /^\p{L}+$/u.test(text(s, "is_alpha")));
+  def("is_space", 1, ([s]) => /^\s+$/.test(text(s, "is_space")));
+  def("swap_case", 1, ([s]) =>
+    [...text(s, "swap_case")]
+      .map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()))
+      .join(""),
+  );
+  def("char_code", 1, ([s]) => text(s, "char_code").codePointAt(0) ?? null);
+  def("from_char_code", 1, ([n]) => String.fromCodePoint(size(n, "from_char_code")));
+  def("truncate", 2, ([s, n]) => [...text(s, "truncate")].slice(0, size(n, "truncate")).join(""));
+  def("remove_prefix", 2, ([s, p]) =>
+    ((a: string, b: string) => (a.startsWith(b) ? a.slice(b.length) : a))(
+      text(s, "remove_prefix"),
+      text(p, "remove_prefix"),
+    ),
+  );
+  def("remove_suffix", 2, ([s, p]) =>
+    ((a: string, b: string) => (b && a.endsWith(b) ? a.slice(0, -b.length) : a))(
+      text(s, "remove_suffix"),
+      text(p, "remove_suffix"),
+    ),
+  );
+}
