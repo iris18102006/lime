@@ -1,0 +1,34 @@
+// Working with maps.
+import { stringify, type Value } from "../values";
+import { list, dict, type Tools } from "./helpers";
+
+export function defineMaps({ def }: Tools): void {
+  def("keys", 1, ([m]) => {
+    if (!(m instanceof Map)) throw new Error("keys() expects a map");
+    return [...m.keys()];
+  });
+  def("values", 1, ([m]) => [...dict(m, "values").values()]);
+  def("has", 2, ([m, k]) => dict(m, "has").has(stringify(k)));
+  def("remove", 2, ([m, k]) => dict(m, "remove").delete(stringify(k)));
+  def("entries", 1, ([m]) => [...dict(m, "entries")].map(([k, v]) => [k, v]));
+  def("merge", 2, ([a, b]) => new Map([...dict(a, "merge"), ...dict(b, "merge")]));
+  def(
+    "from_entries",
+    1,
+    ([xs]) =>
+      new Map(
+        list(xs, "from_entries").map((p): [string, Value] => {
+          const [k, v] = list(p, "from_entries");
+          return [stringify(k), v ?? null];
+        }),
+      ),
+  );
+  def(
+    "invert",
+    1,
+    ([m]) => new Map([...dict(m, "invert")].map(([k, v]): [string, Value] => [stringify(v), k])),
+  );
+  def("get", 3, ([m, k, d]) =>
+    dict(m, "get").has(stringify(k)) ? dict(m, "get").get(stringify(k))! : d,
+  );
+}
