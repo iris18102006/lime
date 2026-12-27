@@ -50,6 +50,7 @@ export function defineLists({ def, invoke }: Tools): void {
   });
   /** Applies a function to every item. */
   def("map", 2, ([xs, fn]) => list(xs, "map").map((x) => invoke(fn, [x])));
+  /** Keeps items that pass the test. */
   def("filter", 2, ([xs, fn]) =>
     list(xs, "filter").filter((x) => {
       const keep = invoke(fn, [x]);
