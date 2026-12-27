@@ -8,6 +8,7 @@ export function defineCore({ def, out }: Tools): void {
     out(args.map((a) => stringify(a)).join(" "));
     return null;
   });
+  /** Length of a string, list or map. */
   def("len", 1, ([v]) => {
     if (v instanceof Map) return v.size;
     if (typeof v !== "string" && !Array.isArray(v)) {
