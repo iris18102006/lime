@@ -8,6 +8,7 @@ export function defineMaps({ def }: Tools): void {
     if (!(m instanceof Map)) throw new Error("keys() expects a map");
     return [...m.keys()];
   });
+  /** List of a map's values. */
   def("values", 1, ([m]) => [...dict(m, "values").values()]);
   def("has", 2, ([m, k]) => dict(m, "has").has(stringify(k)));
   def("remove", 2, ([m, k]) => dict(m, "remove").delete(stringify(k)));
