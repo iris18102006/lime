@@ -73,6 +73,7 @@ export function defineStrings({ def }: Tools): void {
       text(p, "remove_prefix"),
     ),
   );
+  /** Removes text from the end. */
   def("remove_suffix", 2, ([s, p]) =>
     ((a: string, b: string) => (b && a.endsWith(b) ? a.slice(0, -b.length) : a))(
       text(s, "remove_suffix"),
