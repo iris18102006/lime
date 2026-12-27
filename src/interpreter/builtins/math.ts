@@ -26,6 +26,7 @@ export function defineMath({ def }: Tools): void {
   def("pow", 2, ([a, b]) => number(a, "pow") ** number(b, "pow"));
   /** Natural logarithm. */
   def("log", 1, ([v]) => Math.log(number(v, "log")));
+  /** Sine, in radians. */
   def("sin", 1, ([v]) => Math.sin(number(v, "sin")));
   def("cos", 1, ([v]) => Math.cos(number(v, "cos")));
   def("tan", 1, ([v]) => Math.tan(number(v, "tan")));
