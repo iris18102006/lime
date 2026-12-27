@@ -24,6 +24,7 @@ export function defineLists({ def, invoke }: Tools): void {
     }
     return Array.from({ length: Math.max(0, end - start) }, (_, i) => start + i);
   });
+  /** Glues list items into one string. */
   def("join", 2, ([list, sep]) => {
     if (!Array.isArray(list) || typeof sep !== "string") {
       throw new Error("join() expects a list and a string");
