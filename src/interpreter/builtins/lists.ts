@@ -1,0 +1,182 @@
+// Working with lists.
+import { equals, stringify, type Value } from "../values";
+import { number, list, size, isWhole, truthy, text, type Tools } from "./helpers";
+
+export function defineLists({ def, invoke }: Tools): void {
+  def("push", 2, ([list, item]) => {
+    if (!Array.isArray(list)) throw new Error("push() expects a list");
+    list.push(item);
+    return null;
+  });
+  def("pop", 1, ([list]) => {
+    if (!Array.isArray(list) || list.length === 0) {
+      throw new Error("pop() expects a non-empty list");
+    }
+    return list.pop() as Value;
+  });
+  def("range", -1, (args) => {
+    const [start, end] = args.length === 1 ? [0, args[0]] : args;
+    if (args.length > 2 || !isWhole(start) || !isWhole(end) || end - start > 100_000) {
+      throw new Error("range() expects 1 or 2 whole numbers, up to 100000 items");
+    }
+    return Array.from({ length: Math.max(0, end - start) }, (_, i) => start + i);
+  });
+  def("join", 2, ([list, sep]) => {
+    if (!Array.isArray(list) || typeof sep !== "string") {
+      throw new Error("join() expects a list and a string");
+    }
+    return list.map((x) => stringify(x)).join(sep);
+  });
+  def("contains", 2, ([list, item]) => {
+    if (!Array.isArray(list)) throw new Error("contains() expects a list");
+    return list.some((x) => equals(x, item));
+  });
+  def("reverse", 1, ([v]) => {
+    if (Array.isArray(v)) return [...v].reverse();
+    return [...text(v, "reverse")].reverse().join("");
+  });
+  def("sort", 1, ([v]) => {
+    if (!Array.isArray(v)) throw new Error("sort() expects a list");
+    if (v.every((x) => typeof x === "number")) return [...(v as number[])].sort((a, b) => a - b);
+    if (v.every((x) => typeof x === "string")) return [...(v as string[])].sort();
+    throw new Error("sort() needs all numbers or all strings");
+  });
+  def("map", 2, ([xs, fn]) => list(xs, "map").map((x) => invoke(fn, [x])));
+  def("filter", 2, ([xs, fn]) =>
+    list(xs, "filter").filter((x) => {
+      const keep = invoke(fn, [x]);
+      return truthy(keep);
+    }),
+  );
+  def("reduce", 3, ([xs, fn, start]) =>
+    list(xs, "reduce").reduce((acc: Value, x) => invoke(fn, [acc, x]), start),
+  );
+  def("sum", 1, ([xs]) => list(xs, "sum").reduce((t: number, x) => t + number(x, "sum"), 0));
+  def("first", 1, ([xs]) => list(xs, "first")[0] ?? null);
+  def("last", 1, ([xs]) => list(xs, "last").at(-1) ?? null);
+  def("slice", 3, ([xs, a, b]) => list(xs, "slice").slice(number(a, "slice"), number(b, "slice")));
+  def("unique", 1, ([xs]) =>
+    list(xs, "unique").filter((x, i, all) => all.findIndex((y) => equals(x, y)) === i),
+  );
+  def("flatten", 1, ([xs]) => list(xs, "flatten").flatMap((x) => (Array.isArray(x) ? x : [x])));
+  def("zip", 2, ([a, b]) =>
+    list(a, "zip")
+      .slice(0, list(b, "zip").length)
+      .map((x, i) => [x, list(b, "zip")[i]]),
+  );
+  def("count", 2, ([xs, v]) => list(xs, "count").filter((x) => equals(x, v)).length);
+  def("insert", 3, ([xs, i, v]) => (list(xs, "insert").splice(size(i, "insert"), 0, v), null));
+  def(
+    "remove_at",
+    2,
+    ([xs, i]) => list(xs, "remove_at").splice(size(i, "remove_at"), 1)[0] ?? null,
+  );
+  def("average", 1, ([xs]) =>
+    ((ns: number[]) => (ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null))(
+      list(xs, "average").map((x) => number(x, "average")),
+    ),
+  );
+  def("median", 1, ([xs]) =>
+    ((ns: number[]) => {
+      if (!ns.length) return null;
+      const m = Math.floor(ns.length / 2);
+      return ns.length % 2 ? ns[m] : (ns[m - 1] + ns[m]) / 2;
+    })(
+      list(xs, "median")
+        .map((x) => number(x, "median"))
+        .sort((a, b) => a - b),
+    ),
+  );
+  def("product", 1, ([xs]) =>
+    list(xs, "product").reduce<number>((a, x) => a * number(x, "product"), 1),
+  );
+  def("index_of", 2, ([xs, v]) => list(xs, "index_of").findIndex((x) => equals(x, v)));
+  def("take", 2, ([xs, n]) => list(xs, "take").slice(0, size(n, "take")));
+  def("drop", 2, ([xs, n]) => list(xs, "drop").slice(size(n, "drop")));
+  def("chunk", 2, ([xs, n]) =>
+    ((items: Value[], size: number) => {
+      if (size < 1) throw new Error("chunk() size must be at least 1");
+      return Array.from({ length: Math.ceil(items.length / size) }, (_, i) =>
+        items.slice(i * size, (i + 1) * size),
+      );
+    })(list(xs, "chunk"), size(n, "chunk")),
+  );
+  def(
+    "is_empty",
+    1,
+    ([x]) =>
+      (x instanceof Map
+        ? x.size
+        : typeof x === "string"
+          ? x.length
+          : list(x, "is_empty").length) === 0,
+  );
+  def("compact", 1, ([xs]) => list(xs, "compact").filter((x) => x !== null));
+  def("max_of", 1, ([xs]) =>
+    list(xs, "max_of").reduce<number | null>(
+      (m, x) => (m === null ? number(x, "max_of") : Math.max(m, number(x, "max_of"))),
+      null,
+    ),
+  );
+  def("min_of", 1, ([xs]) =>
+    list(xs, "min_of").reduce<number | null>(
+      (m, x) => (m === null ? number(x, "min_of") : Math.min(m, number(x, "min_of"))),
+      null,
+    ),
+  );
+  def("rotate", 2, ([xs, n]) =>
+    ((a: Value[], k: number) => {
+      const i = a.length ? k % a.length : 0;
+      return [...a.slice(i), ...a.slice(0, i)];
+    })(list(xs, "rotate"), size(n, "rotate")),
+  );
+  def("difference", 2, ([a, b]) =>
+    list(a, "difference").filter((x) => !list(b, "difference").some((y) => equals(x, y))),
+  );
+  def("intersection", 2, ([a, b]) =>
+    list(a, "intersection").filter((x) => list(b, "intersection").some((y) => equals(x, y))),
+  );
+  def("union", 2, ([a, b]) =>
+    [...list(a, "union"), ...list(b, "union")].filter(
+      (x, i, all) => all.findIndex((y) => equals(x, y)) === i,
+    ),
+  );
+  def("frequencies", 1, ([xs]) =>
+    list(xs, "frequencies").reduce<Map<string, Value>>(
+      (m, x) => m.set(stringify(x), ((m.get(stringify(x)) as number) ?? 0) + 1),
+      new Map(),
+    ),
+  );
+  def("partition", 2, ([xs, fn]) =>
+    ((a: Value[]) => {
+      const yes: Value[] = [],
+        no: Value[] = [];
+      for (const x of a) {
+        const r = invoke(fn, [x]);
+        (truthy(r) ? yes : no).push(x);
+      }
+      return [yes, no];
+    })(list(xs, "partition")),
+  );
+  def("every", 2, ([xs, fn]) =>
+    list(xs, "every").every((x) => {
+      const r = invoke(fn, [x]);
+      return truthy(r);
+    }),
+  );
+  def("some", 2, ([xs, fn]) =>
+    list(xs, "some").some((x) => {
+      const r = invoke(fn, [x]);
+      return truthy(r);
+    }),
+  );
+  def(
+    "find_first",
+    2,
+    ([xs, fn]) =>
+      list(xs, "find_first").find((x) => {
+        const r = invoke(fn, [x]);
+        return truthy(r);
+      }) ?? null,
+  );
+}
