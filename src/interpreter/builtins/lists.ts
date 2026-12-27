@@ -139,6 +139,7 @@ export function defineLists({ def, invoke }: Tools): void {
           ? x.length
           : list(x, "is_empty").length) === 0,
   );
+  /** Removes nil values. */
   def("compact", 1, ([xs]) => list(xs, "compact").filter((x) => x !== null));
   def("max_of", 1, ([xs]) =>
     list(xs, "max_of").reduce<number | null>(
