@@ -147,4 +147,11 @@ export function defineMath({ def }: Tools): void {
   def("to_binary", 1, ([n]) => size(n, "to_binary").toString(2));
   /** Number as hex text. */
   def("to_hex", 1, ([n]) => size(n, "to_hex").toString(16));
+  /** Remainder that is never negative for a positive b. */
+  def("mod", 2, ([a, b]) => {
+    const x = number(a, "mod");
+    const y = number(b, "mod");
+    if (y === 0) throw new Error("Division by zero");
+    return ((x % y) + y) % y;
+  });
 }
