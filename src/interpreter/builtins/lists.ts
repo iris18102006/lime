@@ -248,4 +248,12 @@ export function defineLists({ def, invoke }: Tools): void {
   def("last_index_of", 2, ([xs, v]) => list(xs, "last_index_of").findLastIndex((x) => equals(x, v)));
   /** Copy with every matching item removed. */
   def("without", 2, ([xs, v]) => list(xs, "without").filter((x) => !equals(x, v)));
+  /** Every run of n neighbouring items. */
+  def("windows", 2, ([xs, n]) => {
+    const items = list(xs, "windows");
+    const width = size(n, "windows");
+    if (width === 0) throw new Error("windows() needs a width above 0");
+    if (items.length * width > 1_000_000) throw new Error("windows() result is too big");
+    return Array.from({ length: Math.max(0, items.length - width + 1) }, (_, i) => items.slice(i, i + width));
+  });
 }
