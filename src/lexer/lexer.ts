@@ -76,7 +76,8 @@ export class Lexer {
         break;
 
       case '"':
-        this.string();
+      case "'":
+        this.string(c);
         return;
     }
 
@@ -105,11 +106,11 @@ export class Lexer {
     this.pos += 2;
   }
 
-  private string(): void {
+  private string(quote: string): void {
     const startLine = this.line;
     let value = "";
 
-    while (this.peek() !== '"' && !this.isAtEnd()) {
+    while (this.peek() !== quote && !this.isAtEnd()) {
       let c = this.advance();
       if (c === "\n") {
         this.line++;
@@ -117,7 +118,7 @@ export class Lexer {
       }
       if (c === "\\") {
         const next = this.advance();
-        const escaped = ({ n: "\n", t: "\t", '"': '"', "\\": "\\" } as Record<string, string>)[next];
+        const escaped = ({ n: "\n", t: "\t", '"': '"', "'": "'", "\\": "\\" } as Record<string, string>)[next];
         if (escaped === undefined) throw new Error(`Invalid escape at line ${this.line}`);
         c = escaped;
       }
