@@ -219,4 +219,12 @@ export function defineLists({ def, invoke }: Tools): void {
         return truthy(r);
       }) ?? null,
   );
+  /** Sorted copy, ordered by what fn returns. */
+  def("sort_by", 2, ([xs, fn]) => {
+    const keyed = list(xs, "sort_by").map((x) => [x, invoke(fn, [x])] as const);
+    keyed.sort(([, a], [, b]) =>
+      typeof a === "number" && typeof b === "number" ? a - b : stringify(a).localeCompare(stringify(b)),
+    );
+    return keyed.map(([x]) => x);
+  });
 }
