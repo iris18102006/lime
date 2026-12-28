@@ -1033,3 +1033,11 @@ Everything except the listed keys.
 ```
 print(omit({"a": 1, "b": 2}, ["a"]))  # {b: 2}
 ```
+
+## `has_value(m, v)`
+
+True if some key holds this value.
+
+```
+print(has_value({"a": 1}, 1))  # true
+```
