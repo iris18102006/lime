@@ -87,6 +87,13 @@ print("ana" < "ben") # true
 
 Typos get a hint too: `Undefined variable 'pritn'. Did you mean 'print'?`
 
+## Block comments
+
+```
+/* this can span
+   many lines */
+```
+
 ## How it works
 
 Your code goes through three steps:
