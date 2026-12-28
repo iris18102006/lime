@@ -929,3 +929,11 @@ How many times some text appears.
 ```
 print(count_text("banana", "a"))  # 3
 ```
+
+## `center(s, width, fill)`
+
+Pads both sides.
+
+```
+print(center("hi", 6, "*"))  # **hi**
+```
