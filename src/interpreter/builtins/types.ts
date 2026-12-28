@@ -14,4 +14,6 @@ export function defineTypes({ def }: Tools): void {
   def("is_list", 1, ([v]) => Array.isArray(v));
   /** True if the value is a map. */
   def("is_map", 1, ([v]) => v instanceof Map);
+  /** True if the value is a function. */
+  def("is_function", 1, ([v]) => v !== null && typeof v === "object" && !Array.isArray(v) && !(v instanceof Map));
 }
