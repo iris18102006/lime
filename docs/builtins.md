@@ -969,3 +969,11 @@ Remainder that is never negative for a positive b.
 ```
 print(mod(-1, 5))  # 4
 ```
+
+## `lerp(a, b, t)`
+
+A point between a and b.
+
+```
+print(lerp(0, 10, 0.5))  # 5
+```
