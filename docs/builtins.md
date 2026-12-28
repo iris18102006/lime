@@ -961,3 +961,11 @@ Shifts letters for a secret message.
 ```
 print(caesar("Lime", 3))  # Olph
 ```
+
+## `mod(a, b)`
+
+Remainder that is never negative for a positive b.
+
+```
+print(mod(-1, 5))  # 4
+```
