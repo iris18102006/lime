@@ -170,4 +170,9 @@ export function defineMath({ def }: Tools): void {
     const factor = 10 ** size(p, "round_to");
     return Math.round(number(n, "round_to") * factor) / factor;
   });
+  /** Every whole number that divides n. */
+  def("divisors", 1, ([n]) => {
+    const value = size(n, "divisors");
+    return Array.from({ length: value }, (_, i) => i + 1).filter((d) => value % d === 0);
+  });
 }
