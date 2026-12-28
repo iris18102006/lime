@@ -363,4 +363,8 @@ print(user.name, user.age)
 print(secret)
 print(caesar(secret, -3))
 `,
+
+  "Group words": `let words = ["fig", "kiwi", "lime", "date", "yuzu"]
+print(group_by(words, len))
+`,
 };
