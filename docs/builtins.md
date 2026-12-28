@@ -793,3 +793,11 @@ True if the value is a string.
 ```
 print(is_string("a"))  # true
 ```
+
+## `is_list(v)`
+
+True if the value is a list.
+
+```
+print(is_list([]))  # true
+```
