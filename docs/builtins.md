@@ -897,3 +897,11 @@ True if the numbers never go down.
 ```
 print(is_sorted([1, 2, 2, 5]))  # true
 ```
+
+## `interleave(a, b)`
+
+Takes turns between two lists.
+
+```
+print(interleave([1, 3, 5], [2]))  # [1, 2, 3, 5]
+```
