@@ -134,14 +134,18 @@ export class Lexer {
 
   private number(): void {
     const start = this.pos - 1;
-    while (this.isDigit(this.peek())) this.advance();
+    while (this.isDigit(this.peek()) || this.isSeparator()) this.advance();
 
     if (this.peek() === "." && this.isDigit(this.peekNext())) {
       this.advance();
       while (this.isDigit(this.peek())) this.advance();
     }
 
-    this.add("NUMBER", this.src.slice(start, this.pos));
+    this.add("NUMBER", this.src.slice(start, this.pos).replaceAll("_", ""));
+  }
+
+  private isSeparator(): boolean {
+    return this.peek() === "_" && this.isDigit(this.peekNext());
   }
 
   private identifier(): void {
