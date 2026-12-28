@@ -945,3 +945,11 @@ Reads the same both ways, ignoring case and punctuation.
 ```
 print(is_palindrome("Never odd or even"))  # true
 ```
+
+## `slugify(s)`
+
+Turns a title into a URL-friendly name.
+
+```
+print(slugify("Hello, Lime World!"))  # hello-lime-world
+```
