@@ -123,6 +123,13 @@ print(ages["ana"] ?? 0) # 0
 print("im" in "lime") # true
 ```
 
+## Dot access
+
+```
+let user = {"name": "Ana"}
+print(user.name) # Ana
+```
+
 ## How it works
 
 Your code goes through three steps:
