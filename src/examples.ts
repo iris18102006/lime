@@ -358,4 +358,9 @@ print(user.name, user.age)
   print(2 ** i)
 }
 `,
+
+  "Secret message": `let secret = caesar('meet me at noon', 3)
+print(secret)
+print(caesar(secret, -3))
+`,
 };
