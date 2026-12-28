@@ -8,4 +8,6 @@ export function defineTypes({ def }: Tools): void {
   def("is_bool", 1, ([v]) => typeof v === "boolean");
   /** True if the value is a number. */
   def("is_number", 1, ([v]) => typeof v === "number");
+  /** True if the value is a string. */
+  def("is_string", 1, ([v]) => typeof v === "string");
 }
