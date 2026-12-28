@@ -857,3 +857,11 @@ Maps, then flattens one level.
 ```
 print(flat_map([1, 2], fn(x) { return [x, x] }))  # [1, 1, 2, 2]
 ```
+
+## `find_index(xs, fn)`
+
+Position of the first item that passes, or -1.
+
+```
+print(find_index([1, 3, 4], is_even))  # 2
+```
