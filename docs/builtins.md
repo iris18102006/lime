@@ -905,3 +905,11 @@ Takes turns between two lists.
 ```
 print(interleave([1, 3, 5], [2]))  # [1, 2, 3, 5]
 ```
+
+## `transpose(rows)`
+
+Turns rows into columns.
+
+```
+print(transpose([[1, 2], [3, 4]]))  # [[1, 3], [2, 4]]
+```
