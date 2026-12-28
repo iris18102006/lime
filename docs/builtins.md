@@ -913,3 +913,11 @@ Turns rows into columns.
 ```
 print(transpose([[1, 2], [3, 4]]))  # [[1, 3], [2, 4]]
 ```
+
+## `reverse_text(s)`
+
+The string backwards.
+
+```
+print(reverse_text("lime"))  # emil
+```
