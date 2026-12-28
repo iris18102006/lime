@@ -825,3 +825,11 @@ Sorted copy, ordered by what fn returns.
 ```
 print(sort_by(["ccc", "a", "bb"], len))  # [a, bb, ccc]
 ```
+
+## `group_by(xs, fn)`
+
+Map from each fn result to the items that gave it.
+
+```
+print(group_by(["a", "bb", "c"], len))  # {1: [a, c], 2: [bb]}
+```
