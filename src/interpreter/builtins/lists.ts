@@ -256,4 +256,6 @@ export function defineLists({ def, invoke }: Tools): void {
     if (items.length * width > 1_000_000) throw new Error("windows() result is too big");
     return Array.from({ length: Math.max(0, items.length - width + 1) }, (_, i) => items.slice(i, i + width));
   });
+  /** True if the numbers never go down. */
+  def("is_sorted", 1, ([xs]) => list(xs, "is_sorted").every((x, i, all) => i === 0 || number(all[i - 1], "is_sorted") <= number(x, "is_sorted")));
 }
