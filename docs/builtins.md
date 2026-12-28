@@ -889,3 +889,11 @@ Every run of n neighbouring items.
 ```
 print(windows([1, 2, 3], 2))  # [[1, 2], [2, 3]]
 ```
+
+## `is_sorted(xs)`
+
+True if the numbers never go down.
+
+```
+print(is_sorted([1, 2, 2, 5]))  # true
+```
