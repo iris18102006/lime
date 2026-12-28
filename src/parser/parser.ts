@@ -209,7 +209,11 @@ export class Parser {
   }
 
   private comparison(): Expr {
-    return this.binaryLevel(() => this.term(), "<", "<=", ">", ">=");
+    let left = this.binaryLevel(() => this.term(), "<", "<=", ">", ">=");
+    while (this.matchKeyword("in")) {
+      left = { kind: "binary", op: "in", left, right: this.term() };
+    }
+    return left;
   }
 
   private term(): Expr {
