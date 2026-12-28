@@ -873,3 +873,11 @@ Last position of an item, or -1.
 ```
 print(last_index_of([1, 2, 1], 1))  # 2
 ```
+
+## `without(xs, v)`
+
+Copy with every matching item removed.
+
+```
+print(without([1, 2, 1, 3], 1))  # [2, 3]
+```
