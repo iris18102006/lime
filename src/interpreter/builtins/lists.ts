@@ -236,4 +236,6 @@ export function defineLists({ def, invoke }: Tools): void {
     }
     return groups;
   });
+  /** How many items pass. */
+  def("count_if", 2, ([xs, fn]) => list(xs, "count_if").filter((x) => truthy(invoke(fn, [x]))).length);
 }
