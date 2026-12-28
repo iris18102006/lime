@@ -953,3 +953,11 @@ Turns a title into a URL-friendly name.
 ```
 print(slugify("Hello, Lime World!"))  # hello-lime-world
 ```
+
+## `caesar(s, shift)`
+
+Shifts letters for a secret message.
+
+```
+print(caesar("Lime", 3))  # Olph
+```
