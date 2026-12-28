@@ -1025,3 +1025,11 @@ Only the listed keys.
 ```
 print(pick({"a": 1, "b": 2}, ["a"]))  # {a: 1}
 ```
+
+## `omit(m, keys)`
+
+Everything except the listed keys.
+
+```
+print(omit({"a": 1, "b": 2}, ["a"]))  # {b: 2}
+```
