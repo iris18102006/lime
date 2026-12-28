@@ -22,6 +22,8 @@ export type Stmt = { line?: number } & (
   | { kind: "for"; name: string; iterable: Expr; body: Stmt }
   | { kind: "while"; cond: Expr; body: Stmt }
   | { kind: "fn"; name: string; params: string[]; body: Stmt[] }
+  | { kind: "throw"; value: Expr }
+  | { kind: "try"; body: Stmt; name: string; handler: Stmt }
   | { kind: "break" }
   | { kind: "continue" }
   | { kind: "return"; value?: Expr });

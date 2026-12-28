@@ -76,6 +76,8 @@ export class Parser {
     if (this.matchKeyword("break")) return this.loopExit("break");
     if (this.matchKeyword("continue")) return this.loopExit("continue");
     if (this.matchKeyword("return")) return this.returnStatement();
+    if (this.matchKeyword("try")) return this.tryStatement();
+    if (this.matchKeyword("throw")) return this.throwStatement();
     if (this.match("LBRACE")) return { kind: "block", body: this.blockBody() };
 
     const expr = this.expression();
@@ -141,6 +143,22 @@ export class Parser {
     }
     this.endStatement();
     return { kind: "return", value };
+  }
+
+  private tryStatement(): Stmt {
+    this.consume("LBRACE", "Expected '{' after try");
+    const body: Stmt = { kind: "block", body: this.blockBody() };
+    this.skipNewlines();
+    if (!this.matchKeyword("catch")) throw this.error(this.peek(), "Expected 'catch'");
+    const name = this.consume("IDENT", "Expected a name after catch").value;
+    this.consume("LBRACE", "Expected '{' after catch");
+    return { kind: "try", body, name, handler: { kind: "block", body: this.blockBody() } };
+  }
+
+  private throwStatement(): Stmt {
+    const value = this.expression();
+    this.endStatement();
+    return { kind: "throw", value };
   }
 
   // the opening '{' is already consumed

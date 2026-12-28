@@ -11,6 +11,17 @@ class ReturnSignal {
 }
 
 class BreakSignal {}
+
+class Thrown extends Error {
+  value: Value;
+  constructor(value: Value) {
+    super(stringify(value));
+    this.value = value;
+  }
+}
+
+// not catchable, or a try inside a loop could run forever
+class LimitError extends Error {}
 class ContinueSignal {}
 
 const MAX_DEPTH = 300;
@@ -56,7 +67,7 @@ export class Interpreter {
 
   private executeStmt(stmt: Stmt): void {
     if (++this.steps > this.maxSteps) {
-      throw new Error("Execution limit exceeded (infinite loop?)");
+      throw new LimitError("Execution limit exceeded (infinite loop?)");
     }
 
     switch (stmt.kind) {
@@ -111,6 +122,18 @@ export class Interpreter {
           body: stmt.body,
           closure: this.env,
         });
+        return;
+      case "throw":
+        throw new Thrown(this.evaluate(stmt.value));
+      case "try":
+        try {
+          this.execute(stmt.body);
+        } catch (e) {
+          if (!(e instanceof Error) || e instanceof LimitError) throw e;
+          const env = new Environment(this.env);
+          env.define(stmt.name, e instanceof Thrown ? e.value : e.message);
+          this.executeBlock([stmt.handler], env);
+        }
         return;
       case "break":
         throw new BreakSignal();
