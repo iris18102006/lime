@@ -108,6 +108,15 @@ Strings can use `"double"` or `'single'` quotes.
 print(2 ** 10) # 1024
 ```
 
+## Fallbacks
+
+`a ?? b` gives `b` only when `a` is `nil`.
+
+```
+let ages = {}
+print(ages["ana"] ?? 0) # 0
+```
+
 ## How it works
 
 Your code goes through three steps:
