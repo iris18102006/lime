@@ -258,4 +258,11 @@ export function defineLists({ def, invoke }: Tools): void {
   });
   /** True if the numbers never go down. */
   def("is_sorted", 1, ([xs]) => list(xs, "is_sorted").every((x, i, all) => i === 0 || number(all[i - 1], "is_sorted") <= number(x, "is_sorted")));
+  /** Takes turns between two lists. */
+  def("interleave", 2, ([a, b]) => {
+    const left = list(a, "interleave");
+    const right = list(b, "interleave");
+    const length = Math.max(left.length, right.length);
+    return Array.from({ length }, (_, i) => [...left.slice(i, i + 1), ...right.slice(i, i + 1)]).flat(1);
+  });
 }
