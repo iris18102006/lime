@@ -10,4 +10,6 @@ export function defineTypes({ def }: Tools): void {
   def("is_number", 1, ([v]) => typeof v === "number");
   /** True if the value is a string. */
   def("is_string", 1, ([v]) => typeof v === "string");
+  /** True if the value is a list. */
+  def("is_list", 1, ([v]) => Array.isArray(v));
 }
