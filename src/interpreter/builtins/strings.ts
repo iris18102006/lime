@@ -82,4 +82,9 @@ export function defineStrings({ def }: Tools): void {
   );
   /** The string backwards. */
   def("reverse_text", 1, ([s]) => [...text(s, "reverse_text")].reverse().join(""));
+  /** How many times some text appears. */
+  def("count_text", 2, ([s, p]) => {
+    const part = text(p, "count_text");
+    return part ? text(s, "count_text").split(part).length - 1 : 0;
+  });
 }
