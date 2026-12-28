@@ -1,6 +1,6 @@
 // Working with maps.
 import { stringify, type Value } from "../values";
-import { list, dict, type Tools } from "./helpers";
+import { truthy, list, dict, type Tools } from "./helpers";
 
 export function defineMaps({ def, invoke }: Tools): void {
   /** List of a map's keys. */
@@ -42,4 +42,6 @@ export function defineMaps({ def, invoke }: Tools): void {
   );
   /** New map with fn applied to every value. */
   def("map_values", 2, ([m, fn]) => new Map([...dict(m, "map_values")].map(([k, v]): [string, Value] => [k, invoke(fn, [v])])));
+  /** Keeps the entries whose value passes. */
+  def("filter_map", 2, ([m, fn]) => new Map([...dict(m, "filter_map")].filter(([, v]) => truthy(invoke(fn, [v])))));
 }
