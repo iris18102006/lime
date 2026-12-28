@@ -227,4 +227,13 @@ export function defineLists({ def, invoke }: Tools): void {
     );
     return keyed.map(([x]) => x);
   });
+  /** Map from each fn result to the items that gave it. */
+  def("group_by", 2, ([xs, fn]) => {
+    const groups = new Map<string, Value[]>();
+    for (const x of list(xs, "group_by")) {
+      const key = stringify(invoke(fn, [x]));
+      groups.set(key, [...(groups.get(key) ?? []), x]);
+    }
+    return groups;
+  });
 }
