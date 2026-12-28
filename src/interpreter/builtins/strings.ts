@@ -87,4 +87,12 @@ export function defineStrings({ def }: Tools): void {
     const part = text(p, "count_text");
     return part ? text(s, "count_text").split(part).length - 1 : 0;
   });
+  /** Pads both sides. */
+  def("center", 3, ([s, n, c]) => {
+    const value = text(s, "center");
+    const width = size(n, "center");
+    const fill = text(c, "center");
+    const left = value.length + Math.floor(Math.max(0, width - value.length) / 2);
+    return value.padStart(left, fill).padEnd(width, fill);
+  });
 }
