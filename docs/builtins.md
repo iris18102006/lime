@@ -809,3 +809,11 @@ True if the value is a map.
 ```
 print(is_map({}))  # true
 ```
+
+## `is_function(v)`
+
+True if the value is a function.
+
+```
+print(is_function(print))  # true
+```
