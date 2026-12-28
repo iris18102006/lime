@@ -921,3 +921,11 @@ The string backwards.
 ```
 print(reverse_text("lime"))  # emil
 ```
+
+## `count_text(s, part)`
+
+How many times some text appears.
+
+```
+print(count_text("banana", "a"))  # 3
+```
