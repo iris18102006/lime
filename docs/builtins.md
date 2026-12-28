@@ -801,3 +801,11 @@ True if the value is a list.
 ```
 print(is_list([]))  # true
 ```
+
+## `is_map(v)`
+
+True if the value is a map.
+
+```
+print(is_map({}))  # true
+```
