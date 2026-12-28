@@ -1009,3 +1009,11 @@ New map with fn applied to every value.
 ```
 print(map_values({"a": 4}, sqrt))  # {a: 2}
 ```
+
+## `filter_map(m, fn)`
+
+Keeps the entries whose value passes.
+
+```
+print(filter_map({"a": 1, "b": 2}, is_even))  # {b: 2}
+```
