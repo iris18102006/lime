@@ -280,6 +280,12 @@ export class Interpreter {
         const [a, b] = this.comparable(">=", l, r);
         return a >= b;
       }
+      case "in": {
+        if (Array.isArray(r)) return r.some((x) => equals(x, l));
+        if (r instanceof Map) return r.has(this.key(l));
+        if (typeof r === "string" && typeof l === "string") return r.includes(l);
+        throw new Error("'in' needs a list, map or string on the right");
+      }
       case "==":
         return equals(l, r);
       case "!=":
