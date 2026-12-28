@@ -44,4 +44,9 @@ export function defineMaps({ def, invoke }: Tools): void {
   def("map_values", 2, ([m, fn]) => new Map([...dict(m, "map_values")].map(([k, v]): [string, Value] => [k, invoke(fn, [v])])));
   /** Keeps the entries whose value passes. */
   def("filter_map", 2, ([m, fn]) => new Map([...dict(m, "filter_map")].filter(([, v]) => truthy(invoke(fn, [v])))));
+  /** Only the listed keys. */
+  def("pick", 2, ([m, keys]) => {
+    const wanted = new Set(list(keys, "pick").map((k) => stringify(k)));
+    return new Map([...dict(m, "pick")].filter(([k]) => wanted.has(k)));
+  });
 }
