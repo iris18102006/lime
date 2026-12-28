@@ -95,4 +95,9 @@ export function defineStrings({ def }: Tools): void {
     const left = value.length + Math.floor(Math.max(0, width - value.length) / 2);
     return value.padStart(left, fill).padEnd(width, fill);
   });
+  /** Reads the same both ways, ignoring case and punctuation. */
+  def("is_palindrome", 1, ([s]) => {
+    const clean = [...text(s, "is_palindrome").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")];
+    return clean.join("") === [...clean].reverse().join("");
+  });
 }
