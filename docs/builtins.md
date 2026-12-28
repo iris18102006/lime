@@ -865,3 +865,11 @@ Position of the first item that passes, or -1.
 ```
 print(find_index([1, 3, 4], is_even))  # 2
 ```
+
+## `last_index_of(xs, v)`
+
+Last position of an item, or -1.
+
+```
+print(last_index_of([1, 2, 1], 1))  # 2
+```
