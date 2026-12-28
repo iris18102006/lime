@@ -769,3 +769,11 @@ True if the value is nil.
 ```
 print(is_nil(nil))  # true
 ```
+
+## `is_bool(v)`
+
+True if the value is a bool.
+
+```
+print(is_bool(false))  # true
+```
