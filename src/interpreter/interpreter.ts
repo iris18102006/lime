@@ -209,6 +209,9 @@ export class Interpreter {
       }
 
       case "binary": {
+        if (expr.op === "??") {
+          return this.evaluate(expr.left) ?? this.evaluate(expr.right);
+        }
         if (expr.op === "&&" || expr.op === "||") {
           const left = this.evaluate(expr.left);
           if (expr.op === "||") return this.truthy(left) ? left : this.evaluate(expr.right);
