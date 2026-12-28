@@ -49,4 +49,9 @@ export function defineMaps({ def, invoke }: Tools): void {
     const wanted = new Set(list(keys, "pick").map((k) => stringify(k)));
     return new Map([...dict(m, "pick")].filter(([k]) => wanted.has(k)));
   });
+  /** Everything except the listed keys. */
+  def("omit", 2, ([m, keys]) => {
+    const skipped = new Set(list(keys, "omit").map((k) => stringify(k)));
+    return new Map([...dict(m, "omit")].filter(([k]) => !skipped.has(k)));
+  });
 }
