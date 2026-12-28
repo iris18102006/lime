@@ -98,6 +98,10 @@ Typos get a hint too: `Undefined variable 'pritn'. Did you mean 'print'?`
 
 `1_000_000` reads better than `1000000`.
 
+## Quotes
+
+Strings can use `"double"` or `'single'` quotes.
+
 ## How it works
 
 Your code goes through three steps:
