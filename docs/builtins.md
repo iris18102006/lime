@@ -1001,3 +1001,11 @@ Every whole number that divides n.
 ```
 print(divisors(12))  # [1, 2, 3, 4, 6, 12]
 ```
+
+## `map_values(m, fn)`
+
+New map with fn applied to every value.
+
+```
+print(map_values({"a": 4}, sqrt))  # {a: 2}
+```
