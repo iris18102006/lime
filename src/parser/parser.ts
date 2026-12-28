@@ -31,6 +31,7 @@ export class Parser {
 
   private unmarkedDeclaration(): Stmt {
     if (this.matchKeyword("let")) return this.letDeclaration();
+    if (this.matchKeyword("const")) return { ...this.letDeclaration(), constant: true } as Stmt;
     if (this.matchKeyword("fn")) return this.fnDeclaration();
     return this.statement();
   }

@@ -61,7 +61,7 @@ export class Interpreter {
 
     switch (stmt.kind) {
       case "let":
-        this.env.define(stmt.name, this.evaluate(stmt.init));
+        this.env.define(stmt.name, this.evaluate(stmt.init), stmt.constant);
         return;
       case "expr":
         this.evaluate(stmt.expr);

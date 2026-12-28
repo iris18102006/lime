@@ -15,7 +15,7 @@ export type Expr =
   | { kind: "call"; callee: Expr; args: Expr[] };
 
 export type Stmt = { line?: number } & (
-  | { kind: "let"; name: string; init: Expr }
+  | { kind: "let"; name: string; init: Expr; constant?: boolean }
   | { kind: "expr"; expr: Expr }
   | { kind: "block"; body: Stmt[] }
   | { kind: "if"; cond: Expr; then: Stmt; otherwise?: Stmt }
