@@ -80,4 +80,6 @@ export function defineStrings({ def }: Tools): void {
       text(p, "remove_suffix"),
     ),
   );
+  /** The string backwards. */
+  def("reverse_text", 1, ([s]) => [...text(s, "reverse_text")].reverse().join(""));
 }
