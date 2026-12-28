@@ -341,4 +341,11 @@ print(cart["milk"])
 
   "Empty check": `print(is_empty([]), is_empty("lime"))
 `,
+
+  "Try and catch": `try {
+  throw "boom"
+} catch e {
+  print("caught " + e)
+}
+`,
 };
