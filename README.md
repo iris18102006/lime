@@ -130,6 +130,13 @@ let user = {"name": "Ana"}
 print(user.name) # Ana
 ```
 
+## Constants
+
+```
+const PI2 = 6.28
+PI2 = 1 # error
+```
+
 ## How it works
 
 Your code goes through three steps:
