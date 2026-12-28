@@ -56,9 +56,13 @@ export class Lexer {
         this.add("OP", this.match("=") ? "/=" : c);
         return;
 
+      case "*":
+        if (this.match("*")) { this.add("OP", "**"); return; }
+        this.add("OP", this.match("=") ? "*=" : c);
+        return;
+
       case "+":
       case "-":
-      case "*":
       case "%":
         this.add("OP", this.match("=") ? c + "=" : c);
         return;
