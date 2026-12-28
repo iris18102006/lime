@@ -1017,3 +1017,11 @@ Keeps the entries whose value passes.
 ```
 print(filter_map({"a": 1, "b": 2}, is_even))  # {b: 2}
 ```
+
+## `pick(m, keys)`
+
+Only the listed keys.
+
+```
+print(pick({"a": 1, "b": 2}, ["a"]))  # {a: 1}
+```
