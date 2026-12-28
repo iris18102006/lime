@@ -137,6 +137,16 @@ const PI2 = 6.28
 PI2 = 1 # error
 ```
 
+## Errors
+
+```
+try {
+  throw "boom"
+} catch e {
+  print(e) # boom
+}
+```
+
 ## How it works
 
 Your code goes through three steps:
