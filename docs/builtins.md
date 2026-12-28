@@ -785,3 +785,11 @@ True if the value is a number.
 ```
 print(is_number(3))  # true
 ```
+
+## `is_string(v)`
+
+True if the value is a string.
+
+```
+print(is_string("a"))  # true
+```
