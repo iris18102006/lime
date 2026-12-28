@@ -833,3 +833,11 @@ Map from each fn result to the items that gave it.
 ```
 print(group_by(["a", "bb", "c"], len))  # {1: [a, c], 2: [bb]}
 ```
+
+## `count_if(xs, fn)`
+
+How many items pass.
+
+```
+print(count_if([1, 2, 3, 4], is_even))  # 2
+```
