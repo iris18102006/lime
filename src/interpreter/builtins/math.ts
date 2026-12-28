@@ -154,4 +154,6 @@ export function defineMath({ def }: Tools): void {
     if (y === 0) throw new Error("Division by zero");
     return ((x % y) + y) % y;
   });
+  /** A point between a and b. */
+  def("lerp", 3, ([a, b, t]) => number(a, "lerp") + (number(b, "lerp") - number(a, "lerp")) * number(t, "lerp"));
 }
