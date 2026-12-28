@@ -219,7 +219,14 @@ export class Parser {
   private unary(): Expr {
     const op = this.matchOp("!", "-");
     if (op) return { kind: "unary", op: op.value, right: this.unary() };
-    return this.call();
+    return this.power();
+  }
+
+  private power(): Expr {
+    const base = this.call();
+    const op = this.matchOp("**");
+    if (!op) return base;
+    return { kind: "binary", op: op.value, left: base, right: this.unary() };
   }
 
   private call(): Expr {
