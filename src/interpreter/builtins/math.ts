@@ -156,4 +156,13 @@ export function defineMath({ def }: Tools): void {
   });
   /** A point between a and b. */
   def("lerp", 3, ([a, b, t]) => number(a, "lerp") + (number(b, "lerp") - number(a, "lerp")) * number(t, "lerp"));
+  /** Random whole number, both ends included. */
+  def("random_int", 2, ([lo, hi]) => {
+    const a = number(lo, "random_int");
+    const b = number(hi, "random_int");
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a > b) {
+      throw new Error("random_int() expects two whole numbers, low first");
+    }
+    return a + Math.floor(Math.random() * (b - a + 1));
+  });
 }
