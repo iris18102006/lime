@@ -348,4 +348,9 @@ print(cart["milk"])
   print("caught " + e)
 }
 `,
+
+  "Dot access": `let user = {"name": "Ana", "age": 20}
+user.age += 1
+print(user.name, user.age)
+`,
 };
