@@ -165,4 +165,9 @@ export function defineMath({ def }: Tools): void {
     }
     return a + Math.floor(Math.random() * (b - a + 1));
   });
+  /** Rounds to some decimal places and stays a number. */
+  def("round_to", 2, ([n, p]) => {
+    const factor = 10 ** size(p, "round_to");
+    return Math.round(number(n, "round_to") * factor) / factor;
+  });
 }
