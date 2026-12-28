@@ -50,6 +50,7 @@ export class Lexer {
       case "]": this.add("RBRACKET", c); return;
       case ",": this.add("COMMA", c); return;
       case ":": this.add("COLON", c); return;
+      case ".": this.add("DOT", c); return;
 
       case "/":
         if (this.match("*")) { this.blockComment(); return; }

@@ -10,6 +10,7 @@ export type TokenType =
   | "RBRACE"
   | "COMMA"
   | "COLON"
+  | "DOT"
   | "LBRACKET"
   | "RBRACKET"
   | "NEWLINE"
