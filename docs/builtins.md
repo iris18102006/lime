@@ -881,3 +881,11 @@ Copy with every matching item removed.
 ```
 print(without([1, 2, 1, 3], 1))  # [2, 3]
 ```
+
+## `windows(xs, n)`
+
+Every run of n neighbouring items.
+
+```
+print(windows([1, 2, 3], 2))  # [[1, 2], [2, 3]]
+```
