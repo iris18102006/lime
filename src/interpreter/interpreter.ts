@@ -247,6 +247,10 @@ export class Interpreter {
         const [a, b] = this.numbers("*", l, r);
         return a * b;
       }
+      case "**": {
+        const [a, b] = this.numbers("**", l, r);
+        return a ** b;
+      }
       case "/": {
         const [a, b] = this.numbers("/", l, r);
         if (b === 0) throw new Error("Division by zero");
