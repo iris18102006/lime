@@ -102,6 +102,12 @@ Typos get a hint too: `Undefined variable 'pritn'. Did you mean 'print'?`
 
 Strings can use `"double"` or `'single'` quotes.
 
+## Powers
+
+```
+print(2 ** 10) # 1024
+```
+
 ## How it works
 
 Your code goes through three steps:
