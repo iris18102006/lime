@@ -51,10 +51,14 @@ export class Lexer {
       case ",": this.add("COMMA", c); return;
       case ":": this.add("COLON", c); return;
 
+      case "/":
+        if (this.match("*")) { this.blockComment(); return; }
+        this.add("OP", this.match("=") ? "/=" : c);
+        return;
+
       case "+":
       case "-":
       case "*":
-      case "/":
       case "%":
         this.add("OP", this.match("=") ? c + "=" : c);
         return;
@@ -87,6 +91,18 @@ export class Lexer {
     }
 
     throw new Error(`Unexpected character '${c}' at line ${this.line}`);
+  }
+
+  private blockComment(): void {
+    const startLine = this.line;
+    while (!(this.peek() === "*" && this.peekNext() === "/")) {
+      if (this.isAtEnd()) throw new Error(`Unterminated comment starting at line ${startLine}`);
+      if (this.advance() === "\n") {
+        this.line++;
+        this.lineStart = this.pos;
+      }
+    }
+    this.pos += 2;
   }
 
   private string(): void {
