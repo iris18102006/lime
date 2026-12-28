@@ -100,4 +100,12 @@ export function defineStrings({ def }: Tools): void {
     const clean = [...text(s, "is_palindrome").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")];
     return clean.join("") === [...clean].reverse().join("");
   });
+  /** Turns a title into a URL-friendly name. */
+  def("slugify", 1, ([s]) =>
+    text(s, "slugify")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""));
 }
