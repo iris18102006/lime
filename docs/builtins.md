@@ -761,3 +761,11 @@ First item that passes, or nil.
 ```
 print(find_first([1, 2, 3], is_even))  # 2
 ```
+
+## `is_nil(v)`
+
+True if the value is nil.
+
+```
+print(is_nil(nil))  # true
+```
