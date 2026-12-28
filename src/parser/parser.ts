@@ -249,6 +249,9 @@ export class Parser {
         }
         this.consume("RPAREN", "Expected ')' after arguments");
         expr = { kind: "call", callee: expr, args };
+      } else if (this.match("DOT")) {
+        const name = this.consume("IDENT", "Expected a name after '.'").value;
+        expr = { kind: "index", target: expr, index: { kind: "string", value: name } };
       } else if (this.match("LBRACKET")) {
         const index = this.expression();
         this.consume("RBRACKET", "Expected ']' after index");
