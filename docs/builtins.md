@@ -849,3 +849,11 @@ Adds up what fn returns for each item.
 ```
 print(sum_by(["ab", "c"], len))  # 3
 ```
+
+## `flat_map(xs, fn)`
+
+Maps, then flattens one level.
+
+```
+print(flat_map([1, 2], fn(x) { return [x, x] }))  # [1, 1, 2, 2]
+```
