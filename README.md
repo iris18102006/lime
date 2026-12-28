@@ -117,6 +117,12 @@ let ages = {}
 print(ages["ana"] ?? 0) # 0
 ```
 
+## Membership
+
+```
+print("im" in "lime") # true
+```
+
 ## How it works
 
 Your code goes through three steps:
