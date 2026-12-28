@@ -48,6 +48,8 @@ for x in range(5) {
 | Strings | `upper` `lower` `split` |
 | Math | `floor` `round` `abs` `sqrt` `random` |
 | Maps | `keys` |
+| Types | `is_nil` `is_bool` `is_number` `is_string` `is_list` `is_map` `is_function` |
+| New | `sort_by` `group_by` `count_if` `windows` `transpose` `slugify` `caesar` `map_values` `pick` `omit` and [more](docs/builtins.md) |
 
 ## Maps
 
