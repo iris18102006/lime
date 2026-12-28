@@ -841,3 +841,11 @@ How many items pass.
 ```
 print(count_if([1, 2, 3, 4], is_even))  # 2
 ```
+
+## `sum_by(xs, fn)`
+
+Adds up what fn returns for each item.
+
+```
+print(sum_by(["ab", "c"], len))  # 3
+```
