@@ -777,3 +777,11 @@ True if the value is a bool.
 ```
 print(is_bool(false))  # true
 ```
+
+## `is_number(v)`
+
+True if the value is a number.
+
+```
+print(is_number(3))  # true
+```
