@@ -937,3 +937,11 @@ Pads both sides.
 ```
 print(center("hi", 6, "*"))  # **hi**
 ```
+
+## `is_palindrome(s)`
+
+Reads the same both ways, ignoring case and punctuation.
+
+```
+print(is_palindrome("Never odd or even"))  # true
+```
