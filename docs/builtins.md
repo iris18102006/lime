@@ -993,3 +993,11 @@ Rounds to some decimal places and stays a number.
 ```
 print(round_to(3.14159, 2))  # 3.14
 ```
+
+## `divisors(n)`
+
+Every whole number that divides n.
+
+```
+print(divisors(12))  # [1, 2, 3, 4, 6, 12]
+```
