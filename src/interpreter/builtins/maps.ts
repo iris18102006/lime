@@ -2,7 +2,7 @@
 import { stringify, type Value } from "../values";
 import { list, dict, type Tools } from "./helpers";
 
-export function defineMaps({ def }: Tools): void {
+export function defineMaps({ def, invoke }: Tools): void {
   /** List of a map's keys. */
   def("keys", 1, ([m]) => {
     if (!(m instanceof Map)) throw new Error("keys() expects a map");
@@ -40,4 +40,6 @@ export function defineMaps({ def }: Tools): void {
   def("get", 3, ([m, k, d]) =>
     dict(m, "get").has(stringify(k)) ? dict(m, "get").get(stringify(k))! : d,
   );
+  /** New map with fn applied to every value. */
+  def("map_values", 2, ([m, fn]) => new Map([...dict(m, "map_values")].map(([k, v]): [string, Value] => [k, invoke(fn, [v])])));
 }
