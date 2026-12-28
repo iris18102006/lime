@@ -353,4 +353,9 @@ print(cart["milk"])
 user.age += 1
 print(user.name, user.age)
 `,
+
+  "Powers": `for i in range(1, 9) {
+  print(2 ** i)
+}
+`,
 };
