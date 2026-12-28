@@ -242,4 +242,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("sum_by", 2, ([xs, fn]) => list(xs, "sum_by").reduce<number>((n, x) => n + number(invoke(fn, [x]), "sum_by"), 0));
   /** Maps, then flattens one level. */
   def("flat_map", 2, ([xs, fn]) => list(xs, "flat_map").flatMap((x) => invoke(fn, [x])));
+  /** Position of the first item that passes, or -1. */
+  def("find_index", 2, ([xs, fn]) => list(xs, "find_index").findIndex((x) => truthy(invoke(fn, [x]))));
 }
