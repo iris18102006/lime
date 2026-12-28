@@ -79,6 +79,10 @@ export class Lexer {
         if (this.match("|")) { this.add("OP", "||"); return; }
         break;
 
+      case "?":
+        if (this.match("?")) { this.add("OP", "??"); return; }
+        break;
+
       case '"':
       case "'":
         this.string(c);
