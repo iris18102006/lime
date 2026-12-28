@@ -977,3 +977,11 @@ A point between a and b.
 ```
 print(lerp(0, 10, 0.5))  # 5
 ```
+
+## `random_int(lo, hi)`
+
+Random whole number, both ends included.
+
+```
+print(random_int(7, 7))  # 7
+```
