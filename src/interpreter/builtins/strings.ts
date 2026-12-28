@@ -1,5 +1,5 @@
 // Working with text.
-import { text, size, type Tools } from "./helpers";
+import { number, text, size, type Tools } from "./helpers";
 
 export function defineStrings({ def }: Tools): void {
   /** Uppercase copy. */
@@ -108,4 +108,12 @@ export function defineStrings({ def }: Tools): void {
       .replace(/\p{M}/gu, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, ""));
+  /** Shifts letters for a secret message. */
+  def("caesar", 2, ([s, n]) => {
+    const shift = ((number(n, "caesar") % 26) + 26) % 26;
+    return text(s, "caesar").replace(/[a-z]/gi, (c) => {
+      const base = c <= "Z" ? 65 : 97;
+      return String.fromCharCode(((c.charCodeAt(0) - base + shift) % 26) + base);
+    });
+  });
 }
