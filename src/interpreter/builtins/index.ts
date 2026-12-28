@@ -7,6 +7,7 @@ import { defineLists } from "./lists";
 import { defineStrings } from "./strings";
 import { defineMath } from "./math";
 import { defineMaps } from "./maps";
+import { defineTypes } from "./types";
 
 export function defineBuiltins(
   globals: Environment,
@@ -19,7 +20,7 @@ export function defineBuiltins(
     def: (name, arity, call) => globals.define(name, { kind: "native", name, arity, call }),
   };
 
-  for (const define of [defineCore, defineLists, defineStrings, defineMath, defineMaps]) {
+  for (const define of [defineCore, defineLists, defineStrings, defineMath, defineMaps, defineTypes]) {
     define(tools);
   }
 }
