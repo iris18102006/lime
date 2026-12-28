@@ -265,4 +265,10 @@ export function defineLists({ def, invoke }: Tools): void {
     const length = Math.max(left.length, right.length);
     return Array.from({ length }, (_, i) => [...left.slice(i, i + 1), ...right.slice(i, i + 1)]).flat(1);
   });
+  /** Turns rows into columns. */
+  def("transpose", 1, ([rows]) => {
+    const grid = list(rows, "transpose").map((r) => list(r, "transpose"));
+    const width = grid.length ? Math.min(...grid.map((r) => r.length)) : 0;
+    return Array.from({ length: width }, (_, i) => grid.map((r) => r[i]));
+  });
 }
