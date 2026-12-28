@@ -817,3 +817,11 @@ True if the value is a function.
 ```
 print(is_function(print))  # true
 ```
+
+## `sort_by(xs, fn)`
+
+Sorted copy, ordered by what fn returns.
+
+```
+print(sort_by(["ccc", "a", "bb"], len))  # [a, bb, ccc]
+```
