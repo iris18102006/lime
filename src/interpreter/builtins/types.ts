@@ -4,4 +4,6 @@ import type { Tools } from "./helpers";
 export function defineTypes({ def }: Tools): void {
   /** True if the value is nil. */
   def("is_nil", 1, ([v]) => v === null);
+  /** True if the value is a bool. */
+  def("is_bool", 1, ([v]) => typeof v === "boolean");
 }
