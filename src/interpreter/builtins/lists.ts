@@ -244,4 +244,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("flat_map", 2, ([xs, fn]) => list(xs, "flat_map").flatMap((x) => invoke(fn, [x])));
   /** Position of the first item that passes, or -1. */
   def("find_index", 2, ([xs, fn]) => list(xs, "find_index").findIndex((x) => truthy(invoke(fn, [x]))));
+  /** Last position of an item, or -1. */
+  def("last_index_of", 2, ([xs, v]) => list(xs, "last_index_of").findLastIndex((x) => equals(x, v)));
 }
