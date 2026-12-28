@@ -1,5 +1,5 @@
 // Working with maps.
-import { stringify, type Value } from "../values";
+import { equals, stringify, type Value } from "../values";
 import { truthy, list, dict, type Tools } from "./helpers";
 
 export function defineMaps({ def, invoke }: Tools): void {
@@ -54,4 +54,6 @@ export function defineMaps({ def, invoke }: Tools): void {
     const skipped = new Set(list(keys, "omit").map((k) => stringify(k)));
     return new Map([...dict(m, "omit")].filter(([k]) => !skipped.has(k)));
   });
+  /** True if some key holds this value. */
+  def("has_value", 2, ([m, v]) => [...dict(m, "has_value").values()].some((x) => equals(x, v)));
 }
