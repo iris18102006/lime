@@ -985,3 +985,11 @@ Random whole number, both ends included.
 ```
 print(random_int(7, 7))  # 7
 ```
+
+## `round_to(n, places)`
+
+Rounds to some decimal places and stays a number.
+
+```
+print(round_to(3.14159, 2))  # 3.14
+```
