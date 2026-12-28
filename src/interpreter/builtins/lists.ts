@@ -246,4 +246,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("find_index", 2, ([xs, fn]) => list(xs, "find_index").findIndex((x) => truthy(invoke(fn, [x]))));
   /** Last position of an item, or -1. */
   def("last_index_of", 2, ([xs, v]) => list(xs, "last_index_of").findLastIndex((x) => equals(x, v)));
+  /** Copy with every matching item removed. */
+  def("without", 2, ([xs, v]) => list(xs, "without").filter((x) => !equals(x, v)));
 }
