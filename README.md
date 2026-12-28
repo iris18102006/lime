@@ -94,6 +94,10 @@ Typos get a hint too: `Undefined variable 'pritn'. Did you mean 'print'?`
    many lines */
 ```
 
+## Big numbers
+
+`1_000_000` reads better than `1000000`.
+
 ## How it works
 
 Your code goes through three steps:
