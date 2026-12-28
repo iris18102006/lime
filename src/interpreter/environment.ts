@@ -2,13 +2,16 @@ import type { Value } from "./values";
 
 export class Environment {
   private vars = new Map<string, Value>();
+  private constants = new Set<string>();
   private parent: Environment | null;
 
   constructor(parent: Environment | null = null) {
     this.parent = parent;
   }
 
-  define(name: string, value: Value): void {
+  define(name: string, value: Value, constant = false): void {
+    if (constant) this.constants.add(name);
+    else this.constants.delete(name);
     this.vars.set(name, value);
   }
 
@@ -20,6 +23,7 @@ export class Environment {
 
   assign(name: string, value: Value): void {
     if (this.vars.has(name)) {
+      if (this.constants.has(name)) throw new Error(`Can't reassign constant '${name}'`);
       this.vars.set(name, value);
       return;
     }
