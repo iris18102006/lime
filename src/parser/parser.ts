@@ -167,7 +167,7 @@ export class Parser {
   }
 
   private assignment(): Expr {
-    const left = this.or();
+    const left = this.fallback();
     const compound = this.matchOp("+=", "-=", "*=", "/=", "%=");
     if (compound) {
       if (left.kind === "index") {
@@ -190,6 +190,10 @@ export class Parser {
       throw this.error(eq, "Invalid assignment target");
     }
     return left;
+  }
+
+  private fallback(): Expr {
+    return this.binaryLevel(() => this.or(), "??");
   }
 
   private or(): Expr {
