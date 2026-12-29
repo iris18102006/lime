@@ -9,7 +9,8 @@ The browser IDE is part of the Lime Vite app. It uses the same lexer, parser and
 - **Editor:** syntax colours, line numbers, automatic indentation and Lime completions.
 - **Problems:** parser and lexer diagnostics update as you type. Select a problem to move the caret to its location.
 - **Run:** execute the active file in a dedicated Web Worker. The worker has an instruction budget; Stop terminates it immediately.
-- **Search:** search text across files currently open in the workspace.
+- **Search:** find text across open files, jump to matches, and replace all literal matches across the workspace.
+- **Output:** copy program output or clear the panel without changing the source.
 
 ## Keyboard shortcuts
 
