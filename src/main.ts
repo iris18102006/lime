@@ -1,75 +1,300 @@
 import "./style.css";
+import * as monaco from "monaco-editor";
+import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
 import { EXAMPLES } from "./examples";
-import { analyzeSource, BUILTINS, completeAt, type Completion, type LimeDiagnostic } from "./ide/language";
+import { analyzeSource, BUILTINS, type LimeDiagnostic } from "./ide/language";
 import { KEYWORDS } from "./lexer/token";
 import { createWorkspaceFile, normalizeFileName, restoreWorkspace, serializeWorkspace, type WorkspaceFile } from "./ide/workspace";
 import { filterCommands } from "./ide/commands";
 import { findOccurrences, replaceOccurrences } from "./ide/search";
-const KEY="lime:ide:workspace:v1";
-const starter:WorkspaceFile[]=[{name:"main.lime",content:EXAMPLES["Hello, Lime"],saved:true},{name:"fibonacci.lime",content:EXAMPLES.Fibonacci,saved:true},{name:"lists.lime",content:EXAMPLES.Lists,saved:true}];
-const $=<T extends HTMLElement>(s:string)=>document.querySelector<T>(s)!;
-const editor=$("#editor") as HTMLTextAreaElement,gutter=$("#gutter"),highlight=$("#highlight"),tabs=$("#tabs"),tree=$("#file-tree"),output=$("#output");
-let files:WorkspaceFile[]=restoreWorkspace(localStorage.getItem(KEY),starter);
-let active=files[0].name,worker:Worker|null=null,running=false,bottom=true;
+
+self.MonacoEnvironment = { getWorker: () => new editorWorker() };
+const KEY = "lime:ide:workspace:v1";
+const starter: WorkspaceFile[] = [
+  { name: "main.lime", content: EXAMPLES["Hello, Lime"], saved: true },
+  { name: "fibonacci.lime", content: EXAMPLES.Fibonacci, saved: true },
+  { name: "lists.lime", content: EXAMPLES.Lists, saved: true }
+];
+const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+const tabs = $("#tabs"), tree = $("#file-tree"), output = $("#output");
+let files = restoreWorkspace(localStorage.getItem(KEY), starter);
+let active = files[0].name, worker: Worker | null = null, running = false, bottom = true;
 let diagnostics: LimeDiagnostic[] = [];
-let completionItems: Completion[] = [];
-let completionIndex = 0;
 let commandIndex = 0;
-const current=()=>files.find(f=>f.name===active)!;
-const persist=()=>{try{localStorage.setItem(KEY,serializeWorkspace(files));}catch{status("Could not save workspace storage");}};
-function status(message:string,error=false){$("#status-left").textContent=(error?"● ":"● ")+message;$("#status-left").classList.toggle("error",error);}
-function escape(s:string){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
-function paint(){
-  const pattern=/(#[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b[A-Za-z_][A-Za-z0-9_]*\b|\b\d+(?:_\d+)*(?:\.\d+)?\b)/g;
-  const source=editor.value;
-  let html="",cursor=0;
-  for(const match of source.matchAll(pattern)){
-    const index=match.index!,token=match[0];
-    html+=escape(source.slice(cursor,index));
-    const kind=token.startsWith("#")||token.startsWith("/*")?"comment":token.startsWith("\"")||token.startsWith("'")?"string":KEYWORDS.has(token)?"keyword":(BUILTINS as readonly string[]).includes(token)?"builtin":token[0]>="0"&&token[0]<="9"?"number":"plain";
-    html+=kind==="plain"?escape(token):'<span class="tok-'+kind+'">'+escape(token)+'</span>';
-    cursor=index+token.length;
-  }
-  highlight.innerHTML=html+escape(source.slice(cursor))+(source.endsWith("\n")?" ":"");
+const current = () => files.find(file => file.name === active)!;
+const persist = () => { try { localStorage.setItem(KEY, serializeWorkspace(files)); } catch { status("Could not save workspace storage", true); } };
+function status(message: string, error = false) {
+  $("#status-left").textContent = (error ? "● " : "● ") + message;
+  $("#status-left").classList.toggle("error", error);
 }
-function lines(bad=diagnostics[0]?.line??0){gutter.replaceChildren(...Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>{const d=document.createElement("div");d.textContent=String(i+1);if(i+1===bad)d.className="bad";return d;}));}
-function validate(){diagnostics=analyzeSource(editor.value);const count=$("#problem-count");count.textContent=String(diagnostics.length);const list=$("#problems-list");list.replaceChildren();if(!diagnostics.length){list.textContent="No problems detected.";return;}for(const issue of diagnostics){const item=document.createElement("button");item.className="problem-item";item.textContent=`${issue.message}  ·  ${active}:${issue.line}:${issue.column}`;item.onclick=()=>{const offset=editor.value.split("\n").slice(0,issue.line-1).reduce((n,line)=>n+line.length+1,0)+issue.column-1;editor.focus();editor.setSelectionRange(offset,offset);editor.scrollTop=Math.max(0,(issue.line-1)*21.45);cursor();};list.append(item);}}
-function hideCompletions(){$("#completion-popup").setAttribute("hidden","");completionItems=[];}
-function acceptCompletion(item=completionItems[completionIndex]){if(!item)return;const range=completeAt(editor.value,editor.selectionStart);const text=item.insertText.replace(/\$\{\d+:([^}]+)\}/g,"$1").replace(/\$\{\d+\}/g,"");editor.setRangeText(text,range.from,range.to,"end");hideCompletions();editor.dispatchEvent(new Event("input"));}
-function showCompletions(){const range=completeAt(editor.value,editor.selectionStart),prefix=editor.value.slice(range.from,range.to);if(!prefix){hideCompletions();return;}completionItems=range.options;completionIndex=0;const popup=$("#completion-popup");popup.replaceChildren();if(!completionItems.length){hideCompletions();return;}completionItems.forEach((item,index)=>{const button=document.createElement("button");button.className="completion-option";button.setAttribute("role","option");button.setAttribute("aria-selected",String(index===completionIndex));const label=document.createElement("span");label.textContent=item.label;const kind=document.createElement("span");kind.className="completion-kind";kind.textContent=item.kind;button.append(label,kind);button.onmousedown=e=>e.preventDefault();button.onclick=()=>acceptCompletion(item);popup.append(button);});const before=editor.value.slice(0,editor.selectionStart),line=before.split("\n").length,column=before.length-(before.lastIndexOf("\n")+1);popup.style.left=`${Math.max(64,65+column*7.83-editor.scrollLeft)}px`;popup.style.top=`${Math.max(8,12+(line-1)*21.45-editor.scrollTop)}px`;popup.removeAttribute("hidden");}
-function moveCompletion(delta:number){completionIndex=(completionIndex+delta+completionItems.length)%completionItems.length;$("#completion-popup").querySelectorAll<HTMLButtonElement>(".completion-option").forEach((button,index)=>button.setAttribute("aria-selected",String(index===completionIndex)));}
-function goToLine(){const requested=Number(prompt("Go to line",String(editor.value.slice(0,editor.selectionStart).split("\n").length)));if(!Number.isInteger(requested)||requested<1)return;const target=Math.min(requested,editor.value.split("\n").length),offset=editor.value.split("\n").slice(0,target-1).reduce((n,line)=>n+line.length+1,0);editor.focus();editor.setSelectionRange(offset,offset);editor.scrollTop=Math.max(0,(target-1)*21.45);cursor();}
-function closeCommandPalette(){($("#command-palette") as HTMLElement).hidden=true;editor.focus();}
-function runCommand(id:string){closeCommandPalette();switch(id){case"new-file":newFile();break;case"open-file":($("#file-picker") as HTMLInputElement).click();break;case"save-file":save();break;case"close-file":close(active);break;case"run":run();break;case"stop":stop();break;case"clear-output":output.textContent="";break;case"toggle-explorer":$("#sidebar").classList.toggle("collapsed");break;case"focus-search":document.querySelector<HTMLButtonElement>('.activitybar [data-view="search"]')?.click();$("#search-input").focus();break;case"go-to-line":goToLine();break;}}
-function renderCommands(){const input=$("#command-input") as HTMLInputElement,results=$("#command-results");results.replaceChildren();commandIndex=0;const commands=filterCommands(input.value);if(!commands.length){const empty=document.createElement("div");empty.className="command-empty";empty.textContent="No matching commands";results.append(empty);return;}for(const command of commands){const button=document.createElement("button");button.className="command-option";button.setAttribute("aria-selected",String(commandIndex===0));const group=document.createElement("span");group.className="command-group";group.textContent=command.group;const label=document.createElement("span");label.textContent=command.label;const shortcut=document.createElement("span");shortcut.className="command-shortcut";shortcut.textContent=command.shortcut??"";button.append(group,label,shortcut);button.onclick=()=>runCommand(command.id);results.append(button);}}
-function openCommandPalette(){const palette=$("#command-palette") as HTMLElement,input=$("#command-input") as HTMLInputElement;input.value="";renderCommands();palette.hidden=false;input.focus();}
-function moveCommand(delta:number){const buttons=$("#command-results").querySelectorAll<HTMLButtonElement>(".command-option");if(!buttons.length)return;commandIndex=(commandIndex+delta+buttons.length)%buttons.length;buttons.forEach((button,index)=>button.setAttribute("aria-selected",String(index===commandIndex)));buttons[commandIndex].scrollIntoView({block:"nearest"});}
-function cursor(){const s=editor.value.slice(0,editor.selectionStart),ln=s.split("\n").length,col=s.length-s.lastIndexOf("\n");$("#status-right").textContent=`Ln ${ln}, Col ${col}　 UTF-8　 Spaces: 2　 Lime`;}
-function render(){tabs.replaceChildren();for(const f of files){const wrap=document.createElement("div");wrap.className="tab"+(f.name===active?" active":"");const b=document.createElement("button");b.textContent="◈ "+f.name+(f.saved?"":" •");b.onclick=()=>switchTo(f.name);const x=document.createElement("button");x.textContent="×";x.title="Close file";x.onclick=()=>close(f.name);wrap.append(b,x);tabs.append(wrap);}tree.replaceChildren();for(const f of files){const b=document.createElement("button");b.className="tree-file"+(f.name===active?" selected":"");b.textContent="◈　"+f.name;b.onclick=()=>switchTo(f.name);tree.append(b);}$("#breadcrumb-file").textContent=active;}
-function switchTo(name:string){stop();active=name;editor.value=current().content;validate();lines();paint();render();cursor();}
-function save(){current().content=editor.value;current().saved=true;persist();render();status("Saved "+active);}
-function newFile(){const requested=prompt("New Lime file name","untitled.lime");if(!requested)return;let file:WorkspaceFile;try{file=createWorkspaceFile(files,requested);}catch(error){alert(error instanceof Error?error.message:String(error));return;}files.push(file);switchTo(file.name);editor.focus();}
-function close(name:string){const f=files.find(x=>x.name===name);if(!f)return;if(!f.saved&&!confirm("Discard unsaved changes in "+name+"?"))return;files=files.filter(x=>x.name!==name);if(!files.length)files.push({name:"main.lime",content:"",saved:true});if(active===name)active=files[Math.max(0,files.length-1)].name;switchTo(active);persist();}
-function finish(){worker?.terminate();worker=null;running=false;$("#run").removeAttribute("disabled");$("#stop").setAttribute("disabled","");}
-function stop(){if(!running)return;finish();output.textContent+="\n[Execution stopped]\n";status("Execution stopped");}
-function run(){stop();current().content=editor.value;persist();output.textContent="";status("Running "+active);running=true;$("#run").setAttribute("disabled","");$("#stop").removeAttribute("disabled");const started=performance.now();worker=new Worker(new URL("./ide/runner.worker.ts",import.meta.url),{type:"module"});worker.onmessage=(e:MessageEvent<{type:string;lines:string[];error?:string;line?:number}>)=>{const r=e.data;if(r.lines.length)output.textContent=r.lines.join("\n")+"\n";if(r.type==="error"){output.textContent+=(r.error||"Execution error")+"\n";status("Execution failed",true);lines(r.line||0);$("#problem-count").textContent="1";$("#problems-list").textContent=r.error||"Execution error";}else{status("Finished in "+(performance.now()-started).toFixed(1)+" ms");$("#problem-count").textContent="0";$("#problems-list").textContent="No problems detected.";}finish();};worker.onerror=e=>{output.textContent+=e.message;status("Worker error",true);finish();};worker.postMessage({code:editor.value});}
-function loadExample(name:string){if(!name)return;const filename=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".lime";const found=files.find(f=>f.name===filename);if(found)switchTo(filename);else{files.push({name:filename,content:EXAMPLES[name],saved:true});switchTo(filename);persist();}}
-function openFile(file:File){const reader=new FileReader();reader.onload=()=>{let name:string;try{name=normalizeFileName(file.name.replace(/\.(?:lime|txt)$/i,""));}catch(error){alert(error instanceof Error?error.message:String(error));return;}const content=String(reader.result||""),old=files.find(f=>f.name.toLowerCase()===name.toLowerCase());if(old){old.content=content;old.saved=true;name=old.name;}else files.push({name,content,saved:true});switchTo(name);persist();};reader.readAsText(file);}
-for(const name of Object.keys(EXAMPLES)){const o=document.createElement("option");o.value=name;o.textContent=name;$("#examples").append(o);}
-$("#new-file").onclick=newFile;$("#add-file").onclick=newFile;$("#save-file").onclick=save;$("#open-file").onclick=()=>($("#file-picker") as HTMLInputElement).click();$("#file-picker").onchange=e=>{const f=(e.target as HTMLInputElement).files?.[0];if(f)openFile(f);(e.target as HTMLInputElement).value="";};$("#run").onclick=run;$("#stop").onclick=stop;$("#clear-output").onclick=()=>{output.textContent="";status("Output cleared");};$("#copy-output").onclick=()=>{navigator.clipboard.writeText(output.textContent??"").then(()=>status("Output copied")).catch(()=>status("Clipboard access unavailable",true));};$("#examples").onchange=e=>loadExample((e.target as HTMLSelectElement).value);
-$("#collapse-sidebar").onclick=()=>$("#sidebar").classList.toggle("collapsed");$("#toggle-bottom").onclick=()=>{bottom=!bottom;$("#bottom-panel").classList.toggle("hidden",!bottom);};
-document.querySelectorAll<HTMLButtonElement>(".bottom-tabs [data-panel]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".bottom-tabs [data-panel]").forEach(x=>x.classList.remove("active"));b.classList.add("active");for(const p of ["output","problems","terminal"])$("#"+p+"-panel").toggleAttribute("hidden",p!==b.dataset.panel);});
-document.querySelectorAll<HTMLButtonElement>(".activitybar [data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".activitybar [data-view]").forEach(x=>x.classList.remove("active"));b.classList.add("active");for(const v of ["explorer","search","settings"])$("#"+v+"-view").toggleAttribute("hidden",v!==b.dataset.view);$("#side-title").textContent=(b.dataset.view||"explorer").toUpperCase();$("#sidebar").classList.remove("collapsed");});
-function renderSearchResults(){const query=($("#search-input") as HTMLInputElement).value,box=$("#search-results"),count=$("#search-count");box.replaceChildren();if(!query){count.textContent="";return;}let total=0;for(const file of files){for(const match of findOccurrences(file.content,query)){total++;const lineText=file.content.split("\n")[match.line-1]??"";const button=document.createElement("button");button.className="search-result";button.textContent=file.name+" · "+match.line+":"+match.column+": "+lineText.trim();button.onclick=()=>{switchTo(file.name);editor.focus();editor.setSelectionRange(match.index,match.index+query.length);editor.scrollTop=Math.max(0,(match.line-1)*21.45);cursor();};box.append(button);}}count.textContent=total+" match"+(total===1?"":"es")+" across open files";}
-function replaceAllInWorkspace(){const query=($("#search-input") as HTMLInputElement).value,replacement=($("#replace-input") as HTMLInputElement).value;if(!query)return;const total=files.reduce((count,file)=>count+findOccurrences(file.content,query).length,0);if(!total){renderSearchResults();return;}if(!confirm("Replace "+total+" matches across all open files?"))return;for(const file of files){const result=replaceOccurrences(file.content,query,replacement);if(result.count){file.content=result.content;file.saved=false;}}persist();switchTo(active);render();status("Replaced "+total+" occurrence"+(total===1?"":"s"));renderSearchResults();}
-$("#search-input").oninput=renderSearchResults;
-$("#replace-all").onclick=replaceAllInWorkspace;
-editor.oninput=()=>{current().content=editor.value;current().saved=false;validate();lines();paint();render();cursor();showCompletions();};editor.onscroll=()=>{highlight.scrollTop=editor.scrollTop;highlight.scrollLeft=editor.scrollLeft;gutter.scrollTop=editor.scrollTop;};editor.onclick=()=>{cursor();showCompletions();};editor.onkeyup=e=>{cursor();if(!["ArrowDown","ArrowUp","Enter","Escape","Tab","Control","Shift","Alt"].includes(e.key))showCompletions();};
-editor.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="w"){e.preventDefault();close(active);return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="p"){e.preventDefault();const selected=prompt("Switch to file",files.map(file=>file.name).join(", "));if(selected&&files.some(file=>file.name===selected.trim()))switchTo(selected.trim());return;}if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="p"){e.preventDefault();openCommandPalette();return;}if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="f"){e.preventDefault();document.querySelector<HTMLButtonElement>('.activitybar [data-view="search"]')?.click();$("#search-input").focus();return;}if(!$("#completion-popup").hasAttribute("hidden")){if(e.key==="ArrowDown"){e.preventDefault();moveCompletion(1);return;}if(e.key==="ArrowUp"){e.preventDefault();moveCompletion(-1);return;}if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();acceptCompletion();return;}if(e.key==="Escape"){e.preventDefault();hideCompletions();return;}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="g"){e.preventDefault();goToLine();return;}const pairs:Record<string,string>={"(":")","[":"]","{":"}","\"":"\"","'":"'"};const start=editor.selectionStart,end=editor.selectionEnd;if(start===end&&pairs[e.key]){e.preventDefault();editor.setRangeText(e.key+pairs[e.key],start,end,"end");editor.setSelectionRange(start+1,start+1);editor.dispatchEvent(new Event("input"));return;}if(start===end&&[")","]","}","\"","'"].includes(e.key)&&editor.value[start]===e.key){e.preventDefault();editor.setSelectionRange(start+1,start+1);cursor();return;}if(e.key==="Backspace"&&start===end&&editor.value[start-1]&&pairs[editor.value[start-1]]===editor.value[start]){e.preventDefault();editor.setRangeText("",start-1,start+1,"end");editor.dispatchEvent(new Event("input"));return;}if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="n"){e.preventDefault();newFile();return;}if(e.key==="Tab"){e.preventDefault();editor.setRangeText("  ",editor.selectionStart,editor.selectionEnd,"end");editor.dispatchEvent(new Event("input"));}else if(e.key==="Enter"){e.preventDefault();const before=editor.value.slice(0,editor.selectionStart),line=before.split("\n").pop()||"",indent=line.match(/^\s*/)?.[0]||"",extra=line.trimEnd().endsWith("{")?"  ":"";editor.setRangeText("\n"+indent+extra,editor.selectionStart,editor.selectionEnd,"end");editor.dispatchEvent(new Event("input"));}};
-const commandInput=$("#command-input") as HTMLInputElement;
-commandInput.oninput=renderCommands;
-commandInput.onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();moveCommand(1);}else if(e.key==="ArrowUp"){e.preventDefault();moveCommand(-1);}else if(e.key==="Enter"){e.preventDefault();const selected=$("#command-results").querySelector<HTMLButtonElement>('[aria-selected="true"]');selected?.click();}else if(e.key==="Escape"){e.preventDefault();closeCommandPalette();}};
-$("#command-palette").addEventListener("mousedown",e=>{if(e.target===$("#command-palette"))closeCommandPalette();});
-document.querySelectorAll<HTMLButtonElement>(".menubar button").forEach(b=>b.onclick=()=>{switch(b.dataset.menu){case"file":newFile();break;case"run":run();break;case"view":$("#sidebar").classList.toggle("collapsed");break;case"edit":editor.focus();break;case"help":alert("Lime IDE\nCtrl+Enter Run · Ctrl+S Save · Ctrl+N New file · Tab Indent");}});
-switchTo(active);persist();
-window.addEventListener("beforeunload",event=>{if(files.some(file=>!file.saved)){event.preventDefault();event.returnValue="";}});
+monaco.languages.register({ id: "lime" });
+monaco.languages.setMonarchTokensProvider("lime", {
+  defaultToken: "", tokenPostfix: ".lime",
+  keywords: [...KEYWORDS],
+  builtins: [...BUILTINS],
+  tokenizer: {
+    root: [
+      [/#[^\n]*/, "comment"], [/\/\*/, "comment", "@comment"],
+      [/"([^"\\]|\\.)*$/, "string.invalid"], [/"([^"\\]|\\.)*"/, "string"],
+      [/'([^'\\]|\\.)*$/, "string.invalid"], [/'([^'\\]|\\.)*'/, "string"],
+      [/\b\d+(?:_\d+)*(?:\.\d+)?\b/, "number"],
+      [/[a-zA-Z_][\w]*/, { cases: { "@keywords": "keyword", "@builtins": "type.identifier", "@default": "identifier" } }],
+      [/[{}()[\]]/, "@brackets"], [/[=><!~?:&|+*/%-]+/, "operator"],
+      [/[;,\.]/, "delimiter"]
+    ],
+    comment: [[/[^*/]+/, "comment"], [/\*\//, "comment", "@pop"], [/[*/]/, "comment"]]
+  }
+});
+monaco.editor.defineTheme("lime-darcula", {
+  base: "vs-dark", inherit: true, rules: [
+    { token: "keyword", foreground: "C586C0" },
+    { token: "type.identifier", foreground: "DCDCAA" },
+    { token: "string", foreground: "CE9178" },
+    { token: "number", foreground: "B5CEA8" },
+    { token: "comment", foreground: "6A9955", fontStyle: "italic" }
+  ],
+  colors: {
+    "editor.background": "#1E1F22", "editor.foreground": "#BCBEC4",
+    "editorLineNumber.foreground": "#606366", "editorLineNumber.activeForeground": "#AEB4BE",
+    "editorCursor.foreground": "#A9D36E", "editor.selectionBackground": "#36588080",
+    "editor.lineHighlightBackground": "#2B2D30", "editorIndentGuide.background1": "#383A3E",
+    "editorIndentGuide.activeBackground1": "#62666D", "editorWidget.background": "#2B2D30",
+    "editorWidget.border": "#45484D", "editorSuggestWidget.background": "#2B2D30",
+    "editorSuggestWidget.selectedBackground": "#365880", "focusBorder": "#7FA34B"
+  }
+});
+const codeEditor = monaco.editor.create($("#editor"), {
+  value: current().content, language: "lime", theme: "lime-darcula",
+  automaticLayout: true, minimap: { enabled: true, scale: 1 },
+  fontFamily: "'JetBrains Mono', 'Cascadia Code', monospace", fontSize: 13,
+  lineHeight: 22, tabSize: 2, insertSpaces: true, smoothScrolling: true,
+  cursorBlinking: "smooth", cursorSmoothCaretAnimation: "on",
+  renderLineHighlight: "all", roundedSelection: false,
+  scrollBeyondLastLine: false, padding: { top: 12, bottom: 18 },
+  guides: { indentation: true, bracketPairs: true },
+  bracketPairColorization: { enabled: true },
+  folding: true, foldingHighlight: true, glyphMargin: true,
+  suggest: { preview: true, showIcons: true }, wordWrap: "off",
+  stickyScroll: { enabled: true }
+});
+monaco.languages.registerCompletionItemProvider("lime", {
+  triggerCharacters: [".", " "],
+  provideCompletionItems(model, position) {
+    const word = model.getWordUntilPosition(position);
+    const range = new monaco.Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn);
+    const entries = [...KEYWORDS].map(label => ({ label, kind: monaco.languages.CompletionItemKind.Keyword }));
+    const functions = [...BUILTINS].map(label => ({ label, kind: monaco.languages.CompletionItemKind.Function }));
+    const snippets = [
+      { label: "function", insertText: "function ${1:name}(${2:args}) {\n  ${0}\n}", detail: "Function declaration" },
+      { label: "if", insertText: "if (${1:condition}) {\n  ${0}\n}", detail: "If statement" },
+      { label: "while", insertText: "while (${1:condition}) {\n  ${0}\n}", detail: "While loop" },
+      { label: "for", insertText: "for ${1:item} in ${2:items} {\n  ${0}\n}", detail: "For loop" },
+      { label: "print", insertText: "print(${1:value})", detail: "Print a value" }
+    ].map(item => ({ ...item, kind: monaco.languages.CompletionItemKind.Snippet, insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet }));
+    return { suggestions: [...entries, ...functions, ...snippets].map(item => ({
+      ...item, range, insertText: "insertText" in item ? item.insertText : item.label,
+      insertTextRules: "insertTextRules" in item ? item.insertTextRules : monaco.languages.CompletionItemInsertTextRule.InsertAsIs
+    })) };
+  }
+});
+function validate() {
+  diagnostics = analyzeSource(codeEditor.getValue());
+  $("#problem-count").textContent = String(diagnostics.length);
+  const model = codeEditor.getModel();
+  if (!model) return;
+  monaco.editor.setModelMarkers(model, "lime", diagnostics.map(issue => ({
+    severity: issue.message.toLowerCase().includes("warning") ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error,
+    message: issue.message, startLineNumber: issue.line, endLineNumber: issue.line,
+    startColumn: issue.column, endColumn: issue.column + 1
+  })));
+  const list = $("#problems-list"); list.replaceChildren();
+  if (!diagnostics.length) { list.textContent = "No problems detected."; return; }
+  for (const issue of diagnostics) {
+    const item = document.createElement("button"); item.className = "problem-item";
+    item.textContent = `${issue.message} · ${active}:${issue.line}:${issue.column}`;
+    item.onclick = () => { codeEditor.revealLineInCenter(issue.line); codeEditor.setPosition({ lineNumber: issue.line, column: issue.column }); codeEditor.focus(); };
+    list.append(item);
+  }
+}
+function cursor() {
+  const pos = codeEditor.getPosition() ?? { lineNumber: 1, column: 1 };
+  $("#status-right").textContent = `Ln ${pos.lineNumber}, Col ${pos.column}　 UTF-8　 Spaces: 2　 Lime`;
+}
+function render() {
+  tabs.replaceChildren();
+  for (const file of files) {
+    const wrap = document.createElement("div"); wrap.className = "tab" + (file.name === active ? " active" : "");
+    const button = document.createElement("button"); button.className = "tab-name";
+    button.textContent = "◈ " + file.name + (file.saved ? "" : " •"); button.onclick = () => switchTo(file.name);
+    const closeButton = document.createElement("button"); closeButton.textContent = "×"; closeButton.title = "Close editor";
+    closeButton.onclick = () => close(file.name); wrap.append(button, closeButton); tabs.append(wrap);
+  }
+  tree.replaceChildren();
+  const folder = document.createElement("div"); folder.className = "project-root"; folder.textContent = "▾  lime";
+  tree.append(folder);
+  for (const file of files) {
+    const button = document.createElement("button"); button.className = "tree-file" + (file.name === active ? " selected" : "");
+    button.innerHTML = '<span class="file-glyph">L</span><span></span>';
+    button.lastElementChild!.textContent = file.name; button.onclick = () => switchTo(file.name); tree.append(button);
+  }
+  $("#breadcrumb-file").textContent = active;
+  $("#workspace-label").textContent = "lime";
+}
+function switchTo(name: string) {
+  stop(); active = name; codeEditor.setValue(current().content);
+  codeEditor.setModelLanguage(codeEditor.getModel()!, "lime");
+  validate(); render(); cursor(); codeEditor.focus();
+}
+function save() { current().content = codeEditor.getValue(); current().saved = true; persist(); render(); status("Saved " + active); }
+function newFile() {
+  const requested = prompt("New Lime file name", "untitled.lime"); if (!requested) return;
+  try { const file = createWorkspaceFile(files, requested); files.push(file); switchTo(file.name); }
+  catch (error) { alert(error instanceof Error ? error.message : String(error)); }
+}
+function close(name: string) {
+  const file = files.find(item => item.name === name); if (!file) return;
+  if (!file.saved && !confirm("Discard unsaved changes in " + name + "?")) return;
+  files = files.filter(item => item.name !== name);
+  if (!files.length) files.push({ name: "main.lime", content: "", saved: true });
+  if (active === name) active = files[Math.max(0, files.length - 1)].name;
+  switchTo(active); persist();
+}
+function finish() { worker?.terminate(); worker = null; running = false; $("#run").removeAttribute("disabled"); $("#stop").setAttribute("disabled", ""); }
+function stop() { if (!running) return; finish(); output.textContent += "\n[Execution stopped]\n"; status("Execution stopped"); }
+function run() {
+  stop(); current().content = codeEditor.getValue(); persist(); output.textContent = "";
+  status("Running " + active); running = true; $("#run").setAttribute("disabled", ""); $("#stop").removeAttribute("disabled");
+  const started = performance.now(); worker = new Worker(new URL("./ide/runner.worker.ts", import.meta.url), { type: "module" });
+  worker.onmessage = (event: MessageEvent<{ type: string; lines: string[]; error?: string; line?: number }>) => {
+    const result = event.data; if (result.lines.length) output.textContent = result.lines.join("\n") + "\n";
+    if (result.type === "error") { output.textContent += (result.error || "Execution error") + "\n"; status("Execution failed", true); }
+    else status("Finished in " + (performance.now() - started).toFixed(1) + " ms");
+    finish(); validate();
+  };
+  worker.onerror = event => { output.textContent += event.message; status("Worker error", true); finish(); };
+  worker.postMessage({ code: codeEditor.getValue() });
+}
+function loadExample(name: string) {
+  if (!name) return;
+  const filename = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".lime";
+  const found = files.find(file => file.name === filename);
+  if (found) switchTo(filename); else { files.push({ name: filename, content: EXAMPLES[name], saved: true }); switchTo(filename); persist(); }
+}
+function openFile(file: File) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let name: string;
+    try { name = normalizeFileName(file.name.replace(/\.(?:lime|txt)$/i, "")); }
+    catch (error) { alert(error instanceof Error ? error.message : String(error)); return; }
+    const content = String(reader.result || ""), old = files.find(item => item.name.toLowerCase() === name.toLowerCase());
+    if (old) { old.content = content; old.saved = true; name = old.name; } else files.push({ name, content, saved: true });
+    switchTo(name); persist();
+  };
+  reader.readAsText(file);
+}
+function goToLine() {
+  const requested = Number(prompt("Go to line", String(codeEditor.getPosition()?.lineNumber ?? 1)));
+  if (Number.isInteger(requested) && requested > 0) { codeEditor.revealLineInCenter(requested); codeEditor.setPosition({ lineNumber: requested, column: 1 }); codeEditor.focus(); }
+}
+function runCommand(id: string) {
+  closeCommandPalette();
+  switch (id) {
+    case "new-file": newFile(); break; case "open-file": ($("#file-picker") as HTMLInputElement).click(); break;
+    case "save-file": save(); break; case "close-file": close(active); break; case "run": run(); break;
+    case "stop": stop(); break; case "clear-output": output.textContent = ""; break;
+    case "toggle-explorer": $("#sidebar").classList.toggle("collapsed"); break;
+    case "focus-search": document.querySelector<HTMLButtonElement>('.activitybar [data-view="search"]')?.click(); $("#search-input").focus(); break;
+    case "go-to-line": goToLine(); break;
+  }
+}
+function renderCommands() {
+  const input = $("#command-input") as HTMLInputElement, results = $("#command-results"); results.replaceChildren(); commandIndex = 0;
+  const commands = filterCommands(input.value);
+  if (!commands.length) { const empty = document.createElement("div"); empty.className = "command-empty"; empty.textContent = "No matching commands"; results.append(empty); return; }
+  for (const command of commands) {
+    const button = document.createElement("button"); button.className = "command-option"; button.setAttribute("aria-selected", String(commandIndex === 0));
+    const group = document.createElement("span"); group.className = "command-group"; group.textContent = command.group;
+    const label = document.createElement("span"); label.textContent = command.label;
+    const shortcut = document.createElement("span"); shortcut.className = "command-shortcut"; shortcut.textContent = command.shortcut ?? "";
+    button.append(group, label, shortcut); button.onclick = () => runCommand(command.id); results.append(button);
+  }
+}
+function openCommandPalette() { const palette = $("#command-palette") as HTMLElement, input = $("#command-input") as HTMLInputElement; input.value = ""; renderCommands(); palette.hidden = false; input.focus(); }
+function closeCommandPalette() { ($("#command-palette") as HTMLElement).hidden = true; codeEditor.focus(); }
+function moveCommand(delta: number) {
+  const buttons = $("#command-results").querySelectorAll<HTMLButtonElement>(".command-option"); if (!buttons.length) return;
+  commandIndex = (commandIndex + delta + buttons.length) % buttons.length;
+  buttons.forEach((button, index) => button.setAttribute("aria-selected", String(index === commandIndex)));
+  buttons[commandIndex].scrollIntoView({ block: "nearest" });
+}
+function renderSearchResults() {
+  const query = ($("#search-input") as HTMLInputElement).value, box = $("#search-results"), count = $("#search-count");
+  box.replaceChildren(); if (!query) { count.textContent = ""; return; }
+  let total = 0;
+  for (const file of files) for (const match of findOccurrences(file.content, query)) {
+    total++; const lineText = file.content.split("\n")[match.line - 1] ?? "";
+    const button = document.createElement("button"); button.className = "search-result";
+    button.textContent = file.name + " · " + match.line + ":" + match.column + ": " + lineText.trim();
+    button.onclick = () => { switchTo(file.name); codeEditor.setPosition({ lineNumber: match.line, column: match.column }); codeEditor.revealLineInCenter(match.line); codeEditor.focus(); };
+    box.append(button);
+  }
+  count.textContent = total + " matches across open files";
+}
+function replaceAllInWorkspace() {
+  const query = ($("#search-input") as HTMLInputElement).value, replacement = ($("#replace-input") as HTMLInputElement).value;
+  if (!query) return;
+  const total = files.reduce((count, file) => count + findOccurrences(file.content, query).length, 0);
+  if (!total) { renderSearchResults(); return; }
+  if (!confirm("Replace " + total + " matches across all open files?")) return;
+  for (const file of files) { const result = replaceOccurrences(file.content, query, replacement); if (result.count) { file.content = result.content; file.saved = false; } }
+  persist(); switchTo(active); render(); status("Replaced " + total + " occurrences"); renderSearchResults();
+}
+for (const name of Object.keys(EXAMPLES)) { const option = document.createElement("option"); option.value = name; option.textContent = name; $("#examples").append(option); }
+$("#new-file").onclick = newFile; $("#add-file").onclick = newFile; $("#save-file").onclick = save;
+$("#open-file").onclick = () => ($("#file-picker") as HTMLInputElement).click();
+$("#file-picker").onchange = event => { const file = (event.target as HTMLInputElement).files?.[0]; if (file) openFile(file); (event.target as HTMLInputElement).value = ""; };
+$("#run").onclick = run; $("#stop").onclick = stop;
+$("#clear-output").onclick = () => { output.textContent = ""; status("Output cleared"); };
+$("#copy-output").onclick = () => { navigator.clipboard.writeText(output.textContent ?? "").then(() => status("Output copied")).catch(() => status("Clipboard unavailable", true)); };
+$("#examples").onchange = event => loadExample((event.target as HTMLSelectElement).value);
+$("#collapse-sidebar").onclick = () => $("#sidebar").classList.toggle("collapsed");
+$("#toggle-bottom").onclick = () => { bottom = !bottom; $("#bottom-panel").classList.toggle("hidden", !bottom); };
+document.querySelectorAll<HTMLButtonElement>(".bottom-tabs [data-panel]").forEach(button => button.onclick = () => {
+  document.querySelectorAll(".bottom-tabs [data-panel]").forEach(item => item.classList.remove("active")); button.classList.add("active");
+  for (const panel of ["output", "problems", "terminal"]) $("#" + panel + "-panel").toggleAttribute("hidden", panel !== button.dataset.panel);
+});
+document.querySelectorAll<HTMLButtonElement>(".activitybar [data-view]").forEach(button => button.onclick = () => {
+  document.querySelectorAll(".activitybar [data-view]").forEach(item => item.classList.remove("active")); button.classList.add("active");
+  for (const view of ["explorer", "search", "settings"]) $("#" + view + "-view").toggleAttribute("hidden", view !== button.dataset.view);
+  $("#side-title").textContent = button.dataset.view === "explorer" ? "PROJECT" : (button.dataset.view ?? "").toUpperCase();
+  $("#sidebar").classList.remove("collapsed");
+});
+$("#search-input").oninput = renderSearchResults; $("#replace-all").onclick = replaceAllInWorkspace;
+codeEditor.onDidChangeModelContent(() => {
+  current().content = codeEditor.getValue(); current().saved = false; validate(); render(); cursor();
+});
+codeEditor.onDidChangeCursorPosition(cursor);
+codeEditor.addAction({ id: "lime-run", label: "Run Lime file", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter], run });
+codeEditor.addAction({ id: "lime-save", label: "Save file", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS], run: save });
+codeEditor.addAction({ id: "lime-new", label: "New file", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyN], run: newFile });
+codeEditor.addAction({ id: "lime-goto-line", label: "Go to line", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyG], run: goToLine });
+codeEditor.addAction({ id: "lime-command-palette", label: "Find action", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyP], run: openCommandPalette });
+codeEditor.addAction({ id: "lime-close-tab", label: "Close editor tab", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyW], run: () => close(active) });
+codeEditor.addAction({ id: "lime-search", label: "Find in files", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyF], run: () => { document.querySelector<HTMLButtonElement>('.activitybar [data-view="search"]')?.click(); $("#search-input").focus(); } });
+const commandInput = $("#command-input") as HTMLInputElement;
+commandInput.oninput = renderCommands;
+commandInput.onkeydown = event => {
+  if (event.key === "ArrowDown") { event.preventDefault(); moveCommand(1); }
+  else if (event.key === "ArrowUp") { event.preventDefault(); moveCommand(-1); }
+  else if (event.key === "Enter") { event.preventDefault(); $("#command-results").querySelector<HTMLButtonElement>('[aria-selected="true"]')?.click(); }
+  else if (event.key === "Escape") { event.preventDefault(); closeCommandPalette(); }
+};
+$("#command-palette").addEventListener("mousedown", event => { if (event.target === $("#command-palette")) closeCommandPalette(); });
+document.querySelectorAll<HTMLButtonElement>(".menubar button").forEach(button => button.onclick = () => {
+  switch (button.dataset.menu) {
+    case "file": newFile(); break; case "run": run(); break; case "view": $("#sidebar").classList.toggle("collapsed"); break;
+    case "edit": codeEditor.focus(); break; case "help": alert("Lime IDE\nCtrl+Enter Run · Ctrl+S Save · Ctrl+N New file · Ctrl+P Find Action"); break;
+  }
+});
+switchTo(active); persist();
+window.addEventListener("beforeunload", event => { if (files.some(file => !file.saved)) { event.preventDefault(); event.returnValue = ""; } });
