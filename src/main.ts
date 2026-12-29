@@ -2,18 +2,18 @@ import "./style.css";
 import { EXAMPLES } from "./examples";
 import { analyzeSource, BUILTINS, completeAt, type Completion, type LimeDiagnostic } from "./ide/language";
 import { KEYWORDS } from "./lexer/token";
-type FileTab={name:string;content:string;saved:boolean};
+import { createWorkspaceFile, normalizeFileName, restoreWorkspace, serializeWorkspace, type WorkspaceFile } from "./ide/workspace";
 const KEY="lime:ide:workspace:v1";
-const starter:FileTab[]=[{name:"main.lime",content:EXAMPLES["Hello, Lime"],saved:true},{name:"fibonacci.lime",content:EXAMPLES.Fibonacci,saved:true},{name:"lists.lime",content:EXAMPLES.Lists,saved:true}];
+const starter:WorkspaceFile[]=[{name:"main.lime",content:EXAMPLES["Hello, Lime"],saved:true},{name:"fibonacci.lime",content:EXAMPLES.Fibonacci,saved:true},{name:"lists.lime",content:EXAMPLES.Lists,saved:true}];
 const $=<T extends HTMLElement>(s:string)=>document.querySelector<T>(s)!;
 const editor=$("#editor") as HTMLTextAreaElement,gutter=$("#gutter"),highlight=$("#highlight"),tabs=$("#tabs"),tree=$("#file-tree"),output=$("#output");
-let files:FileTab[]=(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"null");return Array.isArray(v)&&v.length?v:starter.map(x=>({...x}));}catch{return starter.map(x=>({...x}));}})();
+let files:WorkspaceFile[]=restoreWorkspace(localStorage.getItem(KEY),starter);
 let active=files[0].name,worker:Worker|null=null,running=false,bottom=true;
 let diagnostics: LimeDiagnostic[] = [];
 let completionItems: Completion[] = [];
 let completionIndex = 0;
 const current=()=>files.find(f=>f.name===active)!;
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(files));}catch{status("Could not save workspace storage");}};
+const persist=()=>{try{localStorage.setItem(KEY,serializeWorkspace(files));}catch{status("Could not save workspace storage");}};
 function status(message:string,error=false){$("#status-left").textContent=(error?"● ":"● ")+message;$("#status-left").classList.toggle("error",error);}
 function escape(s:string){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
 function paint(){
@@ -39,13 +39,13 @@ function cursor(){const s=editor.value.slice(0,editor.selectionStart),ln=s.split
 function render(){tabs.replaceChildren();for(const f of files){const wrap=document.createElement("div");wrap.className="tab"+(f.name===active?" active":"");const b=document.createElement("button");b.textContent="◈ "+f.name+(f.saved?"":" •");b.onclick=()=>switchTo(f.name);const x=document.createElement("button");x.textContent="×";x.title="Close file";x.onclick=()=>close(f.name);wrap.append(b,x);tabs.append(wrap);}tree.replaceChildren();for(const f of files){const b=document.createElement("button");b.className="tree-file"+(f.name===active?" selected":"");b.textContent="◈　"+f.name;b.onclick=()=>switchTo(f.name);tree.append(b);}$("#breadcrumb-file").textContent=active;}
 function switchTo(name:string){stop();active=name;editor.value=current().content;validate();lines();paint();render();cursor();}
 function save(){current().content=editor.value;current().saved=true;persist();render();status("Saved "+active);}
-function newFile(){const n=prompt("New Lime file name","untitled.lime");if(!n)return;const name=n.endsWith(".lime")?n:n+".lime";if(files.some(f=>f.name===name)){alert("That file is already open.");return;}files.push({name,content:"",saved:false});switchTo(name);editor.focus();}
+function newFile(){const requested=prompt("New Lime file name","untitled.lime");if(!requested)return;let file:WorkspaceFile;try{file=createWorkspaceFile(files,requested);}catch(error){alert(error instanceof Error?error.message:String(error));return;}files.push(file);switchTo(file.name);editor.focus();}
 function close(name:string){const f=files.find(x=>x.name===name);if(!f)return;if(!f.saved&&!confirm("Discard unsaved changes in "+name+"?"))return;files=files.filter(x=>x.name!==name);if(!files.length)files.push({name:"main.lime",content:"",saved:true});if(active===name)active=files[Math.max(0,files.length-1)].name;switchTo(active);persist();}
 function finish(){worker?.terminate();worker=null;running=false;$("#run").removeAttribute("disabled");$("#stop").setAttribute("disabled","");}
 function stop(){if(!running)return;finish();output.textContent+="\n[Execution stopped]\n";status("Execution stopped");}
 function run(){stop();current().content=editor.value;persist();output.textContent="";status("Running "+active);running=true;$("#run").setAttribute("disabled","");$("#stop").removeAttribute("disabled");const started=performance.now();worker=new Worker(new URL("./ide/runner.worker.ts",import.meta.url),{type:"module"});worker.onmessage=(e:MessageEvent<{type:string;lines:string[];error?:string;line?:number}>)=>{const r=e.data;if(r.lines.length)output.textContent=r.lines.join("\n")+"\n";if(r.type==="error"){output.textContent+=(r.error||"Execution error")+"\n";status("Execution failed",true);lines(r.line||0);$("#problem-count").textContent="1";$("#problems-list").textContent=r.error||"Execution error";}else{status("Finished in "+(performance.now()-started).toFixed(1)+" ms");$("#problem-count").textContent="0";$("#problems-list").textContent="No problems detected.";}finish();};worker.onerror=e=>{output.textContent+=e.message;status("Worker error",true);finish();};worker.postMessage({code:editor.value});}
 function loadExample(name:string){if(!name)return;const filename=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".lime";const found=files.find(f=>f.name===filename);if(found)switchTo(filename);else{files.push({name:filename,content:EXAMPLES[name],saved:true});switchTo(filename);persist();}}
-function openFile(file:File){const reader=new FileReader();reader.onload=()=>{const name=file.name.endsWith(".lime")?file.name:file.name+".lime",content=String(reader.result||"");const old=files.find(f=>f.name===name);if(old){old.content=content;old.saved=true;}else files.push({name,content,saved:true});switchTo(name);persist();};reader.readAsText(file);}
+function openFile(file:File){const reader=new FileReader();reader.onload=()=>{let name:string;try{name=normalizeFileName(file.name.replace(/\\.(?:lime|txt)$/i,""));}catch(error){alert(error instanceof Error?error.message:String(error));return;}const content=String(reader.result||""),old=files.find(f=>f.name.toLowerCase()===name.toLowerCase());if(old){old.content=content;old.saved=true;name=old.name;}else files.push({name,content,saved:true});switchTo(name);persist();};reader.readAsText(file);}
 for(const name of Object.keys(EXAMPLES)){const o=document.createElement("option");o.value=name;o.textContent=name;$("#examples").append(o);}
 $("#new-file").onclick=newFile;$("#add-file").onclick=newFile;$("#save-file").onclick=save;$("#open-file").onclick=()=>($("#file-picker") as HTMLInputElement).click();$("#file-picker").onchange=e=>{const f=(e.target as HTMLInputElement).files?.[0];if(f)openFile(f);(e.target as HTMLInputElement).value="";};$("#run").onclick=run;$("#stop").onclick=stop;$("#examples").onchange=e=>loadExample((e.target as HTMLSelectElement).value);
 $("#collapse-sidebar").onclick=()=>$("#sidebar").classList.toggle("collapsed");$("#toggle-bottom").onclick=()=>{bottom=!bottom;$("#bottom-panel").classList.toggle("hidden",!bottom);};
