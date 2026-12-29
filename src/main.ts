@@ -17,8 +17,7 @@ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(files));}catch{st
 function status(message:string,error=false){$("#status-left").textContent=(error?"● ":"● ")+message;$("#status-left").classList.toggle("error",error);}
 function escape(s:string){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
 function paint(){
-  const escapePattern=(value:string)=>value.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
-  const keywords=[...KEYWORDS].sort((a,b)=>b.length-a.length).map(escapePattern).join("|");
+  const keywords=[...KEYWORDS].sort((a,b)=>b.length-a.length).join("|");
   const builtins=[...BUILTINS].sort((a,b)=>b.length-a.length).map(escapePattern).join("|");
   const pattern=new RegExp(`(#[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b(?:${keywords})\\b|\\b(?:${builtins})\\b|\\b\\d+(?:_\\d+)*(?:\\.\\d+)?\\b)`,"g");
   const source=editor.value;
