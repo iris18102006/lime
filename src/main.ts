@@ -20,7 +20,8 @@ const tabs = $("#tabs"), tree = $("#file-tree"), output = $("#output");
 let files = restoreWorkspace(localStorage.getItem(KEY), starter);
 let active = files[0].name, worker: Worker | null = null, running = false, bottom = true;
 let diagnostics: LimeDiagnostic[] = [];
-let commandIndex = 0;\nlet switchingModel = false;
+let commandIndex = 0;
+let switchingModel = false;
 const current = () => files.find(file => file.name === active)!;
 const persist = () => { try { localStorage.setItem(KEY, serializeWorkspace(files)); } catch { status("Could not save workspace storage", true); } };
 function status(message: string, error = false) {
@@ -82,21 +83,38 @@ monaco.languages.registerCompletionItemProvider("lime", {
   provideCompletionItems(model, position) {
     const word = model.getWordUntilPosition(position);
     const range = new monaco.Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn);
-    const entries = [...KEYWORDS].map(label => ({ label, kind: monaco.languages.CompletionItemKind.Keyword }));
-    const functions = [...BUILTINS].map(label => ({ label, kind: monaco.languages.CompletionItemKind.Function }));
-    const snippets = [
-      { label: "function", insertText: "function ${1:name}(${2:args}) {\n  ${0}\n}", detail: "Function declaration" },
-      { label: "if", insertText: "if (${1:condition}) {\n  ${0}\n}", detail: "If statement" },
-      { label: "while", insertText: "while (${1:condition}) {\n  ${0}\n}", detail: "While loop" },
-      { label: "for", insertText: "for ${1:item} in ${2:items} {\n  ${0}\n}", detail: "For loop" },
+
+    const entries: monaco.languages.CompletionItem[] = [...KEYWORDS].map(label => ({
+      label,
+      kind: monaco.languages.CompletionItemKind.Keyword,
+      insertText: label,
+      range
+    }));
+
+    const functions: monaco.languages.CompletionItem[] = [...BUILTINS].map(label => ({
+      label,
+      kind: monaco.languages.CompletionItemKind.Function,
+      insertText: label,
+      range
+    }));
+
+    const snippets: monaco.languages.CompletionItem[] = [
+      { label: "function", insertText: "function ${1:name}(${2:args}) {\\n  ${0}\\n}", detail: "Function declaration" },
+      { label: "if", insertText: "if (${1:condition}) {\\n  ${0}\\n}", detail: "If statement" },
+      { label: "while", insertText: "while (${1:condition}) {\\n  ${0}\\n}", detail: "While loop" },
+      { label: "for", insertText: "for ${1:item} in ${2:items} {\\n  ${0}\\n}", detail: "For loop" },
       { label: "print", insertText: "print(${1:value})", detail: "Print a value" }
-    ].map(item => ({ ...item, kind: monaco.languages.CompletionItemKind.Snippet, insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet }));
-    return { suggestions: [...entries, ...functions, ...snippets].map(item => ({
-      ...item, range, insertText: "insertText" in item ? item.insertText : item.label,
-      insertTextRules: "insertTextRules" in item ? item.insertTextRules : monaco.languages.CompletionItemInsertTextRule.InsertAsIs
-    })) };
+    ].map(item => ({
+      ...item,
+      kind: monaco.languages.CompletionItemKind.Snippet,
+      range,
+      insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet
+    }));
+
+    return { suggestions: [...entries, ...functions, ...snippets] };
   }
 });
+
 function validate() {
   diagnostics = analyzeSource(codeEditor.getValue());
   $("#problem-count").textContent = String(diagnostics.length);
@@ -141,8 +159,11 @@ function render() {
   $("#workspace-label").textContent = "lime";
 }
 function switchTo(name: string) {
-  stop(); active = name; codeEditor.setValue(current().content);
-  codeEditor.setModelLanguage(codeEditor.getModel()!, "lime");
+  stop(); active = name; switchingModel = true;
+  codeEditor.setValue(current().content);
+  const model = codeEditor.getModel();
+  if (model) monaco.editor.setModelLanguage(model, "lime");
+  switchingModel = false;
   validate(); render(); cursor(); codeEditor.focus();
 }
 function save() { current().content = codeEditor.getValue(); current().saved = true; persist(); render(); status("Saved " + active); }
@@ -271,6 +292,7 @@ document.querySelectorAll<HTMLButtonElement>(".activitybar [data-view]").forEach
 });
 $("#search-input").oninput = renderSearchResults; $("#replace-all").onclick = replaceAllInWorkspace;
 codeEditor.onDidChangeModelContent(() => {
+  if (switchingModel) return;
   current().content = codeEditor.getValue(); current().saved = false; validate(); render(); cursor();
 });
 codeEditor.onDidChangeCursorPosition(cursor);
