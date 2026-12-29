@@ -30,11 +30,11 @@ The browser IDE is part of the Lime Vite app. It uses the same lexer, parser and
 
 ## Command palette
 
-Use the command palette to run file, editor, run and view actions without leaving the keyboard. Search by command name or group, then use the arrow keys and Enter to choose an action.
+Use the command palette to run file, editor, run and view actions without leaving the keyboard. Search by command name or group, then use the arrow keys and Enter to choose an action. Open it with Ctrl/Cmd + Shift + P.
 
 ## Workspace storage
 
-The editor automatically pairs brackets and quotes, skips over an existing closing character, and removes an empty pair with Backspace.\n\nThe browser workspace is stored in local storage for the current browser profile and origin. Use **Save** to mark the active file as saved. Use **Open** to import a local `.lime` or text file. The IDE does not upload local files to a server.
+The editor automatically pairs brackets and quotes, skips over an existing closing character, and removes an empty pair with Backspace. Workspace search is case-insensitive and literal; Replace All asks for confirmation before changing open files.\n\nThe browser workspace is stored in local storage for the current browser profile and origin. Use **Save** to mark the active file as saved. Use **Open** to import a local `.lime` or text file. The IDE does not upload local files to a server.
 
 ## Development
 
