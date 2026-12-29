@@ -1,144 +1,36 @@
 import "./style.css";
-import { Lexer } from "./lexer/lexer";
-import { Parser } from "./parser/parser";
-import { Interpreter } from "./interpreter/interpreter";
 import { EXAMPLES } from "./examples";
-import { explain } from "./errors";
-
-const editor = document.querySelector<HTMLTextAreaElement>("#editor")!;
-const output = document.querySelector<HTMLPreElement>("#output")!;
-const status = document.querySelector<HTMLElement>("#status")!;
-const runButton = document.querySelector<HTMLButtonElement>("#run")!;
-const select = document.querySelector<HTMLSelectElement>("#examples")!;
-
-const gutter = document.querySelector<HTMLPreElement>("#gutter")!;
-const STORAGE_KEY = "lime:code";
-
-for (const name of Object.keys(EXAMPLES)) {
-  const option = document.createElement("option");
-  option.value = name;
-  option.textContent = name;
-  select.appendChild(option);
-}
-
-function loadSaved(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function save(code: string): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, code);
-  } catch {
-    // storage can be blocked, ignore
-  }
-}
-
-function run(): void {
-  const code = editor.value;
-  save(code);
-  output.textContent = "";
-  status.className = "";
-  drawGutter();
-
-  const start = performance.now();
-  try {
-    const program = new Parser(new Lexer(code).tokenize()).parse();
-    new Interpreter((line) => {
-      output.textContent += line + "\n";
-    }, 2_000_000).run(program);
-    const ms = (performance.now() - start).toFixed(1);
-    status.textContent = `finished in ${ms} ms`;
-  } catch (e) {
-    const message = e instanceof Error ? e.message : String(e);
-    const span = document.createElement("span");
-    span.className = "error";
-    span.textContent = explain(e, code) + "\n";
-    output.appendChild(span);
-    status.textContent = "error";
-    status.className = "error";
-    drawGutter(Number(message.match(/line (\d+)/)?.[1] ?? 0));
-  }
-}
-
-runButton.addEventListener("click", run);
-
-editor.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-    e.preventDefault();
-    run();
-    return;
-  }
-  if (e.key === "Enter") {
-    e.preventDefault();
-    const before = editor.value.slice(0, editor.selectionStart);
-    const line = before.slice(before.lastIndexOf("\n") + 1);
-    const indent = line.match(/^ */)![0] + (line.trimEnd().endsWith("{") ? "  " : "");
-    editor.setRangeText("\n" + indent, editor.selectionStart, editor.selectionEnd, "end");
-    drawGutter();
-    return;
-  }
-  if (e.key === "Tab") {
-    e.preventDefault();
-    editor.setRangeText("  ", editor.selectionStart, editor.selectionEnd, "end");
-    drawGutter();
-  }
-});
-
-select.addEventListener("change", () => {
-  editor.value = EXAMPLES[select.value];
-  drawGutter();
-  run();
-});
-
-
-document.querySelector("#clear")!.addEventListener("click", () => {
-  output.textContent = "";
-  status.className = "";
-  status.textContent = "ready";
-});
-
-
-function drawGutter(badLine = 0): void {
-  const count = editor.value.split("\n").length;
-  gutter.replaceChildren(
-    ...Array.from({ length: count }, (_, i) => {
-      const row = document.createElement("div");
-      row.textContent = String(i + 1);
-      if (i + 1 === badLine) row.className = "bad";
-      return row;
-    }),
-  );
-  gutter.scrollTop = editor.scrollTop;
-}
-
-editor.addEventListener("input", () => drawGutter());
-editor.addEventListener("scroll", () => (gutter.scrollTop = editor.scrollTop));
-
-// the code travels in the URL hash, so no server is needed
-function fromHash(): string | null {
-  if (!location.hash.startsWith("#code=")) return null;
-  try {
-    return decodeURIComponent(location.hash.slice(6));
-  } catch {
-    return null;
-  }
-}
-
-document.querySelector("#share")!.addEventListener("click", async () => {
-  location.hash = "code=" + encodeURIComponent(editor.value);
-  try {
-    await navigator.clipboard.writeText(location.href);
-    status.textContent = "link copied";
-  } catch {
-    status.textContent = "copy the link from the address bar";
-  }
-});
-
-const shared = fromHash();
-editor.value = shared ?? loadSaved() ?? EXAMPLES["Hello, Lime"];
-drawGutter();
-if (shared === null) run();
+type FileTab={name:string;content:string;saved:boolean};
+const KEY="lime:ide:workspace:v1";
+const starter:FileTab[]=[{name:"main.lime",content:EXAMPLES["Hello, Lime"],saved:true},{name:"fibonacci.lime",content:EXAMPLES.Fibonacci,saved:true},{name:"lists.lime",content:EXAMPLES.Lists,saved:true}];
+const $=<T extends HTMLElement>(s:string)=>document.querySelector<T>(s)!;
+const editor=$("#editor") as HTMLTextAreaElement,gutter=$("#gutter"),highlight=$("#highlight"),tabs=$("#tabs"),tree=$("#file-tree"),output=$("#output");
+let files:FileTab[]=(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"null");return Array.isArray(v)&&v.length?v:starter.map(x=>({...x}));}catch{return starter.map(x=>({...x}));}})();
+let active=files[0].name,worker:Worker|null=null,running=false,bottom=true;
+const current=()=>files.find(f=>f.name===active)!;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(files));}catch{status("Could not save workspace storage");}};
+function status(message:string,error=false){$("#status-left").textContent=(error?"● ":"● ")+message;$("#status-left").classList.toggle("error",error);}
+function escape(s:string){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
+function paint(){const src=editor.value,rx=/(#[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:let|const|fn|if|else|while|for|in|break|continue|return|try|catch|throw|true|false|nil|and|or|not)\b|\b\d+(?:_\d+)*(?:\.\d+)?\b|\b(?:print|len|range|map|filter|reduce|push|pop|sort|reverse|sqrt|floor|round|abs|type|str|num|clock)\b)/g;let out="",at=0;for(const m of src.matchAll(rx)){const i=m.index!,t=m[0];out+=escape(src.slice(at,i));const c=t.startsWith("#")||t.startsWith("/*")?"comment":t.startsWith('"')||t.startsWith("'")?"string":/^\d/.test(t)?"number":/^(print|len|range|map|filter|reduce|push|pop|sort|reverse|sqrt|floor|round|abs|type|str|num|clock)$/.test(t)?"builtin":"keyword";out+=`<span class="tok-${c}">${escape(t)}</span>`;at=i+t.length;}highlight.innerHTML=out+escape(src.slice(at))+(src.endsWith("\n")?" ":"");}
+function lines(bad=0){gutter.replaceChildren(...Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>{const d=document.createElement("div");d.textContent=String(i+1);if(i+1===bad)d.className="bad";return d;}));}
+function cursor(){const s=editor.value.slice(0,editor.selectionStart),ln=s.split("\n").length,col=s.length-s.lastIndexOf("\n");$("#status-right").textContent=`Ln ${ln}, Col ${col}　 UTF-8　 Spaces: 2　 Lime`;}
+function render(){tabs.replaceChildren();for(const f of files){const wrap=document.createElement("div");wrap.className="tab"+(f.name===active?" active":"");const b=document.createElement("button");b.textContent="◈ "+f.name+(f.saved?"":" •");b.onclick=()=>switchTo(f.name);const x=document.createElement("button");x.textContent="×";x.title="Close file";x.onclick=()=>close(f.name);wrap.append(b,x);tabs.append(wrap);}tree.replaceChildren();for(const f of files){const b=document.createElement("button");b.className="tree-file"+(f.name===active?" selected":"");b.textContent="◈　"+f.name;b.onclick=()=>switchTo(f.name);tree.append(b);}$("#breadcrumb-file").textContent=active;}
+function switchTo(name:string){stop();active=name;editor.value=current().content;lines();paint();render();cursor();}
+function save(){current().content=editor.value;current().saved=true;persist();render();status("Saved "+active);}
+function newFile(){const n=prompt("New Lime file name","untitled.lime");if(!n)return;const name=n.endsWith(".lime")?n:n+".lime";if(files.some(f=>f.name===name)){alert("That file is already open.");return;}files.push({name,content:"",saved:false});switchTo(name);editor.focus();}
+function close(name:string){const f=files.find(x=>x.name===name);if(!f)return;if(!f.saved&&!confirm("Discard unsaved changes in "+name+"?"))return;files=files.filter(x=>x.name!==name);if(!files.length)files.push({name:"main.lime",content:"",saved:true});if(active===name)active=files[Math.max(0,files.length-1)].name;switchTo(active);persist();}
+function finish(){worker?.terminate();worker=null;running=false;$("#run").removeAttribute("disabled");$("#stop").setAttribute("disabled","");}
+function stop(){if(!running)return;finish();output.textContent+="\n[Execution stopped]\n";status("Execution stopped");}
+function run(){stop();current().content=editor.value;persist();output.textContent="";status("Running "+active);running=true;$("#run").setAttribute("disabled","");$("#stop").removeAttribute("disabled");const started=performance.now();worker=new Worker(new URL("./ide/runner.worker.ts",import.meta.url),{type:"module"});worker.onmessage=(e:MessageEvent<{type:string;lines:string[];error?:string;line?:number}>)=>{const r=e.data;if(r.lines.length)output.textContent=r.lines.join("\n")+"\n";if(r.type==="error"){output.textContent+=(r.error||"Execution error")+"\n";status("Execution failed",true);lines(r.line||0);$("#problem-count").textContent="1";$("#problems-list").textContent=r.error||"Execution error";}else{status("Finished in "+(performance.now()-started).toFixed(1)+" ms");$("#problem-count").textContent="0";$("#problems-list").textContent="No problems detected.";}finish();};worker.onerror=e=>{output.textContent+=e.message;status("Worker error",true);finish();};worker.postMessage({code:editor.value});}
+function loadExample(name:string){if(!name)return;const filename=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".lime";const found=files.find(f=>f.name===filename);if(found)switchTo(filename);else{files.push({name:filename,content:EXAMPLES[name],saved:true});switchTo(filename);persist();}}
+function openFile(file:File){const reader=new FileReader();reader.onload=()=>{const name=file.name.endsWith(".lime")?file.name:file.name+".lime",content=String(reader.result||"");const old=files.find(f=>f.name===name);if(old){old.content=content;old.saved=true;}else files.push({name,content,saved:true});switchTo(name);persist();};reader.readAsText(file);}
+for(const name of Object.keys(EXAMPLES)){const o=document.createElement("option");o.value=name;o.textContent=name;$("#examples").append(o);}
+$("#new-file").onclick=newFile;$("#add-file").onclick=newFile;$("#save-file").onclick=save;$("#open-file").onclick=()=>($("#file-picker") as HTMLInputElement).click();$("#file-picker").onchange=e=>{const f=(e.target as HTMLInputElement).files?.[0];if(f)openFile(f);(e.target as HTMLInputElement).value="";};$("#run").onclick=run;$("#stop").onclick=stop;$("#examples").onchange=e=>loadExample((e.target as HTMLSelectElement).value);
+$("#collapse-sidebar").onclick=()=>$("#sidebar").classList.toggle("collapsed");$("#toggle-bottom").onclick=()=>{bottom=!bottom;$("#bottom-panel").classList.toggle("hidden",!bottom);};
+document.querySelectorAll<HTMLButtonElement>(".bottom-tabs [data-panel]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".bottom-tabs [data-panel]").forEach(x=>x.classList.remove("active"));b.classList.add("active");for(const p of ["output","problems","terminal"])$("#"+p+"-panel").toggleAttribute("hidden",p!==b.dataset.panel);});
+document.querySelectorAll<HTMLButtonElement>(".activitybar [data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".activitybar [data-view]").forEach(x=>x.classList.remove("active"));b.classList.add("active");for(const v of ["explorer","search","settings"])$("#"+v+"-view").toggleAttribute("hidden",v!==b.dataset.view);$("#side-title").textContent=(b.dataset.view||"explorer").toUpperCase();$("#sidebar").classList.remove("collapsed");});
+$("#search-input").oninput=e=>{const q=(e.target as HTMLInputElement).value.toLowerCase(),box=$("#search-results");box.replaceChildren();if(!q)return;for(const f of files)f.content.split("\n").forEach((line,i)=>{if(line.toLowerCase().includes(q)){const b=document.createElement("button");b.className="search-result";b.textContent=`${f.name} · ${i+1}: ${line.trim()}`;b.onclick=()=>{switchTo(f.name);editor.focus();};box.append(b);}});};
+editor.oninput=()=>{current().content=editor.value;current().saved=false;lines();paint();render();cursor();};editor.onscroll=()=>{highlight.scrollTop=editor.scrollTop;highlight.scrollLeft=editor.scrollLeft;gutter.scrollTop=editor.scrollTop;};editor.onclick=cursor;editor.onkeyup=cursor;
+editor.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="n"){e.preventDefault();newFile();return;}if(e.key==="Tab"){e.preventDefault();editor.setRangeText("  ",editor.selectionStart,editor.selectionEnd,"end");editor.dispatchEvent(new Event("input"));}else if(e.key==="Enter"){e.preventDefault();const before=editor.value.slice(0,editor.selectionStart),line=before.split("\n").pop()||"",indent=line.match(/^\s*/)?.[0]||"",extra=line.trimEnd().endsWith("{")?"  ":"";editor.setRangeText("\n"+indent+extra,editor.selectionStart,editor.selectionEnd,"end");editor.dispatchEvent(new Event("input"));}};
+document.querySelectorAll<HTMLButtonElement>(".menubar button").forEach(b=>b.onclick=()=>{switch(b.dataset.menu){case"file":newFile();break;case"run":run();break;case"view":$("#sidebar").classList.toggle("collapsed");break;case"edit":editor.focus();break;case"help":alert("Lime IDE\nCtrl+Enter Run · Ctrl+S Save · Ctrl+N New file · Tab Indent");}});
+switchTo(active);persist();
