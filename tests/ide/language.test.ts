@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyzeSource, completeAt } from "../../src/ide/language";
+import { analyzeSource, BUILTINS, completeAt } from "../../src/ide/language";
 
 describe("Lime editor language services", () => {
   it("accepts valid Lime programs", () => {
@@ -23,6 +23,12 @@ describe("Lime editor language services", () => {
     expect(result.from).toBe(0);
     expect(result.to).toBe(3);
     expect(result.options.some((item) => item.label === "print")).toBe(true);
+  });
+
+  it("keeps completions aligned with the built-in reference", () => {
+    expect(BUILTINS).toContain("slugify");
+    expect(BUILTINS).toContain("filter_map");
+    expect(BUILTINS).not.toContain("made_up");
   });
 
   it("offers language snippets for an empty prefix", () => {
