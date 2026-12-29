@@ -9,6 +9,10 @@ describe("workspace search", () => {
     ]);
   });
 
+  it("matches without regard to letter case", () => {
+    expect(findOccurrences("Lime lime", "lime")).toHaveLength(2);
+  });
+
   it("does not treat search text as a regular expression", () => {
     expect(findOccurrences("a.b aab", "a.b")).toHaveLength(1);
   });
@@ -18,8 +22,8 @@ describe("workspace search", () => {
   });
 
   it("replaces every literal occurrence and reports the count", () => {
-    expect(replaceOccurrences("lime lime", "lime", "Lime")).toEqual({
-      content: "Lime Lime",
+    expect(replaceOccurrences("Lime lime", "lime", "LIME")).toEqual({
+      content: "LIME LIME",
       count: 2,
     });
   });
