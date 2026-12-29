@@ -7,7 +7,7 @@ export type WorkspaceFile = {
 export function normalizeFileName(input: string): string {
   const trimmed = input.trim();
   if (!trimmed) throw new Error("File name cannot be empty.");
-  if (/[\\/\\u0000-\\u001f]/.test(trimmed)) {
+  if (trimmed.includes("/") || trimmed.includes("\\")) {
     throw new Error("Use a file name, not a path.");
   }
   const name = /\.lime$/i.test(trimmed) ? trimmed : trimmed + ".lime";
