@@ -6,10 +6,12 @@ export type SearchMatch = {
 
 export function findOccurrences(source: string, query: string): SearchMatch[] {
   if (!query) return [];
+  const haystack = source.toLocaleLowerCase();
+  const needle = query.toLocaleLowerCase();
   const matches: SearchMatch[] = [];
   let from = 0;
   while (from <= source.length - query.length) {
-    const index = source.indexOf(query, from);
+    const index = haystack.indexOf(needle, from);
     if (index < 0) break;
     const before = source.slice(0, index);
     const line = before.split("\n").length;
@@ -24,10 +26,13 @@ export function replaceOccurrences(source: string, query: string, replacement: s
   content: string;
   count: number;
 } {
-  if (!query) return { content: source, count: 0 };
   const matches = findOccurrences(source, query);
-  return {
-    content: source.split(query).join(replacement),
-    count: matches.length,
-  };
+  if (!matches.length) return { content: source, count: 0 };
+  let content = "";
+  let cursor = 0;
+  for (const match of matches) {
+    content += source.slice(cursor, match.index) + replacement;
+    cursor = match.index + query.length;
+  }
+  return { content: content + source.slice(cursor), count: matches.length };
 }
