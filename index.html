@@ -1,37 +1,13 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟢</text></svg>" />
-    <title>Lime Playground</title>
-  </head>
-  <body>
-    <header>
-      <h1>lime<span>.</span></h1>
-      <div class="controls">
-        <select id="examples" aria-label="Examples"></select>
-        <button id="share" class="ghost">Share</button>
-        <button id="clear" class="ghost">Clear</button>
-        <button id="run">Run <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
-      </div>
-    </header>
-
-    <main>
-      <section class="panel">
-        <h2>code</h2>
-        <div class="editor">
-          <pre id="gutter" aria-hidden="true"></pre>
-          <textarea id="editor" spellcheck="false" autocomplete="off" wrap="off"></textarea>
-        </div>
-      </section>
-      <section class="panel">
-        <h2>output</h2>
-        <pre id="output"></pre>
-      </section>
-    </main>
-
-    <footer id="status">ready</footer>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#1e1e1e"/><title>Lime IDE</title></head>
+<body><div class="ide-shell">
+<header class="titlebar"><div class="brand"><b>L</b> Lime <span>IDE</span></div><nav class="menubar"><button data-menu="file">File</button><button data-menu="edit">Edit</button><button data-menu="view">View</button><button data-menu="run">Run</button><button data-menu="help">Help</button></nav><div class="workspace-name">Lime Workspace　●</div></header>
+<div class="toolbar"><button id="new-file">＋ New</button><button id="open-file">↗ Open</button><button id="save-file">▣ Save</button><i></i><button id="run" class="run">▶ Run <kbd>Ctrl</kbd> <kbd>Enter</kbd></button><button id="stop" disabled>■ Stop</button><span class="spacer"></span><small>● Lime</small></div>
+<div class="workbench"><aside class="activitybar"><button class="active" data-view="explorer" title="Explorer">▤</button><button data-view="search" title="Search">⌕</button><span class="spacer"></span><button data-view="settings" title="Settings">⚙</button></aside>
+<aside class="sidebar" id="sidebar"><div class="side-heading"><span id="side-title">EXPLORER</span><button id="collapse-sidebar">‹</button></div>
+<div id="explorer-view"><div class="section-heading">▾　LIME WORKSPACE <button id="add-file">＋</button></div><div id="file-tree"></div><div class="section-heading examples">▾　EXAMPLES</div><select id="examples"><option value="">Open an example…</option></select></div>
+<div id="search-view" hidden><input id="search-input" placeholder="Search open files…"/><div id="search-results"></div></div><div id="settings-view" hidden class="settings">Lime IDE<br/><small>Workspace settings</small></div></aside>
+<main class="editor-area"><div class="tabs-row"><div id="tabs"></div></div><div class="breadcrumb">workspace　›　<span id="breadcrumb-file">main.lime</span></div>
+<div class="editor-panel"><div class="editor-wrap"><pre id="highlight"></pre><pre id="gutter"></pre><textarea id="editor" spellcheck="false" autocomplete="off" wrap="off" aria-label="Lime code editor"></textarea></div></div>
+<section class="bottom-panel" id="bottom-panel"><div class="bottom-tabs"><button class="active" data-panel="output">OUTPUT</button><button data-panel="problems">PROBLEMS <span id="problem-count">0</span></button><button data-panel="terminal">TERMINAL</button><span class="spacer"></span><button id="toggle-bottom">⌄</button></div><div class="panel-content" id="output-panel"><pre id="output"></pre></div><div class="panel-content" id="problems-panel" hidden><div id="problems-list">No problems detected.</div></div><div class="panel-content" id="terminal-panel" hidden><pre> LIME IDE TERMINAL · Run the active file from the toolbar.</pre></div></section>
+<footer><span id="status-left">● Ready</span><span id="status-right">Ln 1, Col 1　 UTF-8　 Spaces: 2　 Lime</span></footer></main></div><input id="file-picker" type="file" accept=".lime,.txt" hidden/></div><script type="module" src="/src/main.ts"></script></body></html>
