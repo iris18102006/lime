@@ -20,6 +20,7 @@ The browser IDE is part of the Lime Vite app. It uses the same lexer, parser and
 | Ctrl/Cmd + N | Create a file |
 | Ctrl/Cmd + P | Switch to an open file |
 | Ctrl/Cmd + W | Close the active file |
+| Ctrl/Cmd + G | Go to a line |
 | Ctrl/Cmd + Shift + F | Focus workspace search |
 | Tab | Accept a completion, or indent by two spaces |
 | Enter | Accept a selected completion, or insert an indented newline |
@@ -27,7 +28,7 @@ The browser IDE is part of the Lime Vite app. It uses the same lexer, parser and
 
 ## Workspace storage
 
-The browser workspace is stored in local storage for the current browser profile and origin. Use **Save** to mark the active file as saved. Use **Open** to import a local `.lime` or text file. The IDE does not upload local files to a server.
+The editor automatically pairs brackets and quotes, skips over an existing closing character, and removes an empty pair with Backspace.\n\nThe browser workspace is stored in local storage for the current browser profile and origin. Use **Save** to mark the active file as saved. Use **Open** to import a local `.lime` or text file. The IDE does not upload local files to a server.
 
 ## Development
 
