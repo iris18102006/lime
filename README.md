@@ -163,6 +163,10 @@ Built-in functions live in `src/interpreter/builtins/`, one file per topic. To a
 def("double", 1, ([v]) => number(v, "double") * 2);
 ```
 
+## Browser IDE
+
+Lime includes a browser IDE with multi-file tabs, an Explorer, syntax highlighting, live parser diagnostics, built-in completions and isolated execution. See [the IDE guide](docs/ide.md) for keyboard shortcuts and workspace details.
+
 ## Run it locally
 
 ```
