@@ -1,13 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#1e1e1e"/><title>Lime IDE</title></head>
-<body><div class="ide-shell">
-<header class="titlebar"><div class="brand"><b>L</b> Lime <span>IDE</span></div><nav class="menubar"><button data-menu="file">File</button><button data-menu="edit">Edit</button><button data-menu="view">View</button><button data-menu="run">Run</button><button data-menu="help">Help</button></nav><div class="workspace-name">Lime Workspace　●</div></header>
-<div class="toolbar"><button id="new-file">＋ New</button><button id="open-file">↗ Open</button><button id="save-file">▣ Save</button><i></i><button id="run" class="run">▶ Run <kbd>Ctrl</kbd> <kbd>Enter</kbd></button><button id="stop" disabled>■ Stop</button><span class="spacer"></span><small>● Lime</small></div>
-<div class="workbench"><aside class="activitybar"><button class="active" data-view="explorer" title="Explorer">▤</button><button data-view="search" title="Search">⌕</button><span class="spacer"></span><button data-view="settings" title="Settings">⚙</button></aside>
-<aside class="sidebar" id="sidebar"><div class="side-heading"><span id="side-title">EXPLORER</span><button id="collapse-sidebar">‹</button></div>
-<div id="explorer-view"><div class="section-heading">▾　LIME WORKSPACE <button id="add-file">＋</button></div><div id="file-tree"></div><div class="section-heading examples">▾　EXAMPLES</div><select id="examples"><option value="">Open an example…</option></select></div>
-<div id="search-view" hidden><input id="search-input" placeholder="Search open files…"/><input id="replace-input" placeholder="Replace with…"/><button id="replace-all" class="replace-all">Replace All in Open Files</button><div id="search-count" class="search-count"></div><div id="search-results"></div></div><div id="settings-view" hidden class="settings">Lime IDE<br/><small>Workspace settings</small></div></aside>
-<main class="editor-area"><div class="tabs-row"><div id="tabs"></div></div><div class="breadcrumb">workspace　›　<span id="breadcrumb-file">main.lime</span></div>
-<div class="editor-panel"><div class="editor-wrap"><pre id="highlight"></pre><pre id="gutter"></pre><textarea id="editor" spellcheck="false" autocomplete="off" wrap="off" aria-label="Lime code editor"></textarea></div><div id="completion-popup" class="completion-popup" role="listbox" hidden></div></div>
-<section class="bottom-panel" id="bottom-panel"><div class="bottom-tabs"><button class="active" data-panel="output">OUTPUT</button><button data-panel="problems">PROBLEMS <span id="problem-count">0</span></button><button data-panel="terminal">TERMINAL</button><span class="spacer"></span><button id="toggle-bottom">⌄</button></div><div class="panel-content" id="output-panel"><div class="output-actions"><span>Program output</span><div><button id="copy-output">Copy</button><button id="clear-output">Clear</button></div></div><pre id="output"></pre></div><div class="panel-content" id="problems-panel" hidden><div id="problems-list">No problems detected.</div></div><div class="panel-content" id="terminal-panel" hidden><pre> LIME IDE TERMINAL · Run the active file from the toolbar.</pre></div></section>
-<footer><span id="status-left">● Ready</span><span id="status-right">Ln 1, Col 1　 UTF-8　 Spaces: 2　 Lime</span></footer></main></div><div id="command-palette" class="command-palette" hidden><div class="command-dialog"><div class="command-search"><span>⌕</span><input id="command-input" type="text" placeholder="Search commands…" autocomplete="off" /></div><div id="command-results" class="command-results"></div><div class="command-hint">↑ ↓ to navigate · Enter to run · Esc to close</div></div></div><input id="file-picker" type="file" accept=".lime,.txt" hidden/></div><script type="module" src="/src/main.ts"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#1e1f22"/>
+  <meta name="description" content="Lime IDE — a focused development environment for the Lime programming language."/>
+  <title>Lime IDE</title>
+</head>
+<body>
+<div class="ide-shell">
+  <header class="titlebar">
+    <div class="brand"><b>L</b><span class="brand-name">Lime</span><span class="brand-product">IDE</span></div>
+    <nav class="menubar" aria-label="Main menu">
+      <button data-menu="file">File</button><button data-menu="edit">Edit</button><button data-menu="view">View</button><button data-menu="run">Run</button><button data-menu="help">Help</button>
+    </nav>
+    <div class="title-center"><span class="title-dot"></span><span id="workspace-label">lime</span><span class="title-separator">/</span><span id="breadcrumb-file">main.lime</span></div>
+    <div class="title-actions"><button id="save-file" title="Save (Ctrl+S)">Save</button><button class="window-action" aria-label="More options">···</button></div>
+  </header>
+  <div class="toolbar">
+    <div class="toolbar-context"><span class="context-icon">⌘</span><span>Project</span><span class="toolbar-chevron">›</span><strong>lime</strong></div>
+    <div class="toolbar-divider"></div>
+    <button id="open-file" class="tool-button"><span>↗</span> Open</button>
+    <button id="new-file" class="tool-button"><span>＋</span> New</button>
+    <div class="toolbar-divider"></div>
+    <div class="run-config"><span class="run-config-icon">L</span><span>Current File</span><span class="toolbar-chevron">⌄</span></div>
+    <button id="run" class="run-button"><span>▶</span> Run <kbd>Ctrl Enter</kbd></button>
+    <button id="stop" class="tool-button stop-button" disabled><span>■</span> Stop</button>
+    <div class="toolbar-fill"></div>
+    <span class="toolbar-status"><i></i> Lime Runtime</span>
+  </div>
+  <div class="workbench">
+    <aside class="activitybar" aria-label="Tool windows">
+      <button class="active" data-view="explorer" title="Project" aria-label="Project">▤</button>
+      <button data-view="search" title="Find in Files" aria-label="Find in Files">⌕</button>
+      <div class="activity-spacer"></div>
+      <button data-view="settings" title="Settings" aria-label="Settings">⚙</button>
+    </aside>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-heading"><span id="side-title">PROJECT</span><div><button title="New file" id="add-file">＋</button><button title="Hide tool window" id="collapse-sidebar">‹</button></div></div>
+      <div id="explorer-view">
+        <div class="project-heading"><span class="disclosure">⌄</span><span class="folder-icon">▰</span><strong>lime</strong><span class="project-heading-actions">···</span></div>
+        <div id="file-tree"></div>
+        <div class="sidebar-section-label">SCRATCH FILES</div>
+        <div class="examples-wrap"><select id="examples"><option value="">Open an example…</option></select></div>
+      </div>
+      <div id="search-view" hidden>
+        <div class="tool-window-caption">FIND IN FILES</div>
+        <input id="search-input" placeholder="Text to find" />
+        <input id="replace-input" placeholder="Replace with" />
+        <button id="replace-all" class="replace-all">Replace all in open files</button>
+        <div id="search-count" class="search-count"></div><div id="search-results"></div>
+      </div>
+      <div id="settings-view" hidden class="settings"><strong>Lime IDE</strong><p>Editor and workspace settings</p><small>Darcula-inspired · Monaco editor</small></div>
+    </aside>
+    <main class="editor-area">
+      <div class="editor-topline"><div class="editor-tabs" id="tabs"></div><button class="editor-more" title="Editor options">···</button></div>
+      <div class="editor-meta"><span class="meta-file">L</span><span id="meta-filename">main.lime</span><span class="meta-separator">›</span><span class="meta-symbol">⌘</span><span>Editor</span><span class="meta-fill"></span><span class="meta-label">Lime source</span></div>
+      <div class="editor-panel"><div id="editor" aria-label="Lime code editor"></div></div>
+      <section class="bottom-panel" id="bottom-panel">
+        <div class="bottom-header"><div class="bottom-tabs"><button class="active" data-panel="output">Run <span class="tool-window-close">×</span></button><button data-panel="problems">Problems <span id="problem-count" class="count-badge">0</span></button><button data-panel="terminal">Terminal</button></div><div class="bottom-tools"><button id="copy-output">Copy output</button><button id="clear-output">Clear</button><button id="toggle-bottom" title="Hide tool window">⌄</button></div></div>
+        <div class="panel-content" id="output-panel"><div class="run-session"><span class="session-dot"></span><span>Run</span><span class="session-file" id="session-file">main.lime</span></div><pre id="output"></pre></div>
+        <div class="panel-content" id="problems-panel" hidden><div id="problems-list">No problems detected.</div></div>
+        <div class="panel-content terminal-content" id="terminal-panel" hidden><span class="terminal-prompt">lime@workspace</span> <span>Terminal is ready for future shell integration.</span></div>
+      </section>
+      <footer><div class="status-left"><span class="status-indicator"></span><span id="status-left">Ready</span></div><div class="status-right"><span id="status-right">Ln 1, Col 1</span><span>UTF-8</span><span>LF</span><span>Spaces: 2</span><span class="status-language">Lime</span></div></footer>
+    </main>
+  </div>
+</div>
+<div id="command-palette" class="command-palette" hidden><div class="command-dialog"><div class="command-search"><span>⌕</span><input id="command-input" type="text" placeholder="Search actions…" autocomplete="off"/></div><div id="command-results" class="command-results"></div><div class="command-hint">↑ ↓ Navigate　↵ Run　Esc Close</div></div></div>
+<input id="file-picker" type="file" accept=".lime,.txt" hidden/>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
