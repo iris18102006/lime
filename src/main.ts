@@ -8,7 +8,7 @@ import { createWorkspaceFile, normalizeFileName, restoreWorkspace, serializeWork
 import { filterCommands } from "./ide/commands";
 import { findOccurrences, replaceOccurrences } from "./ide/search";
 
-self.MonacoEnvironment = { getWorker: () => new editorWorker() };
+(self as unknown as { MonacoEnvironment: { getWorker: () => Worker } }).MonacoEnvironment = { getWorker: () => new editorWorker() };
 const KEY = "lime:ide:workspace:v1";
 const starter: WorkspaceFile[] = [
   { name: "main.lime", content: EXAMPLES["Hello, Lime"], saved: true },
@@ -20,7 +20,7 @@ const tabs = $("#tabs"), tree = $("#file-tree"), output = $("#output");
 let files = restoreWorkspace(localStorage.getItem(KEY), starter);
 let active = files[0].name, worker: Worker | null = null, running = false, bottom = true;
 let diagnostics: LimeDiagnostic[] = [];
-let commandIndex = 0;
+let commandIndex = 0;\nlet switchingModel = false;
 const current = () => files.find(file => file.name === active)!;
 const persist = () => { try { localStorage.setItem(KEY, serializeWorkspace(files)); } catch { status("Could not save workspace storage", true); } };
 function status(message: string, error = false) {
