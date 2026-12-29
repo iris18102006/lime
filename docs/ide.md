@@ -21,10 +21,15 @@ The browser IDE is part of the Lime Vite app. It uses the same lexer, parser and
 | Ctrl/Cmd + P | Switch to an open file |
 | Ctrl/Cmd + W | Close the active file |
 | Ctrl/Cmd + G | Go to a line |
+| Ctrl/Cmd + Shift + P | Open the command palette |
 | Ctrl/Cmd + Shift + F | Focus workspace search |
 | Tab | Accept a completion, or indent by two spaces |
 | Enter | Accept a selected completion, or insert an indented newline |
 | Escape | Close the completion list |
+
+## Command palette
+
+Use the command palette to run file, editor, run and view actions without leaving the keyboard. Search by command name or group, then use the arrow keys and Enter to choose an action.
 
 ## Workspace storage
 
