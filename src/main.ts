@@ -1,6 +1,7 @@
 import "./style.css";
 import { EXAMPLES } from "./examples";
-import { analyzeSource, completeAt, type Completion, type LimeDiagnostic } from "./ide/language";
+import { analyzeSource, BUILTINS, completeAt, type Completion, type LimeDiagnostic } from "./ide/language";
+import { KEYWORDS } from "./lexer/token";
 type FileTab={name:string;content:string;saved:boolean};
 const KEY="lime:ide:workspace:v1";
 const starter:FileTab[]=[{name:"main.lime",content:EXAMPLES["Hello, Lime"],saved:true},{name:"fibonacci.lime",content:EXAMPLES.Fibonacci,saved:true},{name:"lists.lime",content:EXAMPLES.Lists,saved:true}];
@@ -15,7 +16,22 @@ const current=()=>files.find(f=>f.name===active)!;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(files));}catch{status("Could not save workspace storage");}};
 function status(message:string,error=false){$("#status-left").textContent=(error?"● ":"● ")+message;$("#status-left").classList.toggle("error",error);}
 function escape(s:string){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
-function paint(){const src=editor.value,rx=/(#[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:let|const|fn|if|else|while|for|in|break|continue|return|try|catch|throw|true|false|nil|and|or|not)\b|\b\d+(?:_\d+)*(?:\.\d+)?\b|\b(?:print|len|range|map|filter|reduce|push|pop|sort|reverse|sqrt|floor|round|abs|type|str|num|clock)\b)/g;let out="",at=0;for(const m of src.matchAll(rx)){const i=m.index!,t=m[0];out+=escape(src.slice(at,i));const c=t.startsWith("#")||t.startsWith("/*")?"comment":t.startsWith('"')||t.startsWith("'")?"string":/^\d/.test(t)?"number":/^(print|len|range|map|filter|reduce|push|pop|sort|reverse|sqrt|floor|round|abs|type|str|num|clock)$/.test(t)?"builtin":"keyword";out+=`<span class="tok-${c}">${escape(t)}</span>`;at=i+t.length;}highlight.innerHTML=out+escape(src.slice(at))+(src.endsWith("\n")?" ":"");}
+function paint(){
+  const escapePattern=(value:string)=>value.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
+  const keywords=[...KEYWORDS].sort((a,b)=>b.length-a.length).map(escapePattern).join("|");
+  const builtins=[...BUILTINS].sort((a,b)=>b.length-a.length).map(escapePattern).join("|");
+  const pattern=new RegExp(`(#[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b(?:${keywords})\\b|\\b(?:${builtins})\\b|\\b\\d+(?:_\\d+)*(?:\\.\\d+)?\\b)`,"g");
+  const source=editor.value;
+  let html="",cursor=0;
+  for(const match of source.matchAll(pattern)){
+    const index=match.index!,token=match[0];
+    html+=escape(source.slice(cursor,index));
+    const kind=token.startsWith("#")||token.startsWith("/*")?"comment":token.startsWith("\"")||token.startsWith("'")?"string":/^\\d/.test(token)?"number":(BUILTINS as readonly string[]).includes(token)?"builtin":"keyword";
+    html+=`<span class="tok-${kind}">${escape(token)}</span>`;
+    cursor=index+token.length;
+  }
+  highlight.innerHTML=html+escape(source.slice(cursor))+(source.endsWith("\\n")?" ":"");
+}
 function lines(bad=diagnostics[0]?.line??0){gutter.replaceChildren(...Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>{const d=document.createElement("div");d.textContent=String(i+1);if(i+1===bad)d.className="bad";return d;}));}
 function validate(){diagnostics=analyzeSource(editor.value);const count=$("#problem-count");count.textContent=String(diagnostics.length);const list=$("#problems-list");list.replaceChildren();if(!diagnostics.length){list.textContent="No problems detected.";return;}for(const issue of diagnostics){const item=document.createElement("button");item.className="problem-item";item.textContent=`${issue.message}  ·  ${active}:${issue.line}:${issue.column}`;item.onclick=()=>{const offset=editor.value.split("\\n").slice(0,issue.line-1).reduce((n,line)=>n+line.length+1,0)+issue.column-1;editor.focus();editor.setSelectionRange(offset,offset);editor.scrollTop=Math.max(0,(issue.line-1)*21.45);cursor();};list.append(item);}}
 function hideCompletions(){$("#completion-popup").setAttribute("hidden","");completionItems=[];}
