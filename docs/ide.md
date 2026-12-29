@@ -18,6 +18,9 @@ The browser IDE is part of the Lime Vite app. It uses the same lexer, parser and
 | Ctrl/Cmd + Enter | Run active file |
 | Ctrl/Cmd + S | Save workspace |
 | Ctrl/Cmd + N | Create a file |
+| Ctrl/Cmd + P | Switch to an open file |
+| Ctrl/Cmd + W | Close the active file |
+| Ctrl/Cmd + Shift + F | Focus workspace search |
 | Tab | Accept a completion, or indent by two spaces |
 | Enter | Accept a selected completion, or insert an indented newline |
 | Escape | Close the completion list |
