@@ -247,7 +247,66 @@ function moveCommand(delta: number) {
   commandIndex = (commandIndex + delta + buttons.length) % buttons.length;
   buttons.forEach((button, index) => button.setAttribute("aria-selected", String(index === commandIndex)));
   buttons[commandIndex].scrollIntoView({ block: "nearest" });
+  buttons[commandIndex].focus();
 }
+
+function installArrowNavigation(
+  containerSelector: string,
+  itemSelector: string,
+  orientation: "horizontal" | "vertical"
+) {
+  const container = document.querySelector<HTMLElement>(containerSelector);
+  if (!container) return;
+
+  const getItems = () =>
+    [...container.querySelectorAll<HTMLElement>(itemSelector)]
+      .filter(item => !item.hasAttribute("disabled") && !item.hidden);
+
+  const syncTabStops = (active: HTMLElement) => {
+    for (const item of getItems()) {
+      item.tabIndex = item === active ? 0 : -1;
+    }
+  };
+
+  container.addEventListener("focusin", event => {
+    const target = event.target;
+    if (target instanceof HTMLElement && target.matches(itemSelector)) {
+      syncTabStops(target);
+    }
+  });
+
+  container.addEventListener("keydown", event => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    const items = getItems();
+    const index = items.indexOf(target);
+    if (index < 0 || !items.length) return;
+
+    let next = index;
+
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else if (orientation === "horizontal" && event.key === "ArrowRight")
+      next = (index + 1) % items.length;
+    else if (orientation === "horizontal" && event.key === "ArrowLeft")
+      next = (index - 1 + items.length) % items.length;
+    else if (orientation === "vertical" && event.key === "ArrowDown")
+      next = (index + 1) % items.length;
+    else if (orientation === "vertical" && event.key === "ArrowUp")
+      next = (index - 1 + items.length) % items.length;
+    else return;
+
+    event.preventDefault();
+    syncTabStops(items[next]);
+    items[next].focus();
+  });
+
+  getItems().forEach((item, index) => {
+    item.tabIndex = index === 0 ? 0 : -1;
+  });
+}
+
 function renderSearchResults() {
   const query = ($("#search-input") as HTMLInputElement).value, box = $("#search-results"), count = $("#search-count");
   box.replaceChildren(); if (!query) { count.textContent = ""; return; }
@@ -270,6 +329,123 @@ function replaceAllInWorkspace() {
   for (const file of files) { const result = replaceOccurrences(file.content, query, replacement); if (result.count) { file.content = result.content; file.saved = false; } }
   persist(); switchTo(active); render(); status("Replaced " + total + " occurrences"); renderSearchResults();
 }
+
+type LimeMenuItem = {
+  label: string;
+  action: () => void;
+};
+
+let activeLimeMenu: HTMLElement | null = null;
+
+function closeLimeMenu() {
+  activeLimeMenu?.remove();
+  activeLimeMenu = null;
+}
+
+function openLimeMenu(anchor: HTMLElement, items: LimeMenuItem[]) {
+  closeLimeMenu();
+
+  const menu = document.createElement("div");
+  menu.className = "lime-dropdown";
+  menu.setAttribute("role", "menu");
+
+  for (const item of items) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("role", "menuitem");
+    button.textContent = item.label;
+    button.onclick = () => {
+      closeLimeMenu();
+      item.action();
+    };
+    menu.append(button);
+  }
+
+  document.body.append(menu);
+  activeLimeMenu = menu;
+
+  const rect = anchor.getBoundingClientRect();
+  const width = 190;
+  menu.style.left = `${Math.max(8, Math.min(rect.right - width, innerWidth - width - 8))}px`;
+  menu.style.top = `${Math.min(rect.bottom + 5, innerHeight - menu.offsetHeight - 8)}px`;
+
+  menu.querySelector<HTMLButtonElement>("button")?.focus();
+
+  menu.addEventListener("keydown", event => {
+    const buttons = [...menu.querySelectorAll<HTMLButtonElement>("button")];
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeLimeMenu();
+      anchor.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      buttons[(index + delta + buttons.length) % buttons.length]?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      buttons[0]?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      buttons.at(-1)?.focus();
+    }
+  });
+}
+
+document.addEventListener("pointerdown", event => {
+  if (activeLimeMenu &&
+      !activeLimeMenu.contains(event.target as Node) &&
+      !activeLimeMenu.contains(event.target as Node)) {
+    closeLimeMenu();
+  }
+});
+
+function bindLimeMenus() {
+  $("#run-config-button").onclick = () => openLimeMenu(
+    $("#run-config-button"),
+    files.map(file => ({
+      label: (file.name === active ? "✓  " : "    ") + file.name,
+      action: () => switchTo(file.name)
+    }))
+  );
+
+  $("#project-menu-button").onclick = () => openLimeMenu(
+    $("#project-menu-button"),
+    [
+      { label: "New Lime file", action: newFile },
+      { label: "Open file…", action: () => ($("#file-picker") as HTMLInputElement).click() },
+      { label: "Save current file", action: save },
+      { label: "Hide project panel", action: () => $("#sidebar").classList.add("collapsed") }
+    ]
+  );
+
+  $("#window-menu-button").onclick = () => openLimeMenu(
+    $("#window-menu-button"),
+    [
+      { label: "New file", action: newFile },
+      { label: "Open file…", action: () => ($("#file-picker") as HTMLInputElement).click() },
+      { label: "Save current file", action: save },
+      { label: "Toggle project panel", action: () => $("#sidebar").classList.toggle("collapsed") },
+      { label: "Hide bottom panel", action: () => { bottom = false; $("#bottom-panel").classList.add("hidden"); } }
+    ]
+  );
+
+  $("#editor-menu-button").onclick = () => openLimeMenu(
+    $("#editor-menu-button"),
+    [
+      { label: "Save file", action: save },
+      { label: "Close current file", action: () => close(active) },
+      { label: "Close other files", action: () => {
+        for (const file of [...files]) {
+          if (file.name !== active) close(file.name);
+        }
+      }},
+      { label: "New file", action: newFile }
+    ]
+  );
+}
+
 for (const name of Object.keys(EXAMPLES)) { const option = document.createElement("option"); option.value = name; option.textContent = name; $("#examples").append(option); }
 $("#new-file").onclick = newFile; $("#add-file").onclick = newFile; $("#save-file").onclick = save;
 $("#open-file").onclick = () => ($("#file-picker") as HTMLInputElement).click();
@@ -318,5 +494,15 @@ document.querySelectorAll<HTMLButtonElement>(".menubar button").forEach(button =
     case "edit": codeEditor.focus(); break; case "help": alert("Lime IDE\nCtrl+Enter Run · Ctrl+S Save · Ctrl+N New file · Ctrl+P Find Action"); break;
   }
 });
+
+installArrowNavigation(".menubar", "button", "horizontal");
+installArrowNavigation(".activitybar", "button[data-view]", "vertical");
+installArrowNavigation(".bottom-tabs", "button[data-panel]", "horizontal");
+installArrowNavigation("#tabs", ".tab-name", "horizontal");
+installArrowNavigation("#file-tree", ".tree-file", "vertical");
+installArrowNavigation("#search-results", ".search-result", "vertical");
+installArrowNavigation("#command-results", ".command-option", "vertical");
+
+bindLimeMenus();
 switchTo(active); persist();
 window.addEventListener("beforeunload", event => { if (files.some(file => !file.saved)) { event.preventDefault(); event.returnValue = ""; } });
