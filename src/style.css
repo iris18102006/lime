@@ -5,9 +5,75 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.titlebar{h
 .toolbar{height:43px;flex:none;display:flex;align-items:center;gap:7px;padding:0 12px;background:#313337;border-bottom:1px solid #1a1b1d}.toolbar-context,.run-config{height:27px;display:flex;align-items:center;gap:7px;padding:0 7px;border-radius:4px;color:#aeb0b5;font-size:11px}.toolbar-context strong{font-weight:500;color:#e1e2e4}.context-icon{color:#a9cf70}.toolbar-chevron{color:#777}.toolbar-divider{height:18px;border-left:1px solid #4a4c51;margin:0 5px}.tool-button{height:27px;padding:0 9px;border:1px solid transparent;border-radius:4px;background:transparent;color:#bfc1c5;font-size:11px}.tool-button:hover{background:#414348;border-color:#4b4e53}.tool-button>span{margin-right:4px;color:#a9cf70}.run-config{border:1px solid #4b4d52;background:#292b2e;color:#d3d4d7;min-width:115px}.run-config-icon{display:grid;place-items:center;width:16px;height:16px;border-radius:3px;background:#a9cf70;color:#20251b;font-weight:700}.run-button{height:28px;padding:0 11px;border:1px solid #70964b;border-radius:4px;background:#526f36;color:#f0f5e9;font-size:11px;font-weight:600}.run-button:hover{background:#608044}.run-button>span{margin-right:5px}.run-button kbd{margin-left:9px;padding:2px 4px;border:1px solid #829d65;border-radius:3px;color:#d7e5c7;font:9px var(--mono)}.tool-button:disabled{opacity:.35;cursor:default}.toolbar-fill{flex:1}.toolbar-status{display:flex;align-items:center;gap:6px;color:#8f9298;font-size:10px}.toolbar-status i{width:6px;height:6px;border-radius:50%;background:#a9cf70}
 .workbench{display:flex;flex:1;min-height:0}.activitybar{width:43px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 0;background:#2b2d30;border-right:1px solid #202124}.activitybar button{width:42px;height:38px;border:0;border-left:2px solid transparent;background:transparent;color:#898c92;font-size:19px}.activitybar button:hover{color:#d5d6d8;background:#35373b}.activitybar button.active{color:#d9dbde;border-left-color:#a9cf70}.activity-spacer{flex:1}
 .sidebar{width:248px;flex:none;overflow:auto;background:#2b2d30;border-right:1px solid #17181a;transition:width .14s}.sidebar.collapsed{width:0;overflow:hidden;border:0}.side-heading{height:37px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;color:#c9cbd0;font-size:10px;font-weight:650;letter-spacing:.45px}.side-heading>div{display:flex;gap:3px}.side-heading button{width:22px;height:22px;border:0;border-radius:3px;background:transparent;color:#92959b;font-size:15px}.side-heading button:hover{background:#414348;color:#fff}.project-heading{height:28px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#d4d5d8;font-size:11px}.project-heading strong{font-weight:600}.disclosure{color:#888}.folder-icon{color:#d7b66a}.project-heading-actions{margin-left:auto;color:#8c8f95}.tree-file{width:100%;height:25px;display:flex;align-items:center;gap:8px;padding:0 12px 0 34px;border:0;border-left:2px solid transparent;background:transparent;text-align:left;color:#b8bac0;font:11px var(--mono)}.tree-file:hover{background:#35373b}.tree-file.selected{background:#3a3d41;border-left-color:#a9cf70;color:#f0f0f1}.file-glyph{display:grid;place-items:center;width:14px;height:14px;border:1px solid #819b61;border-radius:3px;color:#b9d58c;font:8px var(--mono)}.sidebar-section-label{margin:16px 11px 5px;padding-top:10px;border-top:1px solid #3a3c40;color:#85888e;font-size:9px;font-weight:650;letter-spacing:.6px}.examples-wrap{padding:4px 10px}#examples{width:100%;padding:6px 7px;border:1px solid #45484d;border-radius:4px;background:#252629;color:#bfc1c5;font-size:10px}.tool-window-caption{padding:12px 10px 5px;color:#8e9197;font-size:9px;font-weight:650;letter-spacing:.6px}#search-input,#replace-input{display:block;width:calc(100% - 20px);margin:7px 10px;padding:7px 8px;border:1px solid #4a4d52;border-radius:4px;background:#252629;color:#ddd;font-size:11px;outline:none}#search-input:focus,#replace-input:focus{border-color:#789c50}.replace-all{margin:4px 10px;padding:7px 9px;border:1px solid #4b4e53;border-radius:4px;background:#37393d;color:#c8cacf;font-size:10px}.replace-all:hover{background:#44474c}.search-count{padding:6px 10px;color:#8b8e94;font-size:10px}.search-result{display:block;width:100%;padding:7px 10px;border:0;background:transparent;text-align:left;color:#bfc1c5;font:10px/1.5 var(--mono)}.search-result:hover{background:#393b40}.settings{padding:14px;color:#d6d7da}.settings p,.settings small{color:#8f9298}
-.editor-area{flex:1;min-width:0;display:flex;flex-direction:column;background:#1e1f22}.editor-topline{height:36px;flex:none;display:flex;align-items:stretch;background:#2b2d30;border-bottom:1px solid #1a1b1d}.editor-tabs{display:flex;min-width:0;overflow:auto}.tab{height:36px;display:flex;align-items:center;gap:8px;padding:0 9px;border-right:1px solid #222427;border-top:2px solid transparent;background:#2b2d30;color:#9da0a6}.tab.active{border-top-color:#a9cf70;background:#1e1f22;color:#e1e2e5}.tab .tab-name{border:0;background:transparent;color:inherit;font:11px var(--mono);white-space:nowrap}.tab button:last-child{border:0;background:transparent;color:#85888e;font-size:15px;padding:0 2px}.tab button:last-child:hover{color:#fff}.editor-more{margin-left:auto;width:32px;border:0;border-left:1px solid #222427;background:transparent;color:#888;font-size:15px}.editor-meta{height:27px;flex:none;display:flex;align-items:center;gap:7px;padding:0 13px;color:#888c92;font-size:10px;background:#1e1f22}.meta-file{display:grid;place-items:center;width:13px;height:13px;border:1px solid #819b61;border-radius:3px;color:#b9d58c;font:8px var(--mono)}.meta-separator{color:#62656a}.meta-symbol{color:#a9cf70}.meta-fill{flex:1}.meta-label{color:#73767d}.editor-panel{flex:1;min-height:100px;position:relative;overflow:hidden}#editor{position:absolute;inset:0;width:100%;height:100%}
+.editor-area{flex:1;min-width:0;display:flex;flex-direction:column;background:#1e1f22}.editor-topline{height:36px;flex:none;display:flex;align-items:stretch;background:#2b2d30;border-bottom:1px solid #1a1b1d}.editor-tabs{display:flex;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tab{height:36px;display:flex;align-items:center;gap:8px;padding:0 9px;border-right:1px solid #222427;border-top:2px solid transparent;background:#2b2d30;color:#9da0a6}.tab.active{border-top-color:#a9cf70;background:#1e1f22;color:#e1e2e5}.tab .tab-name{border:0;background:transparent;color:inherit;font:11px var(--mono);white-space:nowrap}.tab button:last-child{border:0;background:transparent;color:#85888e;font-size:15px;padding:0 2px}.tab button:last-child:hover{color:#fff}.editor-more{margin-left:auto;width:32px;border:0;border-left:1px solid #222427;background:transparent;color:#888;font-size:15px}.editor-meta{height:27px;flex:none;display:flex;align-items:center;gap:7px;padding:0 13px;color:#888c92;font-size:10px;background:#1e1f22}.meta-file{display:grid;place-items:center;width:13px;height:13px;border:1px solid #819b61;border-radius:3px;color:#b9d58c;font:8px var(--mono)}.meta-separator{color:#62656a}.meta-symbol{color:#a9cf70}.meta-fill{flex:1}.meta-label{color:#73767d}.editor-panel{flex:1;min-height:100px;position:relative;overflow:hidden}#editor{position:absolute;inset:0;width:100%;height:100%}
 .bottom-panel{height:208px;flex:none;display:flex;flex-direction:column;background:#252629;border-top:1px solid #111}.bottom-panel.hidden{height:29px}.bottom-panel.hidden .panel-content{display:none}.bottom-header{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #393b40}.bottom-tabs{height:100%;display:flex;align-items:stretch;gap:4px;padding-left:9px}.bottom-tabs button{padding:0 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:#93969c;font-size:10px}.bottom-tabs button.active{border-bottom-color:#a9cf70;color:#e1e2e4}.tool-window-close{display:none;margin-left:8px;color:#85888e}.bottom-tabs button.active .tool-window-close{display:inline}.count-badge{margin-left:5px;padding:1px 5px;border-radius:8px;background:#414348;color:#c6c8cd;font-size:9px}.bottom-tools{display:flex;align-items:center;gap:4px;padding-right:7px}.bottom-tools button{padding:3px 7px;border:0;border-radius:3px;background:transparent;color:#96999f;font-size:10px}.bottom-tools button:hover{background:#3b3d42;color:#ddd}.panel-content{flex:1;min-height:0;overflow:auto;padding:9px 13px}.run-session{display:flex;align-items:center;gap:7px;color:#bfc1c6;font-size:10px}.session-dot{width:6px;height:6px;border-radius:50%;background:#a9cf70}.session-file{color:#7f838a;font-family:var(--mono)}#output{margin:9px 0 0;white-space:pre-wrap;color:#c4c6ca;font:11px/1.65 var(--mono)}#output:empty:after{content:"Run the current Lime file to see program output.";color:#6f737a}#problems-list{color:#aeb1b7;font:11px var(--mono)}.problem-item{display:block;width:100%;padding:7px;border:0;border-bottom:1px solid #393b40;background:transparent;color:#d1d2d5;text-align:left;font:11px var(--mono)}.problem-item:hover{background:#35373b}.terminal-content{font:11px var(--mono);color:#bfc1c5}.terminal-prompt{color:#a9cf70}
 main footer{height:24px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:#303236;border-top:1px solid #3b3d41;color:#aeb1b7;font-size:10px}.status-left,.status-right{display:flex;align-items:center;gap:13px}.status-indicator{width:6px;height:6px;border-radius:50%;background:#a9cf70}.status-right{gap:15px;color:#999ca3}.status-language{color:#c1c4c9}
 .command-palette{position:fixed;z-index:30;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:13vh 18px 24px;background:#0009;backdrop-filter:blur(3px)}.command-dialog{width:min(570px,100%);max-height:66vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #55595f;border-radius:7px;background:#2b2d30;box-shadow:0 18px 60px #000a}.command-search{height:48px;display:flex;align-items:center;gap:12px;padding:0 15px;border-bottom:1px solid #414348;color:#a9cf70}.command-search>span{font-size:20px}.command-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#eee;font:13px Inter}.command-results{overflow:auto;padding:6px}.command-option{width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:4px;background:transparent;color:#d5d6d9;text-align:left;font:11px Inter}.command-option:hover,.command-option[aria-selected=true]{background:#3a4b60}.command-group{width:55px;color:#92969d;font-size:9px;text-transform:uppercase}.command-shortcut{margin-left:auto;color:#92969d;font:10px var(--mono)}.command-empty{padding:20px;color:#888;text-align:center}.command-hint{padding:8px 12px;border-top:1px solid #414348;color:#777d85;font:10px var(--mono)}
 [hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid #a9cf70;outline-offset:1px}
 @media(max-width:950px){.sidebar{width:205px}.title-center{display:none}.toolbar-status{display:none}}@media(max-height:620px){.bottom-panel{height:150px}}
+
+/* Keyboard navigation focus */
+.ide-shell button:focus-visible,
+.ide-shell input:focus-visible,
+.ide-shell select:focus-visible {
+  outline: 2px solid #7FA34B;
+  outline-offset: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+
+
+/* Lime IDE dropdown menus */
+.lime-dropdown {
+  position: fixed;
+  z-index: 1000;
+  width: 190px;
+  padding: 5px;
+  background: #2b2d30;
+  border: 1px solid #4a4d52;
+  border-radius: 5px;
+  box-shadow: 0 8px 24px #0009;
+}
+
+.lime-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #d1d2d5;
+  text-align: left;
+  font-size: 11px;
+}
+
+.lime-dropdown button:hover,
+.lime-dropdown button:focus-visible {
+  background: #3b3d42;
+  outline: none;
+}
+
+.project-heading-actions {
+  margin-left: auto;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #8c8f95;
+  cursor: pointer;
+}
+
+.project-heading-actions:hover {
+  background: #414348;
+  color: white;
+}
+
+.run-config {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.editor-tabs::-webkit-scrollbar {
+  display: none;
+}
