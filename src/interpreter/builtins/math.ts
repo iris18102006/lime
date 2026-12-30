@@ -25,7 +25,11 @@ export function defineMath({ def }: Tools): void {
   /** a to the power of b. */
   def("pow", 2, ([a, b]) => number(a, "pow") ** number(b, "pow"));
   /** Natural logarithm. */
-  def("log", 1, ([v]) => Math.log(number(v, "log")));
+  def("log", 1, ([v]) => {
+    const n = number(v, "log");
+    if (n <= 0) throw new Error("log() needs a number above 0");
+    return Math.log(n);
+  });
   /** Sine, in radians. */
   def("sin", 1, ([v]) => Math.sin(number(v, "sin")));
   /** Cosine, in radians. */
