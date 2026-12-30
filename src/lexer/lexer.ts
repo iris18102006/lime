@@ -100,7 +100,8 @@ export class Lexer {
       return;
     }
 
-    throw new Error(`Unexpected character '${c}' at line ${this.line}`);
+    const hint = c === "&" || c === "|" ? `. Did you mean '${c}${c}'?` : "";
+    throw Object.assign(new Error(`Unexpected character '${c}' at line ${this.line}${hint}`), { col: this.col });
   }
 
   private blockComment(): void {
