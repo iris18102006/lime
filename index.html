@@ -15,7 +15,7 @@
       <button data-menu="file">File</button><button data-menu="edit">Edit</button><button data-menu="view">View</button><button data-menu="run">Run</button><button data-menu="help">Help</button>
     </nav>
     <div class="title-center"><span class="title-dot"></span><span id="workspace-label">lime</span><span class="title-separator">/</span><span id="breadcrumb-file">main.lime</span></div>
-    <div class="title-actions"><button id="save-file" title="Save (Ctrl+S)">Save</button><button class="window-action" aria-label="More options">···</button></div>
+    <div class="title-actions"><button id="save-file" title="Save (Ctrl+S)">Save</button><button class="window-action" id="window-menu-button" aria-label="Window options" title="Window options">···</button></div>
   </header>
   <div class="toolbar">
     <div class="toolbar-context"><span class="context-icon">⌘</span><span>Project</span><span class="toolbar-chevron">›</span><strong>lime</strong></div>
@@ -23,7 +23,7 @@
     <button id="open-file" class="tool-button"><span>↗</span> Open</button>
     <button id="new-file" class="tool-button"><span>＋</span> New</button>
     <div class="toolbar-divider"></div>
-    <div class="run-config"><span class="run-config-icon">L</span><span>Current File</span><span class="toolbar-chevron">⌄</span></div>
+    <button type="button" class="run-config" id="run-config-button" aria-haspopup="menu"><span class="run-config-icon">L</span><span>Current File</span><span class="toolbar-chevron">⌄</span></button>
     <button id="run" class="run-button"><span>▶</span> Run <kbd>Ctrl Enter</kbd></button>
     <button id="stop" class="tool-button stop-button" disabled><span>■</span> Stop</button>
     <div class="toolbar-fill"></div>
@@ -39,7 +39,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="side-heading"><span id="side-title">PROJECT</span><div><button title="New file" id="add-file">＋</button><button title="Hide tool window" id="collapse-sidebar">‹</button></div></div>
       <div id="explorer-view">
-        <div class="project-heading"><span class="disclosure">⌄</span><span class="folder-icon">▰</span><strong>lime</strong><span class="project-heading-actions">···</span></div>
+        <div class="project-heading"><span class="disclosure">⌄</span><span class="folder-icon">▰</span><strong>lime</strong><button type="button" class="project-heading-actions" id="project-menu-button" aria-label="Project options">···</button></div>
         <div id="file-tree"></div>
         <div class="sidebar-section-label">SCRATCH FILES</div>
         <div class="examples-wrap"><select id="examples"><option value="">Open an example…</option></select></div>
@@ -54,7 +54,7 @@
       <div id="settings-view" hidden class="settings"><strong>Lime IDE</strong><p>Editor and workspace settings</p><small>Darcula-inspired · Monaco editor</small></div>
     </aside>
     <main class="editor-area">
-      <div class="editor-topline"><div class="editor-tabs" id="tabs"></div><button class="editor-more" title="Editor options">···</button></div>
+      <div class="editor-topline"><div class="editor-tabs" id="tabs"></div><button type="button" class="editor-more" id="editor-menu-button" title="Editor options" aria-label="Editor options">···</button></div>
       <div class="editor-meta"><span class="meta-file">L</span><span id="meta-filename">main.lime</span><span class="meta-separator">›</span><span class="meta-symbol">⌘</span><span>Editor</span><span class="meta-fill"></span><span class="meta-label">Lime source</span></div>
       <div class="editor-panel"><div id="editor" aria-label="Lime code editor"></div></div>
       <section class="bottom-panel" id="bottom-panel">
