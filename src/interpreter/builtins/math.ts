@@ -144,7 +144,11 @@ export function defineMath({ def }: Tools): void {
     return Math.asin(n);
   });
   /** Inverse cosine. */
-  def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
+  def("acos", 1, ([x]) => {
+    const n = number(x, "acos");
+    if (n < -1 || n > 1) throw new Error("acos() needs a number from -1 to 1");
+    return Math.acos(n);
+  });
   /** Inverse tangent. */
   def("atan", 1, ([x]) => Math.atan(number(x, "atan")));
   /** Angle of the point (x, y). */
