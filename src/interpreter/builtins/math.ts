@@ -187,7 +187,7 @@ export function defineMath({ def }: Tools): void {
   });
   /** Rounds to some decimal places and stays a number. */
   def("round_to", 2, ([n, p]) => {
-    const factor = 10 ** size(p, "round_to");
+    const factor = 10 ** Math.min(size(p, "round_to"), 15);
     return Math.round(number(n, "round_to") * factor) / factor;
   });
   /** Every whole number that divides n. */
