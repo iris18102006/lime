@@ -118,7 +118,11 @@ export function defineMath({ def }: Tools): void {
   /** e to the power of n. */
   def("exp", 1, ([x]) => Math.exp(number(x, "exp")));
   /** Base 10 logarithm. */
-  def("log10", 1, ([x]) => Math.log10(number(x, "log10")));
+  def("log10", 1, ([x]) => {
+    const n = number(x, "log10");
+    if (n <= 0) throw new Error("log10() needs a number above 0");
+    return Math.log10(n);
+  });
   /** Cube root. */
   def("cbrt", 1, ([x]) => Math.cbrt(number(x, "cbrt")));
   /** Long side of a right triangle. */
