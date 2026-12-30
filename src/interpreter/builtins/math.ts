@@ -138,7 +138,11 @@ export function defineMath({ def }: Tools): void {
     return Math.log2(n);
   });
   /** Inverse sine. */
-  def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
+  def("asin", 1, ([x]) => {
+    const n = number(x, "asin");
+    if (n < -1 || n > 1) throw new Error("asin() needs a number from -1 to 1");
+    return Math.asin(n);
+  });
   /** Inverse cosine. */
   def("acos", 1, ([x]) => Math.acos(number(x, "acos")));
   /** Inverse tangent. */
