@@ -127,7 +127,7 @@ export class Lexer {
       }
       if (c === "\\") {
         const next = this.advance();
-        const escaped = ({ n: "\n", t: "\t", '"': '"', "'": "'", "\\": "\\" } as Record<string, string>)[next];
+        const escaped = ({ n: "\n", t: "\t", r: "\r", '"': '"', "'": "'", "\\": "\\" } as Record<string, string>)[next];
         if (escaped === undefined) throw new Error(`Invalid escape at line ${this.line}`);
         c = escaped;
       }
