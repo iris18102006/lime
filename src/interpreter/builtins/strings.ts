@@ -63,7 +63,13 @@ export function defineStrings({ def }: Tools): void {
   /** Number code of a character. */
   def("char_code", 1, ([s]) => text(s, "char_code").codePointAt(0) ?? null);
   /** Character from its number code. */
-  def("from_char_code", 1, ([n]) => String.fromCodePoint(size(n, "from_char_code")));
+  def("from_char_code", 1, ([n]) => {
+    const code = number(n, "from_char_code");
+    if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) {
+      throw new Error("from_char_code() expects a code from 0 to 1114111");
+    }
+    return String.fromCodePoint(code);
+  });
   /** Shortens a long string. */
   def("truncate", 2, ([s, n]) => [...text(s, "truncate")].slice(0, size(n, "truncate")).join(""));
   /** Removes text from the start. */
