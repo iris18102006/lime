@@ -132,7 +132,11 @@ export function defineMath({ def }: Tools): void {
   /** Checks for an odd number. */
   def("is_odd", 1, ([n]) => Math.abs(number(n, "is_odd") % 2) === 1);
   /** Base 2 logarithm. */
-  def("log2", 1, ([x]) => Math.log2(number(x, "log2")));
+  def("log2", 1, ([x]) => {
+    const n = number(x, "log2");
+    if (n <= 0) throw new Error("log2() needs a number above 0");
+    return Math.log2(n);
+  });
   /** Inverse sine. */
   def("asin", 1, ([x]) => Math.asin(number(x, "asin")));
   /** Inverse cosine. */
