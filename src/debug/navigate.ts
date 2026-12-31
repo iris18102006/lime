@@ -19,3 +19,8 @@ export function stepOut(steps: Step[], at: number): number {
 export function stepBack(at: number): number {
   return Math.max(at - 1, 0);
 }
+
+export function continueRun(steps: Step[], at: number, breakpoints: Set<number>): number {
+  const next = steps.findIndex((s, i) => i > at && breakpoints.has(s.line));
+  return next === -1 ? steps.length - 1 : next;
+}
