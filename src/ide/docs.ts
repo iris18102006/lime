@@ -16,3 +16,16 @@ export function parseDocs(markdown: string): Map<string, BuiltinDoc> {
   }
   return docs;
 }
+
+// finds the call around the cursor and which argument is being typed
+export function activeCall(before: string): { name: string; argument: number } | null {
+  const code = before.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+  const open: { name: string; argument: number }[] = [];
+  for (const match of code.matchAll(/(\w*)\s*([([{])|([)\]}])|(,)/g)) {
+    const [, name, opening, closing, comma] = match;
+    if (opening) open.push({ name: opening === "(" ? name : "", argument: 0 });
+    else if (closing) open.pop();
+    else if (comma && open.length) open[open.length - 1].argument++;
+  }
+  return [...open].reverse().find((call) => call.name) ?? null;
+}
