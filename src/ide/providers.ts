@@ -1,8 +1,11 @@
 import * as monaco from "monaco-editor";
 import markdown from "../../docs/builtins.md?raw";
 import { activeCall, parseDocs } from "./docs";
+import { definitions, type Spot } from "./symbols";
 
 const docs = parseDocs(markdown);
+
+const range = (s: Spot) => new monaco.Range(s.line, s.column, s.line, s.column + s.length);
 
 export function registerProviders() {
   monaco.languages.registerHoverProvider("lime", {
@@ -27,6 +30,14 @@ export function registerProviders() {
         },
         dispose() {},
       };
+    },
+  });
+
+  monaco.languages.registerDefinitionProvider("lime", {
+    provideDefinition(model, position) {
+      const word = model.getWordAtPosition(position)?.word;
+      const found = definitions(model.getValue()).find((d) => d.name === word);
+      return found && { uri: model.uri, range: range(found) };
     },
   });
 }
