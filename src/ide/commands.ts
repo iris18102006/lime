@@ -11,6 +11,7 @@ export const IDE_COMMANDS: IDECommand[] = [
   { id: "save-file", label: "Save Active File", group: "File", shortcut: "Ctrl S" },
   { id: "close-file", label: "Close Active File", group: "File", shortcut: "Ctrl W" },
   { id: "run", label: "Run Active File", group: "Run", shortcut: "Ctrl Enter" },
+  { id: "debug", label: "Debug Active File", group: "Run", shortcut: "F9" },
   { id: "stop", label: "Stop Execution", group: "Run" },
   { id: "clear-output", label: "Clear Output", group: "Run" },
   { id: "toggle-explorer", label: "Toggle Explorer", group: "View" },

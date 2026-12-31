@@ -224,7 +224,7 @@ function runCommand(id: string) {
   switch (id) {
     case "new-file": newFile(); break; case "open-file": ($("#file-picker") as HTMLInputElement).click(); break;
     case "save-file": save(); break; case "close-file": close(active); break; case "run": run(); break;
-    case "stop": stop(); break; case "clear-output": output.textContent = ""; break;
+    case "debug": debug.start(); break; case "stop": stop(); debug.stop(); break; case "clear-output": output.textContent = ""; break;
     case "toggle-explorer": $("#sidebar").classList.toggle("collapsed"); break;
     case "focus-search": document.querySelector<HTMLButtonElement>('.activitybar [data-view="search"]')?.click(); $("#search-input").focus(); break;
     case "go-to-line": goToLine(); break;
