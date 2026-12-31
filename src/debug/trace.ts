@@ -8,6 +8,12 @@ export interface Step {
   line: number;
   depth: number;
   variables: [string, string][];
+  printed: number; // how many output lines existed at this point
+}
+
+export interface Trace {
+  steps: Step[];
+  output: string[];
 }
 
 // values are turned into text right away, because lists and maps change later
@@ -17,11 +23,12 @@ function snapshot(scope: Environment): [string, string][] {
     .map(([name, v]) => [name, stringify(v)]);
 }
 
-export function record(source: string): Step[] {
+export function record(source: string): Trace {
   const steps: Step[] = [];
+  const output: string[] = [];
   const program = new Parser(new Lexer(source).tokenize()).parse();
-  new Interpreter(() => {}, 2_000_000, (line, depth, scope) =>
-    steps.push({ line, depth, variables: snapshot(scope) }),
+  new Interpreter((text) => output.push(text), 2_000_000, (line, depth, scope) =>
+    steps.push({ line, depth, variables: snapshot(scope), printed: output.length }),
   ).run(program);
-  return steps;
+  return { steps, output };
 }
