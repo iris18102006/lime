@@ -475,6 +475,7 @@ codeEditor.onDidChangeModelContent(() => {
 });
 codeEditor.onDidChangeCursorPosition(cursor);
 codeEditor.addAction({ id: "lime-run", label: "Run Lime file", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter], run });
+codeEditor.addAction({ id: "lime-debug", label: "Debug Lime file", keybindings: [monaco.KeyCode.F9], run: debug.start });
 codeEditor.addAction({ id: "lime-save", label: "Save file", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS], run: save });
 codeEditor.addAction({ id: "lime-new", label: "New file", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyN], run: newFile });
 codeEditor.addAction({ id: "lime-goto-line", label: "Go to line", keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyG], run: goToLine });

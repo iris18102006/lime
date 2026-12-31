@@ -83,3 +83,27 @@ main footer{height:24px;flex:none;display:flex;align-items:center;justify-conten
   border-radius: 50%;
   transform: scale(0.55);
 }
+
+.debug-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 40px;
+  z-index: 20;
+  width: 300px;
+  max-height: 55vh;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid #45484d;
+  border-radius: 6px;
+  background: #2b2d30;
+  color: #bcbec4;
+  font-size: 12px;
+}
+
+.debug-panel[hidden] {
+  display: none;
+}
+
+.debug-line {
+  background: #7fa34b40;
+}
