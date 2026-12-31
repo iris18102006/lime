@@ -24,12 +24,14 @@ function snapshot(scope: Environment): [string, string][] {
     .map(([name, v]) => [name, stringify(v)]);
 }
 
-export function record(source: string): Trace {
+export const MAX_STEPS = 5_000;
+
+export function record(source: string, maxSteps = MAX_STEPS): Trace {
   const steps: Step[] = [];
   const output: string[] = [];
   const program = new Parser(new Lexer(source).tokenize()).parse();
   try {
-    new Interpreter((text) => output.push(text), 2_000_000, (line, depth, scope) =>
+    new Interpreter((text) => output.push(text), maxSteps, (line, depth, scope) =>
       steps.push({ line, depth, variables: snapshot(scope), printed: output.length }),
     ).run(program);
   } catch (e) {
