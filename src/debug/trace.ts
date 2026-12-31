@@ -14,6 +14,7 @@ export interface Step {
 export interface Trace {
   steps: Step[];
   output: string[];
+  error?: string;
 }
 
 // values are turned into text right away, because lists and maps change later
@@ -27,8 +28,12 @@ export function record(source: string): Trace {
   const steps: Step[] = [];
   const output: string[] = [];
   const program = new Parser(new Lexer(source).tokenize()).parse();
-  new Interpreter((text) => output.push(text), 2_000_000, (line, depth, scope) =>
-    steps.push({ line, depth, variables: snapshot(scope), printed: output.length }),
-  ).run(program);
+  try {
+    new Interpreter((text) => output.push(text), 2_000_000, (line, depth, scope) =>
+      steps.push({ line, depth, variables: snapshot(scope), printed: output.length }),
+    ).run(program);
+  } catch (e) {
+    return { steps, output, error: e instanceof Error ? e.message : String(e) };
+  }
   return { steps, output };
 }
