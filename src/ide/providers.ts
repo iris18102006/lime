@@ -1,7 +1,7 @@
 import * as monaco from "monaco-editor";
 import markdown from "../../docs/builtins.md?raw";
 import { activeCall, parseDocs } from "./docs";
-import { definitions, type Spot } from "./symbols";
+import { definitions, references, type Spot } from "./symbols";
 
 const docs = parseDocs(markdown);
 
@@ -38,6 +38,13 @@ export function registerProviders() {
       const word = model.getWordAtPosition(position)?.word;
       const found = definitions(model.getValue()).find((d) => d.name === word);
       return found && { uri: model.uri, range: range(found) };
+    },
+  });
+
+  monaco.languages.registerReferenceProvider("lime", {
+    provideReferences(model, position) {
+      const word = model.getWordAtPosition(position)?.word ?? "";
+      return references(model.getValue(), word).map((s) => ({ uri: model.uri, range: range(s) }));
     },
   });
 }
