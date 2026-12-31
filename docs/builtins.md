@@ -1041,3 +1041,11 @@ True if some key holds this value.
 ```
 print(has_value({"a": 1}, 1))  # true
 ```
+
+## `print(v)`
+
+Output: writes a value to the run panel.
+
+```
+print("hi")  # hi
+```
