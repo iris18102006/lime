@@ -26,15 +26,19 @@ class ContinueSignal {}
 
 const MAX_DEPTH = 300;
 
+export type StepHook = (line: number, depth: number, scope: Environment) => void;
+
 export class Interpreter {
   private globals = new Environment();
   private env: Environment;
   private depth = 0;
   private steps = 0;
   private maxSteps: number;
+  private onStep?: StepHook;
 
-  constructor(out: (text: string) => void = console.log, maxSteps = Infinity) {
+  constructor(out: (text: string) => void = console.log, maxSteps = Infinity, onStep?: StepHook) {
     this.maxSteps = maxSteps;
+    this.onStep = onStep;
     this.env = this.globals;
 
     defineBuiltins(this.globals, out, (fn, args) => this.invoke(fn, args));
@@ -69,6 +73,9 @@ export class Interpreter {
     if (++this.steps > this.maxSteps) {
       throw new LimitError("Execution limit exceeded (infinite loop?)");
     }
+
+    // a block is only a wrapper, so pausing on it would look like a wasted step
+    if (stmt.kind !== "block") this.onStep?.(stmt.line ?? 0, this.depth, this.env);
 
     switch (stmt.kind) {
       case "let":
