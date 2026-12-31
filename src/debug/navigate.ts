@@ -14,3 +14,8 @@ export function stepOut(steps: Step[], at: number): number {
   const next = steps.findIndex((s, i) => i > at && s.depth < steps[at].depth);
   return next === -1 ? steps.length - 1 : next;
 }
+
+// possible because the whole run is recorded
+export function stepBack(at: number): number {
+  return Math.max(at - 1, 0);
+}
