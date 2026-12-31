@@ -6,6 +6,7 @@ import { analyzeSource, BUILTINS, type LimeDiagnostic } from "./ide/language";
 import { KEYWORDS } from "./lexer/token";
 import { createWorkspaceFile, normalizeFileName, restoreWorkspace, serializeWorkspace, type WorkspaceFile } from "./ide/workspace";
 import { filterCommands } from "./ide/commands";
+import { registerProviders } from "./ide/providers";
 import { setupDebugger } from "./ide/debugger-ui";
 import { findOccurrences, replaceOccurrences } from "./ide/search";
 
@@ -79,6 +80,7 @@ const codeEditor = monaco.editor.create($("#editor"), {
   suggest: { preview: true, showIcons: true }, wordWrap: "off",
   stickyScroll: { enabled: true }
 });
+registerProviders();
 const debug = setupDebugger(codeEditor, () => active);
 monaco.languages.registerCompletionItemProvider("lime", {
   triggerCharacters: [".", " "],
