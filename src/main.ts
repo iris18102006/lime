@@ -99,7 +99,7 @@ monaco.languages.registerCompletionItemProvider("lime", {
     }));
 
     const snippets: monaco.languages.CompletionItem[] = [
-      { label: "function", insertText: "function ${1:name}(${2:args}) {\\n  ${0}\\n}", detail: "Function declaration" },
+      { label: "function", insertText: "fn ${1:name}(${2:args}) {\\n  ${0}\\n}", detail: "Function declaration" },
       { label: "if", insertText: "if (${1:condition}) {\\n  ${0}\\n}", detail: "If statement" },
       { label: "while", insertText: "while (${1:condition}) {\\n  ${0}\\n}", detail: "While loop" },
       { label: "for", insertText: "for ${1:item} in ${2:items} {\\n  ${0}\\n}", detail: "For loop" },
