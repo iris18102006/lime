@@ -47,4 +47,19 @@ export function registerProviders() {
       return references(model.getValue(), word).map((s) => ({ uri: model.uri, range: range(s) }));
     },
   });
+
+  // renames by name across the file, without telling apart two scopes
+  monaco.languages.registerRenameProvider("lime", {
+    provideRenameEdits(model, position, newName) {
+      const word = model.getWordAtPosition(position)?.word ?? "";
+      if (!/^[A-Za-z_]\w*$/.test(newName)) return { edits: [], rejectReason: "Not a valid name" };
+      return {
+        edits: references(model.getValue(), word).map((s) => ({
+          resource: model.uri,
+          versionId: undefined,
+          textEdit: { range: range(s), text: newName },
+        })),
+      };
+    },
+  });
 }
