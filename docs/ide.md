@@ -41,3 +41,7 @@ The editor automatically pairs brackets and quotes, skips over an existing closi
 Run `npm install`, then `npm run dev`. Run `npm test` for the language and editor-service tests, and `npm run build` to type-check and build the production app.
 
 The IDE language helpers live in `src/ide/language.ts`. They call Lime's lexer and parser directly; keep the keyword and built-in completion lists aligned with the interpreter's actual language surface.
+
+## Code navigation
+
+Hover a builtin for its docs and type `(` for parameter hints. F12 goes to a definition, Shift+F12 lists references and F2 renames. Rename and references match by name within one file, so two variables with the same name in different scopes change together.
