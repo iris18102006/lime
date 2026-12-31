@@ -41,6 +41,13 @@ export class Environment {
     return new Error(`Undefined variable '${name}'${hint}`);
   }
 
+  // every name visible from here, inner scopes shadowing outer ones
+  entries(): Map<string, Value> {
+    const all = this.parent?.entries() ?? new Map<string, Value>();
+    for (const [name, value] of this.vars) all.set(name, value);
+    return all;
+  }
+
   private visibleNames(): string[] {
     return [...this.vars.keys(), ...(this.parent?.visibleNames() ?? [])];
   }
