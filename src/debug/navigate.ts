@@ -9,3 +9,8 @@ export function stepOver(steps: Step[], at: number): number {
   const next = steps.findIndex((s, i) => i > at && s.depth <= steps[at].depth);
   return next === -1 ? steps.length - 1 : next;
 }
+
+export function stepOut(steps: Step[], at: number): number {
+  const next = steps.findIndex((s, i) => i > at && s.depth < steps[at].depth);
+  return next === -1 ? steps.length - 1 : next;
+}
