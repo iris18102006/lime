@@ -6,6 +6,7 @@ import { analyzeSource, BUILTINS, type LimeDiagnostic } from "./ide/language";
 import { KEYWORDS } from "./lexer/token";
 import { createWorkspaceFile, normalizeFileName, restoreWorkspace, serializeWorkspace, type WorkspaceFile } from "./ide/workspace";
 import { filterCommands } from "./ide/commands";
+import { setupDebugger } from "./ide/debugger-ui";
 import { findOccurrences, replaceOccurrences } from "./ide/search";
 
 (self as unknown as { MonacoEnvironment: { getWorker: () => Worker } }).MonacoEnvironment = { getWorker: () => new editorWorker() };
@@ -78,6 +79,7 @@ const codeEditor = monaco.editor.create($("#editor"), {
   suggest: { preview: true, showIcons: true }, wordWrap: "off",
   stickyScroll: { enabled: true }
 });
+const debug = setupDebugger(codeEditor, () => active);
 monaco.languages.registerCompletionItemProvider("lime", {
   triggerCharacters: [".", " "],
   provideCompletionItems(model, position) {
@@ -164,7 +166,7 @@ function switchTo(name: string) {
   const model = codeEditor.getModel();
   if (model) monaco.editor.setModelLanguage(model, "lime");
   switchingModel = false;
-  validate(); render(); cursor(); codeEditor.focus();
+  debug.fileChanged(); validate(); render(); cursor(); codeEditor.focus();
 }
 function save() { current().content = codeEditor.getValue(); current().saved = true; persist(); render(); status("Saved " + active); }
 function newFile() {

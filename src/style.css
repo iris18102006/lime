@@ -77,3 +77,9 @@ main footer{height:24px;flex:none;display:flex;align-items:center;justify-conten
 .editor-tabs::-webkit-scrollbar {
   display: none;
 }
+
+.breakpoint-dot {
+  background: #db5c5c;
+  border-radius: 50%;
+  transform: scale(0.55);
+}
