@@ -62,4 +62,17 @@ export function registerProviders() {
       };
     },
   });
+
+  monaco.languages.registerDocumentSymbolProvider("lime", {
+    provideDocumentSymbols(model) {
+      return definitions(model.getValue()).map((d) => ({
+        name: d.name,
+        detail: d.kind,
+        kind: d.kind === "fn" ? monaco.languages.SymbolKind.Function : monaco.languages.SymbolKind.Variable,
+        tags: [],
+        range: range(d),
+        selectionRange: range(d),
+      }));
+    },
+  });
 }
