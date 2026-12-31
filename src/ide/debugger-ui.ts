@@ -1,5 +1,6 @@
 import * as monaco from "monaco-editor";
 import { toggle } from "../debug/breakpoints";
+import { continueRun, stepBack, stepInto, stepOut, stepOver } from "../debug/navigate";
 import type { Trace } from "../debug/trace";
 
 export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileName: () => string) {
@@ -25,7 +26,9 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   panel.className = "debug-panel";
   panel.hidden = true;
   const info = document.createElement("div");
-  panel.append(info);
+  const controls = document.createElement("div");
+  controls.className = "debug-controls";
+  panel.append(controls, info);
   document.body.append(panel);
 
   const current = editor.createDecorationsCollection();
@@ -67,6 +70,27 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     };
     worker.postMessage({ code: editor.getValue() });
   }
+
+  function button(label: string, action: () => void) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.textContent = label;
+    element.onclick = action;
+    controls.append(element);
+  }
+
+  function move(next: () => number) {
+    if (!trace?.steps.length) return;
+    at = next();
+    show();
+  }
+
+  button("Continue", () => move(() => continueRun(trace!.steps, at, lines())));
+  button("Over", () => move(() => stepOver(trace!.steps, at)));
+  button("Into", () => move(() => stepInto(trace!.steps, at)));
+  button("Out", () => move(() => stepOut(trace!.steps, at)));
+  button("Back", () => move(() => stepBack(at)));
+  button("Stop", stop);
 
   return {
     start,

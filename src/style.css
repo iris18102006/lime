@@ -107,3 +107,19 @@ main footer{height:24px;flex:none;display:flex;align-items:center;justify-conten
 .debug-line {
   background: #7fa34b40;
 }
+
+.debug-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.debug-controls button {
+  padding: 3px 8px;
+  border: 1px solid #45484d;
+  border-radius: 3px;
+  background: #1e1f22;
+  color: inherit;
+  cursor: pointer;
+}
