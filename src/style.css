@@ -123,3 +123,10 @@ main footer{height:24px;flex:none;display:flex;align-items:center;justify-conten
   color: inherit;
   cursor: pointer;
 }
+
+.debug-panel td {
+  padding: 2px 8px 2px 0;
+  vertical-align: top;
+  font-family: monospace;
+  word-break: break-all;
+}
