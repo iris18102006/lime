@@ -42,6 +42,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     if (!trace) return;
     const step = trace.steps[at];
     info.textContent = step ? `Line ${step.line} · step ${at + 1}/${trace.steps.length}` : (trace.error ?? "Nothing to debug");
+    if (step && trace.error && at === trace.steps.length - 1) info.textContent += ` · ${trace.error}`;
     current.set(step ? [{
       range: new monaco.Range(step.line, 1, step.line, 1),
       options: { isWholeLine: true, className: "debug-line" },
