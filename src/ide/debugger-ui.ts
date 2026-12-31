@@ -29,7 +29,8 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   const controls = document.createElement("div");
   controls.className = "debug-controls";
   const variables = document.createElement("table");
-  panel.append(controls, info, variables);
+  const printed = document.createElement("pre");
+  panel.append(controls, info, variables, printed);
   document.body.append(panel);
 
   const current = editor.createDecorationsCollection();
@@ -51,6 +52,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
       row.insertCell().textContent = name;
       row.insertCell().textContent = value;
     }
+    printed.textContent = trace.output.slice(0, step?.printed ?? 0).join("\n");
     if (step) editor.revealLineInCenterIfOutsideViewport(step.line);
   }
 
@@ -70,6 +72,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     panel.hidden = false;
     info.textContent = "Recording…";
     variables.replaceChildren();
+    printed.textContent = "";
     worker = new Worker(new URL("../debug/worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = (event: MessageEvent<Trace>) => {
       trace = event.data;
