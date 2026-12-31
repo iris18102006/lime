@@ -1,6 +1,12 @@
 # Debugger core
 
 `record(source)` runs a program once and saves every step: line, call depth, visible variables and output so far.
-Because the run is recorded, you can step backwards as well as forwards. The IDE controls are not built yet.
+Because the run is recorded, you can step backwards as well as forwards.
 
 A debug run stops after 5,000 statements, because every step keeps a snapshot of the variables.
+
+## In the IDE
+
+Click the gutter to set a breakpoint and press F9 to start. The panel has Continue, Over, Into, Out, Back and Stop. The editor is read-only until you stop.
+
+The output includes everything printed before the highlighted line runs, so the last line's own output is not shown.
