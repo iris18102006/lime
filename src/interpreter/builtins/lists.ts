@@ -273,4 +273,6 @@ export function defineLists({ def, invoke }: Tools): void {
   });
   /** First item, or nil. */
   def("head", 1, ([xs]) => list(xs, "head")[0] ?? null);
+  /** Everything but the first item. */
+  def("tail", 1, ([xs]) => list(xs, "tail").slice(1));
 }
