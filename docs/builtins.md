@@ -1153,3 +1153,11 @@ Adds 1 up to n.
 ```
 print(sum_to(4))  # 10
 ```
+
+## `is_blank(s)`
+
+True if only whitespace.
+
+```
+print(is_blank("  "))  # true
+```
