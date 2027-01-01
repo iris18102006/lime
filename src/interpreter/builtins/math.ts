@@ -225,4 +225,6 @@ export function defineMath({ def }: Tools): void {
   def("quadruple", 1, ([v]) => number(v, "quadruple") * 4);
   /** One divided by the number. */
   def("reciprocal", 1, ([v]) => 1 / number(v, "reciprocal"));
+  /** Halfway between two numbers. */
+  def("midpoint", 2, ([a, b]) => (number(a, "midpoint") + number(b, "midpoint")) / 2);
 }
