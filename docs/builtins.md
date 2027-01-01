@@ -1113,3 +1113,11 @@ True for zero.
 ```
 print(is_zero(0))  # true
 ```
+
+## `is_whole(v)`
+
+True without a fraction.
+
+```
+print(is_whole(2.5))  # false
+```
