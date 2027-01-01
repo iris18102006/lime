@@ -1249,3 +1249,11 @@ Keeps numbers above zero.
 ```
 print(positives([0 - 1, 2]))  # [2]
 ```
+
+## `negatives(xs)`
+
+Keeps numbers below zero.
+
+```
+print(negatives([0 - 1, 2]))  # [-1]
+```
