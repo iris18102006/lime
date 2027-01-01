@@ -1241,3 +1241,11 @@ Keeps the odd numbers.
 ```
 print(odds([1, 2, 3]))  # [1, 3]
 ```
+
+## `positives(xs)`
+
+Keeps numbers above zero.
+
+```
+print(positives([0 - 1, 2]))  # [2]
+```
