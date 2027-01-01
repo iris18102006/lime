@@ -1161,3 +1161,11 @@ True if only whitespace.
 ```
 print(is_blank("  "))  # true
 ```
+
+## `trim_start(s)`
+
+Removes leading whitespace.
+
+```
+print(trim_start("  hi"))  # hi
+```
