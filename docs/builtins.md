@@ -1049,3 +1049,11 @@ Output: writes a value to the run panel.
 ```
 print("hi")  # hi
 ```
+
+## `square(v)`
+
+A number times itself.
+
+```
+print(square(4))  # 16
+```
