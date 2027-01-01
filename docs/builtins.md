@@ -1273,3 +1273,11 @@ Length of every string.
 ```
 print(lengths(["a", "abc"]))  # [1, 3]
 ```
+
+## `pairs_of(xs)`
+
+Neighbouring items, two at a time.
+
+```
+print(pairs_of([1, 2, 3]))  # [[1, 2], [2, 3]]
+```
