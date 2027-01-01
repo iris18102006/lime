@@ -1257,3 +1257,11 @@ Keeps numbers below zero.
 ```
 print(negatives([0 - 1, 2]))  # [-1]
 ```
+
+## `squares(xs)`
+
+Squares every number.
+
+```
+print(squares([2, 3]))  # [4, 9]
+```
