@@ -283,4 +283,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("evens", 1, ([xs]) => list(xs, "evens").filter((x) => number(x, "evens") % 2 === 0));
   /** Keeps the odd numbers. */
   def("odds", 1, ([xs]) => list(xs, "odds").filter((x) => Math.abs(number(x, "odds") % 2) === 1));
+  /** Keeps numbers above zero. */
+  def("positives", 1, ([xs]) => list(xs, "positives").filter((x) => number(x, "positives") > 0));
 }
