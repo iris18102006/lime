@@ -271,4 +271,6 @@ export function defineLists({ def, invoke }: Tools): void {
     const width = grid.length ? Math.min(...grid.map((r) => r.length)) : 0;
     return Array.from({ length: width }, (_, i) => grid.map((r) => r[i]));
   });
+  /** First item, or nil. */
+  def("head", 1, ([xs]) => list(xs, "head")[0] ?? null);
 }
