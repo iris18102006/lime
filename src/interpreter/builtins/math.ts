@@ -201,4 +201,6 @@ export function defineMath({ def }: Tools): void {
   def("cube", 1, ([v]) => number(v, "cube") ** 3);
   /** Flips the sign. */
   def("negate", 1, ([v]) => 0 - number(v, "negate"));
+  /** Twice the number. */
+  def("double", 1, ([v]) => number(v, "double") * 2);
 }
