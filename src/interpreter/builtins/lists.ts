@@ -279,4 +279,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("init", 1, ([xs]) => list(xs, "init").slice(0, -1));
   /** Second item, or nil. */
   def("second", 1, ([xs]) => list(xs, "second")[1] ?? null);
+  /** Keeps the even numbers. */
+  def("evens", 1, ([xs]) => list(xs, "evens").filter((x) => number(x, "evens") % 2 === 0));
 }
