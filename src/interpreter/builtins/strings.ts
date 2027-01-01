@@ -132,4 +132,6 @@ export function defineStrings({ def }: Tools): void {
   def("first_char", 1, ([s]) => [...text(s, "first_char")][0] ?? "");
   /** The last character. */
   def("last_char", 1, ([s]) => [...text(s, "last_char")].at(-1) ?? "");
+  /** Puts the same text on both sides. */
+  def("surround", 2, ([s, w]) => text(w, "surround") + text(s, "surround") + text(w, "surround"));
 }
