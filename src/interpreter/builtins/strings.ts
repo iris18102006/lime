@@ -122,4 +122,6 @@ export function defineStrings({ def }: Tools): void {
       return String.fromCharCode(((c.charCodeAt(0) - base + shift) % 26) + base);
     });
   });
+  /** True if only whitespace. */
+  def("is_blank", 1, ([s]) => text(s, "is_blank").trim() === "");
 }
