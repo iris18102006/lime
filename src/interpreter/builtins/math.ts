@@ -219,4 +219,6 @@ export function defineMath({ def }: Tools): void {
   def("distance", 2, ([a, b]) => Math.abs(number(a, "distance") - number(b, "distance")));
   /** Part as a percentage of whole. */
   def("percent", 2, ([part, whole]) => (number(part, "percent") / number(whole, "percent")) * 100);
+  /** Adds 1 up to n. */
+  def("sum_to", 1, ([n]) => (size(n, "sum_to") * (size(n, "sum_to") + 1)) / 2);
 }
