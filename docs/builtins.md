@@ -1145,3 +1145,11 @@ Part as a percentage of whole.
 ```
 print(percent(1, 4))  # 25
 ```
+
+## `sum_to(n)`
+
+Adds 1 up to n.
+
+```
+print(sum_to(4))  # 10
+```
