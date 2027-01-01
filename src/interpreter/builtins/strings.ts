@@ -134,4 +134,6 @@ export function defineStrings({ def }: Tools): void {
   def("last_char", 1, ([s]) => [...text(s, "last_char")].at(-1) ?? "");
   /** Puts the same text on both sides. */
   def("surround", 2, ([s, w]) => text(w, "surround") + text(s, "surround") + text(w, "surround"));
+  /** Text before the first separator. */
+  def("before", 2, ([s, sep]) => text(s, "before").split(text(sep, "before"))[0] ?? "");
 }
