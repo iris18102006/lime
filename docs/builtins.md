@@ -1073,3 +1073,11 @@ Flips the sign.
 ```
 print(negate(5))  # -5
 ```
+
+## `double(v)`
+
+Twice the number.
+
+```
+print(double(21))  # 42
+```
