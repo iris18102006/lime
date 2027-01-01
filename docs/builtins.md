@@ -1329,3 +1329,11 @@ Text before the first separator.
 ```
 print(before("a=b", "="))  # a
 ```
+
+## `third(xs)`
+
+Third item, or nil.
+
+```
+print(third([1, 2, 3]))  # 3
+```
