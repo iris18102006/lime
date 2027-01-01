@@ -1217,3 +1217,11 @@ Everything but the last item.
 ```
 print(init([1, 2, 3]))  # [1, 2]
 ```
+
+## `second(xs)`
+
+Second item, or nil.
+
+```
+print(second([1, 2]))  # 2
+```
