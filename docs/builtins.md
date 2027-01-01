@@ -1137,3 +1137,11 @@ Gap between two numbers.
 ```
 print(distance(3, 10))  # 7
 ```
+
+## `percent(part, whole)`
+
+Part as a percentage of whole.
+
+```
+print(percent(1, 4))  # 25
+```
