@@ -1337,3 +1337,11 @@ Third item, or nil.
 ```
 print(third([1, 2, 3]))  # 3
 ```
+
+## `doubles(xs)`
+
+Doubles every number.
+
+```
+print(doubles([1, 2]))  # [2, 4]
+```
