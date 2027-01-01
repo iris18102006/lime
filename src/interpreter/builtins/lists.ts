@@ -295,4 +295,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("pairs_of", 1, ([xs]) => list(xs, "pairs_of").slice(1).map((x, i) => [list(xs, "pairs_of")[i], x]));
   /** Third item, or nil. */
   def("third", 1, ([xs]) => list(xs, "third")[2] ?? null);
+  /** Doubles every number. */
+  def("doubles", 1, ([xs]) => list(xs, "doubles").map((x) => number(x, "doubles") * 2));
 }
