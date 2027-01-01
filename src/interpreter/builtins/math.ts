@@ -213,4 +213,6 @@ export function defineMath({ def }: Tools): void {
   def("is_zero", 1, ([v]) => number(v, "is_zero") === 0);
   /** True without a fraction. */
   def("is_whole", 1, ([v]) => Number.isInteger(number(v, "is_whole")));
+  /** The part after the decimal point. */
+  def("frac", 1, ([v]) => number(v, "frac") % 1);
 }
