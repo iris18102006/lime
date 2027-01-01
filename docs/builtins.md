@@ -1089,3 +1089,11 @@ Half the number.
 ```
 print(half(9))  # 4.5
 ```
+
+## `is_positive(v)`
+
+True above zero.
+
+```
+print(is_positive(3))  # true
+```
