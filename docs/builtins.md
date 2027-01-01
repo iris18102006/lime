@@ -1265,3 +1265,11 @@ Squares every number.
 ```
 print(squares([2, 3]))  # [4, 9]
 ```
+
+## `lengths(xs)`
+
+Length of every string.
+
+```
+print(lengths(["a", "abc"]))  # [1, 3]
+```
