@@ -1209,3 +1209,11 @@ Everything but the first item.
 ```
 print(tail([1, 2, 3]))  # [2, 3]
 ```
+
+## `init(xs)`
+
+Everything but the last item.
+
+```
+print(init([1, 2, 3]))  # [1, 2]
+```
