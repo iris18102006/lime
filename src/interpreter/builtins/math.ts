@@ -195,4 +195,6 @@ export function defineMath({ def }: Tools): void {
     const value = size(n, "divisors");
     return Array.from({ length: value }, (_, i) => i + 1).filter((d) => value % d === 0);
   });
+  /** A number times itself. */
+  def("square", 1, ([v]) => number(v, "square") ** 2);
 }
