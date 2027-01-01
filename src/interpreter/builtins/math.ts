@@ -227,4 +227,6 @@ export function defineMath({ def }: Tools): void {
   def("reciprocal", 1, ([v]) => 1 / number(v, "reciprocal"));
   /** Halfway between two numbers. */
   def("midpoint", 2, ([a, b]) => (number(a, "midpoint") + number(b, "midpoint")) / 2);
+  /** True if a divides evenly by b. */
+  def("is_multiple", 2, ([a, b]) => number(a, "is_multiple") % number(b, "is_multiple") === 0);
 }
