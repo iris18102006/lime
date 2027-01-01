@@ -1129,3 +1129,11 @@ The part after the decimal point.
 ```
 print(frac(2.5))  # 0.5
 ```
+
+## `distance(a, b)`
+
+Gap between two numbers.
+
+```
+print(distance(3, 10))  # 7
+```
