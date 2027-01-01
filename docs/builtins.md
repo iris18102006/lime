@@ -1225,3 +1225,11 @@ Second item, or nil.
 ```
 print(second([1, 2]))  # 2
 ```
+
+## `evens(xs)`
+
+Keeps the even numbers.
+
+```
+print(evens([1, 2, 3, 4]))  # [2, 4]
+```
