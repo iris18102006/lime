@@ -1065,3 +1065,11 @@ A number to the third power.
 ```
 print(cube(3))  # 27
 ```
+
+## `negate(v)`
+
+Flips the sign.
+
+```
+print(negate(5))  # -5
+```
