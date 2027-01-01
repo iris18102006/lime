@@ -287,4 +287,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("positives", 1, ([xs]) => list(xs, "positives").filter((x) => number(x, "positives") > 0));
   /** Keeps numbers below zero. */
   def("negatives", 1, ([xs]) => list(xs, "negatives").filter((x) => number(x, "negatives") < 0));
+  /** Squares every number. */
+  def("squares", 1, ([xs]) => list(xs, "squares").map((x) => number(x, "squares") ** 2));
 }
