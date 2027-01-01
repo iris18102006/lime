@@ -1313,3 +1313,11 @@ True if a divides evenly by b.
 ```
 print(is_multiple(9, 3))  # true
 ```
+
+## `surround(s, w)`
+
+Puts the same text on both sides.
+
+```
+print(surround("hi", "*"))  # *hi*
+```
