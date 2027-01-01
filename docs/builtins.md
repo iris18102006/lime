@@ -1305,3 +1305,11 @@ Halfway between two numbers.
 ```
 print(midpoint(2, 8))  # 5
 ```
+
+## `is_multiple(a, b)`
+
+True if a divides evenly by b.
+
+```
+print(is_multiple(9, 3))  # true
+```
