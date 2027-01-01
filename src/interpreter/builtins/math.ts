@@ -223,4 +223,6 @@ export function defineMath({ def }: Tools): void {
   def("sum_to", 1, ([n]) => (size(n, "sum_to") * (size(n, "sum_to") + 1)) / 2);
   /** Four times the number. */
   def("quadruple", 1, ([v]) => number(v, "quadruple") * 4);
+  /** One divided by the number. */
+  def("reciprocal", 1, ([v]) => 1 / number(v, "reciprocal"));
 }
