@@ -126,4 +126,6 @@ export function defineStrings({ def }: Tools): void {
   def("is_blank", 1, ([s]) => text(s, "is_blank").trim() === "");
   /** Removes leading whitespace. */
   def("trim_start", 1, ([s]) => text(s, "trim_start").trimStart());
+  /** Removes trailing whitespace. */
+  def("trim_end", 1, ([s]) => text(s, "trim_end").trimEnd());
 }
