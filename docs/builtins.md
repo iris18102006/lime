@@ -1297,3 +1297,11 @@ One divided by the number.
 ```
 print(reciprocal(4))  # 0.25
 ```
+
+## `midpoint(a, b)`
+
+Halfway between two numbers.
+
+```
+print(midpoint(2, 8))  # 5
+```
