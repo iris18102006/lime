@@ -205,4 +205,6 @@ export function defineMath({ def }: Tools): void {
   def("double", 1, ([v]) => number(v, "double") * 2);
   /** Half the number. */
   def("half", 1, ([v]) => number(v, "half") / 2);
+  /** True above zero. */
+  def("is_positive", 1, ([v]) => number(v, "is_positive") > 0);
 }
