@@ -1289,3 +1289,11 @@ Four times the number.
 ```
 print(quadruple(3))  # 12
 ```
+
+## `reciprocal(v)`
+
+One divided by the number.
+
+```
+print(reciprocal(4))  # 0.25
+```
