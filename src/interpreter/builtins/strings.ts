@@ -128,4 +128,6 @@ export function defineStrings({ def }: Tools): void {
   def("trim_start", 1, ([s]) => text(s, "trim_start").trimStart());
   /** Removes trailing whitespace. */
   def("trim_end", 1, ([s]) => text(s, "trim_end").trimEnd());
+  /** The first character. */
+  def("first_char", 1, ([s]) => [...text(s, "first_char")][0] ?? "");
 }
