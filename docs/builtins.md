@@ -1177,3 +1177,11 @@ Removes trailing whitespace.
 ```
 print(trim_end("hi  "))  # hi
 ```
+
+## `first_char(s)`
+
+The first character.
+
+```
+print(first_char("lime"))  # l
+```
