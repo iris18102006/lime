@@ -203,4 +203,6 @@ export function defineMath({ def }: Tools): void {
   def("negate", 1, ([v]) => 0 - number(v, "negate"));
   /** Twice the number. */
   def("double", 1, ([v]) => number(v, "double") * 2);
+  /** Half the number. */
+  def("half", 1, ([v]) => number(v, "half") / 2);
 }
