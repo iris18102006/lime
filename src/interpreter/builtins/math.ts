@@ -199,4 +199,6 @@ export function defineMath({ def }: Tools): void {
   def("square", 1, ([v]) => number(v, "square") ** 2);
   /** A number to the third power. */
   def("cube", 1, ([v]) => number(v, "cube") ** 3);
+  /** Flips the sign. */
+  def("negate", 1, ([v]) => 0 - number(v, "negate"));
 }
