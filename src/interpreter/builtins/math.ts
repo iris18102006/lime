@@ -197,4 +197,6 @@ export function defineMath({ def }: Tools): void {
   });
   /** A number times itself. */
   def("square", 1, ([v]) => number(v, "square") ** 2);
+  /** A number to the third power. */
+  def("cube", 1, ([v]) => number(v, "cube") ** 3);
 }
