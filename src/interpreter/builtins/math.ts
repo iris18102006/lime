@@ -217,4 +217,6 @@ export function defineMath({ def }: Tools): void {
   def("frac", 1, ([v]) => number(v, "frac") % 1);
   /** Gap between two numbers. */
   def("distance", 2, ([a, b]) => Math.abs(number(a, "distance") - number(b, "distance")));
+  /** Part as a percentage of whole. */
+  def("percent", 2, ([part, whole]) => (number(part, "percent") / number(whole, "percent")) * 100);
 }
