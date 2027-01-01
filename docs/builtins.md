@@ -1081,3 +1081,11 @@ Twice the number.
 ```
 print(double(21))  # 42
 ```
+
+## `half(v)`
+
+Half the number.
+
+```
+print(half(9))  # 4.5
+```
