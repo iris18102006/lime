@@ -1201,3 +1201,11 @@ First item, or nil.
 ```
 print(head([1, 2]))  # 1
 ```
+
+## `tail(xs)`
+
+Everything but the first item.
+
+```
+print(tail([1, 2, 3]))  # [2, 3]
+```
