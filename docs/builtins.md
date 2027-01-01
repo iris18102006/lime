@@ -1169,3 +1169,11 @@ Removes leading whitespace.
 ```
 print(trim_start("  hi"))  # hi
 ```
+
+## `trim_end(s)`
+
+Removes trailing whitespace.
+
+```
+print(trim_end("hi  "))  # hi
+```
