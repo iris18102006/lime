@@ -281,4 +281,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("second", 1, ([xs]) => list(xs, "second")[1] ?? null);
   /** Keeps the even numbers. */
   def("evens", 1, ([xs]) => list(xs, "evens").filter((x) => number(x, "evens") % 2 === 0));
+  /** Keeps the odd numbers. */
+  def("odds", 1, ([xs]) => list(xs, "odds").filter((x) => Math.abs(number(x, "odds") % 2) === 1));
 }
