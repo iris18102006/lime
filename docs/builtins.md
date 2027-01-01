@@ -1281,3 +1281,11 @@ Neighbouring items, two at a time.
 ```
 print(pairs_of([1, 2, 3]))  # [[1, 2], [2, 3]]
 ```
+
+## `quadruple(v)`
+
+Four times the number.
+
+```
+print(quadruple(3))  # 12
+```
