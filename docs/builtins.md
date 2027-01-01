@@ -1185,3 +1185,11 @@ The first character.
 ```
 print(first_char("lime"))  # l
 ```
+
+## `last_char(s)`
+
+The last character.
+
+```
+print(last_char("lime"))  # e
+```
