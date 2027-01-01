@@ -215,4 +215,6 @@ export function defineMath({ def }: Tools): void {
   def("is_whole", 1, ([v]) => Number.isInteger(number(v, "is_whole")));
   /** The part after the decimal point. */
   def("frac", 1, ([v]) => number(v, "frac") % 1);
+  /** Gap between two numbers. */
+  def("distance", 2, ([a, b]) => Math.abs(number(a, "distance") - number(b, "distance")));
 }
