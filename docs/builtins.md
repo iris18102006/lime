@@ -1057,3 +1057,11 @@ A number times itself.
 ```
 print(square(4))  # 16
 ```
+
+## `cube(v)`
+
+A number to the third power.
+
+```
+print(cube(3))  # 27
+```
