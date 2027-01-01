@@ -291,4 +291,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("squares", 1, ([xs]) => list(xs, "squares").map((x) => number(x, "squares") ** 2));
   /** Length of every string. */
   def("lengths", 1, ([xs]) => list(xs, "lengths").map((x) => text(x, "lengths").length));
+  /** Neighbouring items, two at a time. */
+  def("pairs_of", 1, ([xs]) => list(xs, "pairs_of").slice(1).map((x, i) => [list(xs, "pairs_of")[i], x]));
 }
