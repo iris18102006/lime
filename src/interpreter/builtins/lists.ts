@@ -293,4 +293,6 @@ export function defineLists({ def, invoke }: Tools): void {
   def("lengths", 1, ([xs]) => list(xs, "lengths").map((x) => text(x, "lengths").length));
   /** Neighbouring items, two at a time. */
   def("pairs_of", 1, ([xs]) => list(xs, "pairs_of").slice(1).map((x, i) => [list(xs, "pairs_of")[i], x]));
+  /** Third item, or nil. */
+  def("third", 1, ([xs]) => list(xs, "third")[2] ?? null);
 }
