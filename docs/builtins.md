@@ -1105,3 +1105,11 @@ True below zero.
 ```
 print(is_negative(3))  # false
 ```
+
+## `is_zero(v)`
+
+True for zero.
+
+```
+print(is_zero(0))  # true
+```
