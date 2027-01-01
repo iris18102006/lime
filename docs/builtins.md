@@ -1121,3 +1121,11 @@ True without a fraction.
 ```
 print(is_whole(2.5))  # false
 ```
+
+## `frac(v)`
+
+The part after the decimal point.
+
+```
+print(frac(2.5))  # 0.5
+```
