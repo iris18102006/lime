@@ -221,4 +221,6 @@ export function defineMath({ def }: Tools): void {
   def("percent", 2, ([part, whole]) => (number(part, "percent") / number(whole, "percent")) * 100);
   /** Adds 1 up to n. */
   def("sum_to", 1, ([n]) => (size(n, "sum_to") * (size(n, "sum_to") + 1)) / 2);
+  /** Four times the number. */
+  def("quadruple", 1, ([v]) => number(v, "quadruple") * 4);
 }
