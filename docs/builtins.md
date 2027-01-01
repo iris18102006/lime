@@ -1233,3 +1233,11 @@ Keeps the even numbers.
 ```
 print(evens([1, 2, 3, 4]))  # [2, 4]
 ```
+
+## `odds(xs)`
+
+Keeps the odd numbers.
+
+```
+print(odds([1, 2, 3]))  # [1, 3]
+```
