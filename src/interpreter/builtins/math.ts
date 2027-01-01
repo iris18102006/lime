@@ -209,4 +209,6 @@ export function defineMath({ def }: Tools): void {
   def("is_positive", 1, ([v]) => number(v, "is_positive") > 0);
   /** True below zero. */
   def("is_negative", 1, ([v]) => number(v, "is_negative") < 0);
+  /** True for zero. */
+  def("is_zero", 1, ([v]) => number(v, "is_zero") === 0);
 }
