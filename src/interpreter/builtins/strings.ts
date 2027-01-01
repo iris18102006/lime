@@ -130,4 +130,6 @@ export function defineStrings({ def }: Tools): void {
   def("trim_end", 1, ([s]) => text(s, "trim_end").trimEnd());
   /** The first character. */
   def("first_char", 1, ([s]) => [...text(s, "first_char")][0] ?? "");
+  /** The last character. */
+  def("last_char", 1, ([s]) => [...text(s, "last_char")].at(-1) ?? "");
 }
