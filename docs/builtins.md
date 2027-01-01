@@ -1193,3 +1193,11 @@ The last character.
 ```
 print(last_char("lime"))  # e
 ```
+
+## `head(xs)`
+
+First item, or nil.
+
+```
+print(head([1, 2]))  # 1
+```
