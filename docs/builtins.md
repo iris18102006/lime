@@ -1321,3 +1321,11 @@ Puts the same text on both sides.
 ```
 print(surround("hi", "*"))  # *hi*
 ```
+
+## `before(s, sep)`
+
+Text before the first separator.
+
+```
+print(before("a=b", "="))  # a
+```
