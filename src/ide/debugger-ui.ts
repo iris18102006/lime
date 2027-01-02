@@ -1,6 +1,6 @@
 import * as monaco from "monaco-editor";
 import { toggle, serialize, deserialize } from "../debug/breakpoints";
-import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, changedNames } from "../debug/navigate";
+import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, reverseContinue, changedNames } from "../debug/navigate";
 import type { Trace } from "../debug/trace";
 
 export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileName: () => string) {
@@ -110,6 +110,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   }
 
   button("Continue", () => move(() => continueRun(trace!.steps, at, lines())));
+  button("Reverse", () => move(() => reverseContinue(trace!.steps, at, lines())));
   button("Over", () => move(() => stepOver(trace!.steps, at)));
   button("Into", () => move(() => stepInto(trace!.steps, at)));
   button("Out", () => move(() => stepOut(trace!.steps, at)));
