@@ -1,6 +1,6 @@
 import * as monaco from "monaco-editor";
 import { toggle, serialize, deserialize } from "../debug/breakpoints";
-import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, reverseContinue, changedNames } from "../debug/navigate";
+import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, reverseContinue, visit, changedNames } from "../debug/navigate";
 import type { Trace } from "../debug/trace";
 
 export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileName: () => string) {
@@ -50,6 +50,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     slider.max = String(Math.max(trace.steps.length - 1, 0));
     slider.value = String(at);
     info.textContent = step ? `Line ${step.line} · step ${at + 1}/${trace.steps.length}` : (trace.error ?? "Nothing to debug");
+    if (step && visit(trace.steps, at).total > 1) info.textContent += ` · visit ${visit(trace.steps, at).nth}/${visit(trace.steps, at).total}`;
     if (step && step.depth > 0) info.textContent += ` · depth ${step.depth}`;
     if (step && trace.error && at === trace.steps.length - 1) info.textContent += ` · ${trace.error}`;
     current.set(step ? [{
