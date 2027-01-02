@@ -65,6 +65,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     if (step && visit(trace.steps, at).total > 1) info.textContent += ` · visit ${visit(trace.steps, at).nth}/${visit(trace.steps, at).total}`;
     if (step && step.depth > 0) info.textContent += ` · depth ${step.depth}`;
     if (step && trace.error && at === trace.steps.length - 1) info.textContent += ` · ${trace.error}`;
+    info.classList.toggle("failed", !!trace.error && at >= trace.steps.length - 1);
     current.set(step ? [{
       range: new monaco.Range(step.line, 1, step.line, 1),
       options: { isWholeLine: true, className: "debug-line" },
