@@ -24,6 +24,14 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     drawBreakpoints();
   });
 
+  // keep dots on their statements while the code is edited
+  editor.onDidChangeModelContent((event) => {
+    if (event.isFlush) return;
+    breakpoints.set(fileName(), new Set(dots.getRanges().map((range) => range.startLineNumber)));
+    save();
+    drawBreakpoints();
+  });
+
   const panel = document.createElement("aside");
   panel.className = "debug-panel";
   panel.hidden = true;
