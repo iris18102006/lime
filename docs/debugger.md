@@ -14,3 +14,5 @@ The output includes everything printed before the highlighted line runs, so the 
 Shortcuts: F8 continue, F10 over, F11 into, Shift+F11 out, Shift+F10 back.
 
 Drag the timeline to jump to any step. Changed variables are underlined, and breakpoints are saved in the browser.
+
+Reverse (Shift+F8) runs back to the previous breakpoint. Start and End jump to either side of the run.
