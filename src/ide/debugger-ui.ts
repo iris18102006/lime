@@ -101,6 +101,8 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     editor.updateOptions({ readOnly: true });
     panel.hidden = false;
     info.textContent = "Recording…";
+    info.classList.remove("failed");
+    filter.value = "";
     variables.replaceChildren();
     slider.value = "0";
     slider.max = "0";
