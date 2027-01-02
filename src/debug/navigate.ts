@@ -47,3 +47,9 @@ export function visit(steps: Step[], at: number): { nth: number; total: number }
   const same = (s: Step) => s.line === steps[at].line;
   return { nth: steps.slice(0, at + 1).filter(same).length, total: steps.filter(same).length };
 }
+
+export function nextChange(steps: Step[], at: number, name: string): number {
+  const value = (i: number) => new Map(steps[i].variables).get(name);
+  const next = steps.findIndex((_, i) => i > at && value(i) !== value(i - 1));
+  return next === -1 ? at : next;
+}
