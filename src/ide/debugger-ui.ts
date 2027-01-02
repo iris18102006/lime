@@ -36,7 +36,11 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   slider.type = "range";
   slider.setAttribute("aria-label", "Timeline");
   slider.oninput = () => move(() => Number(slider.value));
-  panel.append(controls, slider, info, variables, printed);
+  const filter = document.createElement("input");
+  filter.type = "search";
+  filter.placeholder = "Filter variables";
+  filter.oninput = () => show();
+  panel.append(controls, slider, info, filter, variables, printed);
   document.body.append(panel);
 
   const current = editor.createDecorationsCollection();
@@ -61,6 +65,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     variables.replaceChildren();
     const changed = changedNames(trace.steps, at);
     for (const [name, value] of step?.variables ?? []) {
+      if (!name.includes(filter.value.trim())) continue;
       const row = variables.insertRow();
       row.classList.toggle("changed", changed.has(name));
       row.onclick = () => move(() => nextChange(trace!.steps, at, name));
