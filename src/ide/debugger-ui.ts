@@ -1,10 +1,11 @@
 import * as monaco from "monaco-editor";
-import { toggle } from "../debug/breakpoints";
+import { toggle, serialize, deserialize } from "../debug/breakpoints";
 import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, changedNames } from "../debug/navigate";
 import type { Trace } from "../debug/trace";
 
 export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileName: () => string) {
-  const breakpoints = new Map<string, Set<number>>();
+  const breakpoints = deserialize(localStorage.getItem("lime-breakpoints"));
+  const save = () => localStorage.setItem("lime-breakpoints", serialize(breakpoints));
   const dots = editor.createDecorationsCollection();
   const lines = () => breakpoints.get(fileName()) ?? new Set<number>();
 
@@ -19,6 +20,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     const line = event.target.position?.lineNumber;
     if (event.target.type !== monaco.editor.MouseTargetType.GUTTER_GLYPH_MARGIN || !line) return;
     breakpoints.set(fileName(), toggle(lines(), line));
+    save();
     drawBreakpoints();
   });
 
@@ -105,6 +107,8 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   button("Out", () => move(() => stepOut(trace!.steps, at)));
   button("Back", () => move(() => stepBack(at)));
   button("Stop", stop);
+
+  drawBreakpoints();
 
   return {
     start,
