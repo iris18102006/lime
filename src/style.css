@@ -130,3 +130,5 @@ main footer{height:24px;flex:none;display:flex;align-items:center;justify-conten
   font-family: monospace;
   word-break: break-all;
 }
+
+.debug-panel tr.changed { font-weight: 700; text-decoration: underline; }
