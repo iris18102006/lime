@@ -1,6 +1,6 @@
 import * as monaco from "monaco-editor";
 import { toggle } from "../debug/breakpoints";
-import { continueRun, stepBack, stepInto, stepOut, stepOver } from "../debug/navigate";
+import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt } from "../debug/navigate";
 import type { Trace } from "../debug/trace";
 
 export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileName: () => string) {
@@ -77,7 +77,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     worker = new Worker(new URL("../debug/worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = (event: MessageEvent<Trace>) => {
       trace = event.data;
-      at = 0;
+      at = startAt(trace.steps, lines());
       show();
     };
     worker.postMessage({ code: editor.getValue() });
