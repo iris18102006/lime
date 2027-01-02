@@ -1,6 +1,6 @@
 import * as monaco from "monaco-editor";
 import { toggle, serialize, deserialize } from "../debug/breakpoints";
-import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, reverseContinue, visit, changedNames } from "../debug/navigate";
+import { continueRun, stepBack, stepInto, stepOut, stepOver, startAt, reverseContinue, visit, nextChange, changedNames } from "../debug/navigate";
 import type { Trace } from "../debug/trace";
 
 export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileName: () => string) {
@@ -63,6 +63,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     for (const [name, value] of step?.variables ?? []) {
       const row = variables.insertRow();
       row.classList.toggle("changed", changed.has(name));
+      row.onclick = () => move(() => nextChange(trace!.steps, at, name));
       row.insertCell().textContent = name;
       row.insertCell().textContent = value;
     }
