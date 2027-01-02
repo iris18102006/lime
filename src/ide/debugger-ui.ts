@@ -32,7 +32,11 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   controls.className = "debug-controls";
   const variables = document.createElement("table");
   const printed = document.createElement("pre");
-  panel.append(controls, info, variables, printed);
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.setAttribute("aria-label", "Timeline");
+  slider.oninput = () => move(() => Number(slider.value));
+  panel.append(controls, slider, info, variables, printed);
   document.body.append(panel);
 
   const current = editor.createDecorationsCollection();
@@ -43,6 +47,8 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   function show() {
     if (!trace) return;
     const step = trace.steps[at];
+    slider.max = String(Math.max(trace.steps.length - 1, 0));
+    slider.value = String(at);
     info.textContent = step ? `Line ${step.line} · step ${at + 1}/${trace.steps.length}` : (trace.error ?? "Nothing to debug");
     if (step && trace.error && at === trace.steps.length - 1) info.textContent += ` · ${trace.error}`;
     current.set(step ? [{
@@ -77,6 +83,8 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     panel.hidden = false;
     info.textContent = "Recording…";
     variables.replaceChildren();
+    slider.value = "0";
+    slider.max = "0";
     printed.textContent = "";
     worker = new Worker(new URL("../debug/worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = (event: MessageEvent<Trace>) => {
