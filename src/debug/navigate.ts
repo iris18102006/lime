@@ -41,3 +41,9 @@ export function reverseContinue(steps: Step[], at: number, breakpoints: Set<numb
   for (let i = at - 1; i >= 0; i--) if (breakpoints.has(steps[i].line)) return i;
   return 0;
 }
+
+// which visit to this line the current step is
+export function visit(steps: Step[], at: number): { nth: number; total: number } {
+  const same = (s: Step) => s.line === steps[at].line;
+  return { nth: steps.slice(0, at + 1).filter(same).length, total: steps.filter(same).length };
+}
