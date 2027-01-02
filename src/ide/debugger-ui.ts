@@ -106,6 +106,11 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   button("Into", () => move(() => stepInto(trace!.steps, at)));
   button("Out", () => move(() => stepOut(trace!.steps, at)));
   button("Back", () => move(() => stepBack(at)));
+  button("Clear breakpoints", () => {
+    breakpoints.delete(fileName());
+    save();
+    drawBreakpoints();
+  });
   button("Stop", stop);
 
   drawBreakpoints();
