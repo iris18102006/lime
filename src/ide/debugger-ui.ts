@@ -146,6 +146,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     "shift+F10": () => stepBack(at),
   };
   window.addEventListener("keydown", (event) => {
+    if (trace && event.key === "Escape") return stop();
     const action = keys[(event.shiftKey ? "shift+" : "") + event.key];
     if (!trace || !action) return;
     event.preventDefault();
