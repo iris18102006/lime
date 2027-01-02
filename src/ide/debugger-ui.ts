@@ -124,6 +124,21 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
 
   drawBreakpoints();
 
+  const keys: Record<string, () => number> = {
+    F8: () => continueRun(trace!.steps, at, lines()),
+    F10: () => stepOver(trace!.steps, at),
+    F11: () => stepInto(trace!.steps, at),
+    "shift+F11": () => stepOut(trace!.steps, at),
+    "shift+F10": () => stepBack(at),
+  };
+  window.addEventListener("keydown", (event) => {
+    const action = keys[(event.shiftKey ? "shift+" : "") + event.key];
+    if (!trace || !action) return;
+    event.preventDefault();
+    event.stopPropagation();
+    move(action);
+  }, true);
+
   return {
     start,
     stop,
