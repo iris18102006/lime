@@ -36,3 +36,8 @@ export function changedNames(steps: Step[], at: number): Set<string> {
   const before = new Map(steps[at - 1].variables);
   return new Set(steps[at].variables.filter(([n, v]) => before.get(n) !== v).map(([n]) => n));
 }
+
+export function reverseContinue(steps: Step[], at: number, breakpoints: Set<number>): number {
+  for (let i = at - 1; i >= 0; i--) if (breakpoints.has(steps[i].line)) return i;
+  return 0;
+}
