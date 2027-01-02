@@ -12,3 +12,5 @@ Click the gutter to set a breakpoint and press F9 to start. The session opens on
 The output includes everything printed before the highlighted line runs, so the last line's own output is not shown.
 
 Shortcuts: F8 continue, F10 over, F11 into, Shift+F11 out, Shift+F10 back.
+
+Drag the timeline to jump to any step. Changed variables are underlined, and breakpoints are saved in the browser.
