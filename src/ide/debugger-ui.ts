@@ -111,6 +111,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     save();
     drawBreakpoints();
   });
+  button("Restart", () => move(() => startAt(trace!.steps, lines())));
   button("Stop", stop);
 
   drawBreakpoints();
