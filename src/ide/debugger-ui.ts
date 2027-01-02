@@ -105,10 +105,11 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     worker.postMessage({ code: editor.getValue() });
   }
 
-  function button(label: string, action: () => void) {
+  function button(label: string, action: () => void, hint = "") {
     const element = document.createElement("button");
     element.type = "button";
     element.textContent = label;
+    element.title = hint;
     element.onclick = action;
     controls.append(element);
   }
@@ -119,12 +120,12 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     show();
   }
 
-  button("Continue", () => move(() => continueRun(trace!.steps, at, lines())));
-  button("Reverse", () => move(() => reverseContinue(trace!.steps, at, lines())));
-  button("Over", () => move(() => stepOver(trace!.steps, at)));
-  button("Into", () => move(() => stepInto(trace!.steps, at)));
-  button("Out", () => move(() => stepOut(trace!.steps, at)));
-  button("Back", () => move(() => stepBack(at)));
+  button("Continue", () => move(() => continueRun(trace!.steps, at, lines())), "F8");
+  button("Reverse", () => move(() => reverseContinue(trace!.steps, at, lines())), "Shift+F8");
+  button("Over", () => move(() => stepOver(trace!.steps, at)), "F10");
+  button("Into", () => move(() => stepInto(trace!.steps, at)), "F11");
+  button("Out", () => move(() => stepOut(trace!.steps, at)), "Shift+F11");
+  button("Back", () => move(() => stepBack(at)), "Shift+F10");
   button("Clear breakpoints", () => {
     breakpoints.delete(fileName());
     save();
@@ -133,7 +134,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
   button("Start", () => move(() => 0));
   button("End", () => move(() => trace!.steps.length - 1));
   button("Restart", () => move(() => startAt(trace!.steps, lines())));
-  button("Stop", stop);
+  button("Stop", stop, "Esc");
 
   drawBreakpoints();
 
