@@ -50,6 +50,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     slider.max = String(Math.max(trace.steps.length - 1, 0));
     slider.value = String(at);
     info.textContent = step ? `Line ${step.line} · step ${at + 1}/${trace.steps.length}` : (trace.error ?? "Nothing to debug");
+    if (step && step.depth > 0) info.textContent += ` · depth ${step.depth}`;
     if (step && trace.error && at === trace.steps.length - 1) info.textContent += ` · ${trace.error}`;
     current.set(step ? [{
       range: new monaco.Range(step.line, 1, step.line, 1),
