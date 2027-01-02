@@ -56,6 +56,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
       range: new monaco.Range(step.line, 1, step.line, 1),
       options: { isWholeLine: true, className: "debug-line" },
     }] : []);
+    if (step && lines().has(step.line)) info.textContent += " · breakpoint";
     variables.replaceChildren();
     const changed = changedNames(trace.steps, at);
     for (const [name, value] of step?.variables ?? []) {
