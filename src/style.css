@@ -135,3 +135,4 @@ main footer{height:24px;flex:none;display:flex;align-items:center;justify-conten
 .debug-panel input[type="range"] { width: 100%; }
 .debug-controls { display: flex; flex-wrap: wrap; gap: 4px; }
 .debug-panel tr { cursor: pointer; }
+.debug-panel input[type="search"] { width: 100%; box-sizing: border-box; }
