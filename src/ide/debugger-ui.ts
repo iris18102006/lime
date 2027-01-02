@@ -120,6 +120,8 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
     save();
     drawBreakpoints();
   });
+  button("Start", () => move(() => 0));
+  button("End", () => move(() => trace!.steps.length - 1));
   button("Restart", () => move(() => startAt(trace!.steps, lines())));
   button("Stop", stop);
 
