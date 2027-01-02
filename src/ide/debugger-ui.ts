@@ -127,6 +127,7 @@ export function setupDebugger(editor: monaco.editor.IStandaloneCodeEditor, fileN
 
   const keys: Record<string, () => number> = {
     F8: () => continueRun(trace!.steps, at, lines()),
+    "shift+F8": () => reverseContinue(trace!.steps, at, lines()),
     F10: () => stepOver(trace!.steps, at),
     F11: () => stepInto(trace!.steps, at),
     "shift+F11": () => stepOut(trace!.steps, at),
