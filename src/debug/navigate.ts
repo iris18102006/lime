@@ -53,3 +53,9 @@ export function nextChange(steps: Step[], at: number, name: string): number {
   const next = steps.findIndex((_, i) => i > at && value(i) !== value(i - 1));
   return next === -1 ? at : next;
 }
+
+// every distinct value a variable has had so far, in order
+export function history(steps: Step[], at: number, name: string): string[] {
+  const values = steps.slice(0, at + 1).map((s) => new Map(s.variables).get(name));
+  return values.filter((v, i): v is string => v !== undefined && v !== values[i - 1]);
+}
