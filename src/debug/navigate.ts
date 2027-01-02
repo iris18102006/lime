@@ -29,3 +29,10 @@ export function continueRun(steps: Step[], at: number, breakpoints: Set<number>)
 export function startAt(steps: Step[], breakpoints: Set<number>): number {
   return Math.max(steps.findIndex((s) => breakpoints.has(s.line)), 0);
 }
+
+// names that are new or hold a different value than one step earlier
+export function changedNames(steps: Step[], at: number): Set<string> {
+  if (at === 0) return new Set();
+  const before = new Map(steps[at - 1].variables);
+  return new Set(steps[at].variables.filter(([n, v]) => before.get(n) !== v).map(([n]) => n));
+}
