@@ -24,3 +24,8 @@ export function continueRun(steps: Step[], at: number, breakpoints: Set<number>)
   const next = steps.findIndex((s, i) => i > at && breakpoints.has(s.line));
   return next === -1 ? steps.length - 1 : next;
 }
+
+// where a session opens: the first breakpoint the run reaches, else the first step
+export function startAt(steps: Step[], breakpoints: Set<number>): number {
+  return Math.max(steps.findIndex((s) => breakpoints.has(s.line)), 0);
+}
